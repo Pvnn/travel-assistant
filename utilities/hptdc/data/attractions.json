@@ -1,0 +1,265 @@
+[
+  {
+    "attraction_id": 1,
+    "name": "Khajjiar, Chamba",
+    "location": "Chamba",
+    "description": "Khajjiar is a hill station in the north Indian state of Himachal Pradesh. Dating from the 12th century, Khajji Nag Temple is dedicated to a serpent god. Nearby, the high-altitude Khajjiar Lake is surrounded by cedar forest. West, Kalatop Wildlife Sanctuary is home to animals including deer and bears.",
+    "nearby_hotels": [
+      {
+        "hotel_id": 21,
+        "name": "Hotel Devdar, Khajjiar",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/21"
+      },
+      {
+        "hotel_id": 50,
+        "name": "Hotel Geetanjali, Dalhousie",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/50"
+      },
+      {
+        "hotel_id": 51,
+        "name": "Hotel Manimahesh, Dalhousie",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/51"
+      }
+    ],
+    "image": "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_6863a7ff5a189.png",
+    "images": [
+      "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_6863a7ff5a189.png"
+    ],
+    "url": "https://hptdc.hp.gov.in/attraction-detail/1",
+    "source_url": "https://hptdc.hp.gov.in/attraction"
+  },
+  {
+    "attraction_id": 2,
+    "name": "Christ Church, Shimla",
+    "location": "Shimla",
+    "description": "Christ Church , Shimla, is the second oldest church in North India, after St John's Church in Meerut.",
+    "nearby_hotels": [
+      {
+        "hotel_id": 15,
+        "name": "Hotel Apple Blossom, Fagu",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/15"
+      },
+      {
+        "hotel_id": 73,
+        "name": "Hotel Chanshal, Rohru",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/73"
+      },
+      {
+        "hotel_id": 74,
+        "name": "Hotel Willy's Park, Shimla",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/74"
+      }
+    ],
+    "image": "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_6863a9c09de45.png",
+    "images": [
+      "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_6863a9c09de45.png"
+    ],
+    "url": "https://hptdc.hp.gov.in/attraction-detail/2",
+    "source_url": "https://hptdc.hp.gov.in/attraction"
+  },
+  {
+    "attraction_id": 3,
+    "name": "McLeodGanj, Dharamshala",
+    "location": "Dharamshala",
+    "description": "McLeodGanj is famous as the seat of the Dalai Lama and the Tibetan government in exile, making it a major center of Tibetan Buddhism .",
+    "nearby_hotels": [
+      {
+        "hotel_id": 46,
+        "name": "Yatri Niwas, Chamunda Ji",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/46"
+      },
+      {
+        "hotel_id": 55,
+        "name": "Hotel Kunal, Dharamshala",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/55"
+      },
+      {
+        "hotel_id": 65,
+        "name": "Hotel Nupur, Nurpur",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/65"
+      }
+    ],
+    "image": "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_6864c6eb8f9ec.png",
+    "images": [
+      "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_6864c6eb8f9ec.png"
+    ],
+    "url": "https://hptdc.hp.gov.in/attraction-detail/3",
+    "source_url": "https://hptdc.hp.gov.in/attraction"
+  },
+  {
+    "attraction_id": 4,
+    "name": "Cricket Stadium, Dharamshala",
+    "location": "Dharamshala",
+    "description": "Himachal Pradesh Cricket Association Stadium (abbreviated as the HPCA Stadium ) is an international cricket stadium in Dharamshala hill station of Himachal Pradesh, India.\n\nHISTORY: Earlier, the BCCI and state government had the plan to make International Stadium in Shimla . The location in Shimla proposed for this was Annadale . But despite every try the Army did not accept this, because Annadale is an Army Cantonment area and its ground serves as important strategic location for Army as well as for the ARTRAC Shimla. After the failure of this plan then it was shifted to Dharamshala, and then HPCA Stadium in Dharamshala was finally chosen",
+    "nearby_hotels": [
+      {
+        "hotel_id": 53,
+        "name": "Hotel Dhauladhar, Dharamshala",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/53"
+      },
+      {
+        "hotel_id": 55,
+        "name": "Hotel Kunal, Dharamshala",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/55"
+      }
+    ],
+    "image": "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_6869078928bc6.png",
+    "images": [
+      "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_6869078928bc6.png"
+    ],
+    "url": "https://hptdc.hp.gov.in/attraction-detail/4",
+    "source_url": "https://hptdc.hp.gov.in/attraction"
+  },
+  {
+    "attraction_id": 5,
+    "name": "Bir Billing, Kangra",
+    "location": "Kangra",
+    "description": "Bir Billing is renowned as the \"Paragliding Capital of India\" and offers exhilarating paragliding experiences. The activity typically involves tandem flights with experienced pilots, taking you on a scenic journey above the valley. Flights can last from 15-20 minutes up to an hour or more, depending on the package and weather conditions. The launch site, Billing, is at a high altitude, offering breathtaking views and a thrilling experience.",
+    "nearby_hotels": [
+      {
+        "hotel_id": 57,
+        "name": "Hotel Uhl, Jogindernagar",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/57"
+      }
+    ],
+    "image": "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_686b6500891a3.png",
+    "images": [
+      "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_686b6500891a3.png"
+    ],
+    "url": "https://hptdc.hp.gov.in/attraction-detail/5",
+    "source_url": "https://hptdc.hp.gov.in/attraction"
+  },
+  {
+    "attraction_id": 6,
+    "name": "Kye Monastery, Lahaul & Spiti",
+    "location": "Lahaul & Spiti",
+    "description": "Kye Gompa is a Tibetan Buddhist monastery of the Gelugpa sect located on top of a hill at an altitude of 4,166 metres (13,668 ft) above sea level, close to the Spiti River, in the Spiti Valley of Himachal Pradesh, Lahaul and Spiti district, India. It is the largest monastery of the Spiti Valley and a religious training centre for lamas. It reportedly had 100 monks in 1855. The monastery is dedicated to Lochen Tulku, the 24th reincarnation of the great translator Lotsawa Rinchen Zangpo. It is about 12 km north of Kaza and 210 km from Manali by road.",
+    "nearby_hotels": [
+      {
+        "hotel_id": 10,
+        "name": "Hotel Spiti, Kaza",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/10"
+      }
+    ],
+    "image": "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_686b669186cf3.png",
+    "images": [
+      "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_686b669186cf3.png"
+    ],
+    "url": "https://hptdc.hp.gov.in/attraction-detail/6",
+    "source_url": "https://hptdc.hp.gov.in/attraction"
+  },
+  {
+    "attraction_id": 7,
+    "name": "Bhimakali Mata Temple, Sarahan",
+    "location": "Sarahan",
+    "description": "Bhimakali Temple is a Hindu temple at Sarahan in Himachal Pradesh, India. The temple is dedicated to the goddess Bhimakali, the presiding deity of the rulers of the former Bushahr state. The temple is situated about 180 kms from Shimla and it is considered as holy as 51 shakti peethas.\n\nHISTORY:\n\nThe temple was built in 13th century as a shrine dedicated to goddess Durga, locally known as Bhimakali, and is revered as one of the 51 sacred shakti peethas . She is the kuldevi of the rulers of the erstwhile Bushehr state. The temple is a popular pilgrimage site in Himachal Pradesh. Raja Padam Singh contributed towards rebuilding the temple in the 1920s.\n\nAccording to one legend, during Daksha Yagna, the Ear of Sati Devi fell here when Lord Vishnu cut the pieces of her body carried by heartbroken Lord Shiva. Other legend states that this area was under the rule of a Demon called Banasura, the great-grandson of king Prahlad an ardent devotee of Lord Vishnu. Due to the Usha-Anirudh affair, Lord Krishna fought here with him, and in this battle, Lord Siva stood against the former. The legend goes that the head of the defeated king Banasura was buried in front of the entry gate now marked as a raised platform to the first courtyard. After Banasura, Pradyumna son of Lord Krishna ruled this area. Then the ruling king constructed this temple recognizing Devi Bhimakali as the presiding deity of this area.",
+    "nearby_hotels": [
+      {
+        "hotel_id": 29,
+        "name": "Hotel Srikhand, Sarahan",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/29"
+      }
+    ],
+    "image": "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_686b680ad29d9.png",
+    "images": [
+      "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_686b680ad29d9.png"
+    ],
+    "url": "https://hptdc.hp.gov.in/attraction-detail/7",
+    "source_url": "https://hptdc.hp.gov.in/attraction"
+  },
+  {
+    "attraction_id": 8,
+    "name": "Sun rising view from Keylong",
+    "location": null,
+    "description": "Keylong is the district head quarters of Lahaul and Spifi. At an altitude of 3156 m. Keylong is situated on the main trade route between the Rohtang and Baralacha passes above the Bhaga river. Most of the government offices are located at Keylong. This is also the hub-centre of all commercial activity with a regular bazaar. Naturally Keylong is the most populated and busy village of the Lahaul valley. As far as communication facilities are concerned, there are police and telegraph radio nets, telephone exchange at Keylong and postal service throughout the valley. There are three light TV transmitter has been installed one in Sumnam village, second in Baring & third in Udaipur. In the past Keylong was home for the Moravian missionaries.",
+    "nearby_hotels": [
+      {
+        "hotel_id": 11,
+        "name": "Hotel Chanderbhaga, Keylong",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/11"
+      }
+    ],
+    "image": "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_686b6932f2d09.png",
+    "images": [
+      "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_686b6932f2d09.png"
+    ],
+    "url": "https://hptdc.hp.gov.in/attraction-detail/8",
+    "source_url": "https://hptdc.hp.gov.in/attraction"
+  },
+  {
+    "attraction_id": 9,
+    "name": "Manimahesh Kailash & Lake, Bharmour",
+    "location": "Bharmour",
+    "description": "Manimahesh Kailash , also known as Chamba Kailash , is a mountain in the Himalayas, and one of the Panch Kailash mountains mentioned in Sanātana Dharma. At a height of 5,653 metres (18,547 ft), it stands high over the Manimahesh Lake, and is believed to be the abode of Lord Shiva, the Hindu deity. It is also believed that the Hindu deity Shiva's disciple Mani lives here, and that Shiva occasionally comes to this mountain for some time. It is located in the Bharmour subdivision of the Chamba district in the Indian state of Himachal Pradesh. It is the fifth most important peak among the group of five separate peaks in Himalayas in separate locations collectively known as the Panch Kailash or \"Five Kailashas\", the others being Mount Kailash in first place, Adi Kailash in second, Shikhar Kailash (Shrikhand Mahadev Kailash) in third, and Kinnaur Kailash in fourth place in terms of importance.",
+    "nearby_hotels": [
+      {
+        "hotel_id": 8,
+        "name": "Hotel Gaurikund, Bharmour",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/8"
+      }
+    ],
+    "image": "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_686b6b51c0462.png",
+    "images": [
+      "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_686b6b51c0462.png"
+    ],
+    "url": "https://hptdc.hp.gov.in/attraction-detail/9",
+    "source_url": "https://hptdc.hp.gov.in/attraction"
+  },
+  {
+    "attraction_id": 10,
+    "name": "Prashar Temple & Lake, Mandi",
+    "location": "Mandi",
+    "description": "Located at an altitude of 2730 mtr. Prashar is known for Prashar lake, sloppy meadows, dense forest and the panoramic view of snow clad ranges of Dhauladhar. The “Prashar Lake” which has perimeter of about 300 mtr. is decorated by a floating island in it. Its crystal clear water adds to the charm of this scenic spot. Traditionally, it is believed that the lake was formed as result of striking of rod (Gurj) by Rishi Prashar and water came out and took shape of the lake. An ancient Pagoda style temple dedicated to the Rishi Prashar, the patron God of Mandi region, stands besides the lake. The temple has been constructed by the King Ban Sen in 13-14th century with the Rishi being present in the form of a Pindi (stone). It is also said that the whole temple was built by using single deodar tree and it took 12 years to complete the temple construction. A walk around the lake gives a mystical experience of calmness of the surroundings. A visit to Parashar is a perfect blend of spiritual journey and exploring into the serene and beautiful Himalayan mountains. Several camping sites are also located here and it is the base for numerous easy & hard treks.People from Mandi and other adjoining Districts visit the place for worshiping Prashar Rishi and believe that their wishes shall be fulfilled by blessings of the Rishi. In the month of June “Saranauhali” fair takes place which is attended by large number of locals from Mandi and Kullu Districts.",
+    "nearby_hotels": [
+      {
+        "hotel_id": 72,
+        "name": "Hotel Tourist Inn, Rewalsar",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/72"
+      }
+    ],
+    "image": "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_686e514a0a5f4.png",
+    "images": [
+      "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_686e514a0a5f4.png"
+    ],
+    "url": "https://hptdc.hp.gov.in/attraction-detail/10",
+    "source_url": "https://hptdc.hp.gov.in/attraction"
+  },
+  {
+    "attraction_id": 11,
+    "name": "Govind Sagar Lake, Bilaspur",
+    "location": "Bilaspur",
+    "description": "Gobind Sagar Lake is a reservoir situated in Una and Bilaspur districts of Himachal Pradesh, India. Formed by the Bhakra Dam on the river Sutlej, the reservoir is named in honour of Guru Gobind Singh, the tenth Sikh guru. One of the world's highest gravity dams, the Bhakra Dam rises nearly 225.5 m above its lowest foundations. Under the supervision of the American dam-builder, Harvey Slocum, work began in 1955 and was completed in 1962. To maintain the water level, the flow of the river Beas was channelized to Gobind Sagar by the Beas-Sutlej link which was accomplished in 1976.",
+    "nearby_hotels": [
+      {
+        "hotel_id": 44,
+        "name": "Hotel Lakeview, Bilaspur",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/44"
+      }
+    ],
+    "image": "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_686f6795d8468.png",
+    "images": [
+      "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_686f6795d8468.png"
+    ],
+    "url": "https://hptdc.hp.gov.in/attraction-detail/11",
+    "source_url": "https://hptdc.hp.gov.in/attraction"
+  },
+  {
+    "attraction_id": 12,
+    "name": "Solang Valley Kullu Manali",
+    "location": null,
+    "description": "Solang Valley derives its name from a combination of the words Solang (Nearby village) and Nallah (water stream). It is a side valley at the top of the Kullu Valley in Himachal Pradesh, India on the way to Rohtang Pass, and is known for its summer and winter sports conditions. The sports most commonly offered are parachuting, paragliding, skating, and zorbing",
+    "nearby_hotels": [
+      {
+        "hotel_id": 62,
+        "name": "Hotel Kunzam, Manali",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/62"
+      }
+    ],
+    "image": "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_686f689723d76.png",
+    "images": [
+      "https://hptdc.hp.gov.in/public/uploads/tourist_attraction/tourist_686f689723d76.png"
+    ],
+    "url": "https://hptdc.hp.gov.in/attraction-detail/12",
+    "source_url": "https://hptdc.hp.gov.in/attraction"
+  }
+]

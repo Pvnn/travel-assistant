@@ -1,0 +1,67 @@
+                                     HPTDC Hotels
+Sr. No Name of Hotel               City          District       Email
+   1   Hotel Apple Blossom         Fagu          Shimla         fagu@hptdc.in
+   2   Hotel Baghal                Darlaghat     Solan          darlaghat@hptdc.in
+   3   Hotel Bhagsu                Mcleodganj    Kangra         bhagsu@hptdc.in
+   4   Hotel Bushehr Regency       Rampur        Shimla         rampur@hptdc.in
+   5   Hotel Champak               Chamba        Chamba         chamba@hptdc.in
+   6   Hotel Chanderbhaga          Keylong       Lahaul-Spiti   keylong@hptdc.in
+   7   Hotel Chanshal              Rohru         Shimla         rohru@hptdc.in
+   8   Hotel Chintpurni Heights    Bharwain      Una            chintpurni@hptdc.in
+   9   Hotel Devdar                Khajjiar      Chamba         khajjiar@hptdc.in
+  10 Hotel Dhauladhar              Dharamshala Kangra           dhauladhar@hptdc.in
+  11 Hotel Gaurikund               Bharmour      Chamba         chamba@hptdc.in
+  12 Hotel Geetanjali              Dalhousie     Chamba         geetanjali@hptdc.in
+  13 Hotel Golf Glade              Naldehra      Shimla         naldehra@hptdc.in
+  14 Hotel Hamir                   Hamirpur      Hamirpur       hamirpur@hptdc.in
+  15 Hotel Hatu                    Narkanda      Shimla         hatu@hptdc.in
+  16 Hotel Hilltop                 Swarghat      Bilaspur       swarghat@hptdc.in
+  17 Hotel Holiday Home            Shimla        Shimla         hhh@hptdc.in
+  18 Hotel Iravati                 Chamba        Chamba         chamba@hptdc.in
+  19 Hotel Jawalaji                Jawalamukhi   Kangra         jawalaji@hptdc.in
+  20 Hotel Kinner Kailash          Kalpa         Kinnaur        kalpa@hptdc.in
+  21 Hotel Kunal                   Dharamshala Kangra           kunal@hptdc.in
+  22 Hotel Kunzam                  Manali        Kullu          kunzam@hptdc.in
+  23 Hotel Lakeview                Bilaspur      Bilaspur       bilaspur@hptdc.in
+  24 Hotel Mamleshwar              Chindi        Mandi          chindi@hptdc.in
+  25 Hotel Manimahesh              Dalhousie     Chamba         manimahesh@hptdc.in
+  26 Hotel Meghdoot                Kiari Ghat    Solan          kiarighat@hptdc.in
+  27 Hotel Neugal                  Palampur      Kangra         palampur@hptdc.in
+  28 Hotel New Ros Common          Kasauli       Solan          kasauli@hptdc.in
+  29 Hotel Nupur                   Nurpur        Kangra         dharamshala@hptdc.in
+  30 Hotel Peterhof                Shimla        Shimla         peterhof@hptdc.in
+  31 Hotel Pinewood                Barog         Solan          pinewood@hptdc.in
+  32 Hotel Renuka                  Renuka Ji     Sirmaur        renukaji@hptdc.in
+  33 Hotel Ros Common              Kasauli       Solan          kasauli@hptdc.in
+  34 Hotel Sarvari                 Kullu         Kullu          sarvarikullu@hptdc.in
+  35 Hotel Shiwalik                Parwanoo      Solan          shiwalik@hptdc.in
+  36 Hotel Spiti                   Kaza          Lahaul-Spiti   kaza@hptdc.in
+  37 Hotel Srikhand                Sarahan       Shimla         sarahan@hptdc.in
+  38 Hotel Suket                   Sundernagar   Mandi          suket@hptdc.in
+  39 Hotel Tea Bud                 Palampur      Kangra         palampur@hptdc.in
+  40 Hotel Tourist Inn             Rewalsar      Mandi          rewalsar@hptdc.in
+  41 Hotel Tourist Inn             Rajgarh       Sirmaur        rajgarh@hptdc.in
+  42 Hotel Uhl                     Jogindernagar Mandi          jogindernagar@hptdc.in
+  43 Hotel Willy's Park            Shimla        Shimla         willyspark@hptdc.in
+       (only commercial rooms)
+  44 Hotel Yamuna                  Paonta Sahib   Sirmaur       paonta@hptdc.in
+  45 The Camping Site              Pong Dam       Kangra        dharamshala@hptdc.in
+  46 The Club House                Mcleodganj     Kangra        club.dharamshala@hptdc.in
+  47 The Giriganga Resort          Khara Pathar   Shimla        giriganga@hptdc.in
+  48 The Log Huts                  Manali         Kullu         loghutsmanali@hptdc.in
+  49 The Palace                    Chail          Solan         palace@hptdc.in
+  50 Yatri Niwas                   Chamunda Ji    Kangra        chamunda@hptdc.in
+  51 Himachal Bhawan               Chandigarh     Chandigarh    bhawanchd@hptdc.in
+       (only commercial rooms)
+                                      HPTDC Cafes
+Sr. No. Name of Café               City          District       Email
+   1    Cafe Atal                  Sissu         Lahaul-Spiti   manali@hptdc.in
+   2    Cafe Auhar                 Bilaspur      Bilaspur       bilaspur@hptdc.in
+   3    Cafe Lalit                 Kufri         Shimla         fagu@hptdc.in
+   4    Cafe Monal                 Kullu         Kullu          kullu@hptdc.in
+   5    Cafe Pinewood              Barog         Solan          pinewood@hptdc.in
+   6    Cafe Ravi View             Chamba        Chamba         chamba@hptdc.in
+   7    Cafe Satluj                Rampur        Shimla         rampur@hptdc.in
+   8    Club House                 Manali        Kullu          clubhouse@hptdc.in
+   9    Goofa Ashiana Restaurant   Shimla        Shimla         ashiana@hptdc.in
+

@@ -1,0 +1,254 @@
+[
+  {
+    "circuit_id": 1,
+    "circuit_name": "Satluj Circuit",
+    "package_name": "CHAIL TOUR",
+    "duration": "Minimum 3 days",
+    "distance": "495 Kms",
+    "route": "Delhi – Chandigarh – Parwanoo – Kasauli – Barog – Chail – Chandigarh.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/1"
+  },
+  {
+    "circuit_id": 1,
+    "circuit_name": "Satluj Circuit",
+    "package_name": "RENUKAJI TOUR",
+    "duration": "Minimum 2 days",
+    "distance": "295 Kms Approx.",
+    "route": "Chandigarh-Paonta-Nahan-Renuka-Chandigarh.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/1"
+  },
+  {
+    "circuit_id": 1,
+    "circuit_name": "Satluj Circuit",
+    "package_name": "APPLE VALLEY TOUR",
+    "duration": "Minimum 4 days",
+    "distance": "378 Kms Approx.",
+    "route": "Shimla – Kharapathar – Sarahan (via Rohru, Rampur) – Narkanda – Shimla.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/1"
+  },
+  {
+    "circuit_id": 1,
+    "circuit_name": "Satluj Circuit",
+    "package_name": "HERITAGE TOUR",
+    "duration": "Minimum 2 days",
+    "distance": "106 Kms Approx.",
+    "route": "Shimla-Naldehra-Chail-Shimla.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/1"
+  },
+  {
+    "circuit_id": 1,
+    "circuit_name": "Satluj Circuit",
+    "package_name": "PABBAR VALLEY TOUR",
+    "duration": "Minimum 5 days",
+    "distance": "502 Kms Approx.",
+    "route": "Chandigarh-Renuka-Paonta-Hatkoti-Kharapathar-Shimla-Chail-Kasauli-Chandigarh.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/1"
+  },
+  {
+    "circuit_id": 1,
+    "circuit_name": "Satluj Circuit",
+    "package_name": "MONAL TOUR",
+    "duration": "Minimum 4 days",
+    "distance": "350 Kms Approx.",
+    "route": "Narkanda-Sarahan-Fagu-Shimla.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/1"
+  },
+  {
+    "circuit_id": 1,
+    "circuit_name": "Satluj Circuit",
+    "package_name": "TEMPLE TOUR",
+    "duration": "Minimum 3 days",
+    "distance": "250 Kms Approx.",
+    "route": "Chail – Narkanda-Sarahan-Hatkoti-Chail.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/1"
+  },
+  {
+    "circuit_id": 2,
+    "circuit_name": "Dhauladhar Circuit",
+    "package_name": "TEMPLE TOUR",
+    "duration": "Minimum 3 days",
+    "distance": "215 Kms Approx.",
+    "route": "Jwalamukhi-Mahakaleshwar-Chintpurni-Bajreshwari Devi-Chamundaji-Baijnath-Sujanpur-Jwalamuhki.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/2"
+  },
+  {
+    "circuit_id": 2,
+    "circuit_name": "Dhauladhar Circuit",
+    "package_name": "DHARAMSHALA CHAMUNDA TOUR",
+    "duration": "Minimum 2 days",
+    "distance": "183 Kms Approx.",
+    "route": "Chamunda Devi – Bajreshwari Devi – Jwalaji – Chintpurni – Dharamsala.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/2"
+  },
+  {
+    "circuit_id": 2,
+    "circuit_name": "Dhauladhar Circuit",
+    "package_name": "MONASTIC TOUR",
+    "duration": "Minimum 1 day",
+    "distance": "120 Kms Approx.",
+    "route": "Dharamsala-Mcleodganj-Sidbari (Norbolinka)-Tashijong-Bir-Dharamsala.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/2"
+  },
+  {
+    "circuit_id": 2,
+    "circuit_name": "Dhauladhar Circuit",
+    "package_name": "HERITAGE TOUR",
+    "duration": "Minimum 1 day",
+    "distance": "170 Kms Approx.",
+    "route": "Dharamsala – Kangra – Masrur – Nurpur – Dharamsala.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/2"
+  },
+  {
+    "circuit_id": 2,
+    "circuit_name": "Dhauladhar Circuit",
+    "package_name": "TEA GARDEN TOUR",
+    "duration": "Minimum 2 days",
+    "distance": null,
+    "route": "Dharamsala-Palampur-Andratta-Bajinath-Joginder Nagar-Dharamsala.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/2"
+  },
+  {
+    "circuit_id": 2,
+    "circuit_name": "Dhauladhar Circuit",
+    "package_name": "LEISURE TOUR",
+    "duration": "Minimum 2 days",
+    "distance": "95 Kms Approx.",
+    "route": "Chamba-Khajjiar-Dalhousie-Chamba.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/2"
+  },
+  {
+    "circuit_id": 2,
+    "circuit_name": "Dhauladhar Circuit",
+    "package_name": "BHARMOUR TOUR",
+    "duration": "Minimum 4 days",
+    "distance": null,
+    "route": "Dharamsala-Dalhousie-Khajjiar-Chamba-Bharmour-Dharmsala.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/2"
+  },
+  {
+    "circuit_id": 3,
+    "circuit_name": "Beas Circuit",
+    "package_name": "PARVATI VALLEY TOUR",
+    "duration": "Minimum 3 days",
+    "distance": "292 Kms Approx.",
+    "route": "Mandi-Rewalsar-Kullu-Manikaran-Mandi",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/3"
+  },
+  {
+    "circuit_id": 3,
+    "circuit_name": "Beas Circuit",
+    "package_name": "RIVER VIEW TOUR",
+    "duration": "Minimum 3 days",
+    "distance": null,
+    "route": "Manali – Vashist – Naggar – Kullu – Manikaran – Raison – Katrain Manali.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/3"
+  },
+  {
+    "circuit_id": 3,
+    "circuit_name": "Beas Circuit",
+    "package_name": "CHANDER BHAGA TOUR",
+    "duration": "Minimum 4 days",
+    "distance": null,
+    "route": "Manali-Rohtang Pass-Khoksar-Sissu-Gondla-Tandi-Keylong-Udaipur-Triloknath-Keylong-Kardang-Manali.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/3"
+  },
+  {
+    "circuit_id": 3,
+    "circuit_name": "Beas Circuit",
+    "package_name": "KUNZUM TOUR",
+    "duration": "Minimum 4 days",
+    "distance": null,
+    "route": "Manali-Rohtang Pass-Gramphu-Chhatru-Batal-Kunzum Pass-Losar-Kaza-Kee-Kibber-Manali.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/3"
+  },
+  {
+    "circuit_id": 3,
+    "circuit_name": "Beas Circuit",
+    "package_name": "MANALI LEH TOUR",
+    "duration": "Minimum 4 days",
+    "distance": null,
+    "route": "Manali-Rohtang Pass-Koksar-Tandi-Keylong-Darcha- Baralacha Pass-Sarchu-Lachungla-Pang-Dabring-Tangla-La-Karu-Leh.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/3"
+  },
+  {
+    "circuit_id": 3,
+    "circuit_name": "Beas Circuit",
+    "package_name": "BEAS TOUR",
+    "duration": "Minimum 3 days",
+    "distance": "396 Kms Approx.",
+    "route": "Mandi – Manikaran – Kullu – Raison – Manali – Rohtang- Naggar- Mandi.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/3"
+  },
+  {
+    "circuit_id": 6,
+    "circuit_name": "Tribal Circuit",
+    "package_name": "TRIBAL TOUR",
+    "duration": "Minimum 3 days",
+    "distance": "Minimum 3 days",
+    "route": "Sarahan – Bhaba – Karcham – Sangla – Rakchham – Chitkul – Sangla – Sarahan.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/6"
+  },
+  {
+    "circuit_id": 6,
+    "circuit_name": "Tribal Circuit",
+    "package_name": "TRIBAL TOUR 3",
+    "duration": "Minimum 4 days",
+    "distance": null,
+    "route": "Sarahan-Nako-Tabo-Dhankar-Kaza-Key-Kibber-Pooh-Sangla-Sarahan.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/6"
+  },
+  {
+    "circuit_id": 6,
+    "circuit_name": "Tribal Circuit",
+    "package_name": "TRIBAL TOUR 4",
+    "duration": "Minimum 3 days",
+    "distance": null,
+    "route": "Kaza-Dhankar-Pin Valley-Tabo-Kaza",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/6"
+  },
+  {
+    "circuit_id": 6,
+    "circuit_name": "Tribal Circuit",
+    "package_name": "TRIBAL TOUR 5",
+    "duration": "Minimum 3 days",
+    "distance": null,
+    "route": "Kaza-Kee-Kibber-Losar-Kunzum-Kaza.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/6"
+  },
+  {
+    "circuit_id": 6,
+    "circuit_name": "Tribal Circuit",
+    "package_name": "TRIBAL TOUR 6",
+    "duration": "Minimum 2 days",
+    "distance": null,
+    "route": "Keylong – Udaipur – Triloknath – Kardang – Gondla – Keylong",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/6"
+  },
+  {
+    "circuit_id": 6,
+    "circuit_name": "Tribal Circuit",
+    "package_name": "TRIBAL TOUR 7",
+    "duration": "Minimum 3 days",
+    "distance": null,
+    "route": "Keylong – Darcha – Patseo – Zingzingbar – Baralacha – Sarchu – Keylong.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/6"
+  },
+  {
+    "circuit_id": 6,
+    "circuit_name": "Tribal Circuit",
+    "package_name": "TRIBAL TOUR 8",
+    "duration": "Minimum 4 days",
+    "distance": null,
+    "route": "Keylong – Sarchu- Lachalangla – Pang – Tanglangla – Uphsi – Leh – Keylong.",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/6"
+  },
+  {
+    "circuit_id": 6,
+    "circuit_name": "Tribal Circuit",
+    "package_name": "TRIBAL TOUR 2",
+    "duration": "Minimum 3 days",
+    "distance": null,
+    "route": "Sarahan-Sangla-Kalpa-Pawari-Morang-Jangi-Pooh-Nako-Sarahan",
+    "source_url": "https://hptdc.hp.gov.in/tourist-circuits-detail/6"
+  }
+]

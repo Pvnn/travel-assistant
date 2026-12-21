@@ -1,0 +1,34 @@
+{
+  "source": "https://hptdc.hp.gov.in",
+  "scraped_at_utc": "2026-12-21T06:02:57.134498+00:00",
+  "requests_made": 102,
+  "errors": [],
+  "skipped_disallowed_count": 0,
+  "counts": {
+    "hotels": 55,
+    "cafes_restaurants": 9,
+    "attractions": 12,
+    "tourist_circuits": 4,
+    "tour_packages": 28,
+    "offices_contacts": 21,
+    "guide_and_policy_pages": 9,
+    "pdf_directory_extracted": true,
+    "packages_pdf_extracted": true,
+    "knowledge_base_docs": 93
+  },
+  "hotel_field_coverage": {
+    "name": "55/55",
+    "district": "55/55",
+    "city": "55/55",
+    "categories": "28/55",
+    "description": "55/55",
+    "facilities": "54/55",
+    "address": "54/55",
+    "email": "55/55",
+    "phones": "53/55",
+    "distances": "54/55",
+    "nearby_hotels": "52/55",
+    "images": "55/55"
+  },
+  "packages_pdf_url": "https://hptdc.hp.gov.in/public/uploads/ads/PDF_6af70e958dff7.PDF"
+}

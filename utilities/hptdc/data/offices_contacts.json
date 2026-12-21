@@ -1,0 +1,234 @@
+[
+  {
+    "type": "marketing_office",
+    "city": "Shimla",
+    "address": "THE MALL, SHIMLA -171001",
+    "phone": "(0177) 2652561, 2652557",
+    "fax": null,
+    "emails": [
+      "shimla@hptdc.in"
+    ],
+    "source_url": "https://hptdc.hp.gov.in/contacts"
+  },
+  {
+    "type": "marketing_office",
+    "city": "Manali",
+    "address": "THE MALL, MANALI -175131",
+    "phone": "(01902) 253531",
+    "fax": "(01902) 252325",
+    "emails": [
+      "manali@hptdc.in"
+    ],
+    "source_url": "https://hptdc.hp.gov.in/contacts"
+  },
+  {
+    "type": "marketing_office",
+    "city": "Kullu",
+    "address": "DHALPUR, KULLU – 175101",
+    "phone": "(01902) 222349",
+    "fax": null,
+    "emails": [
+      "kullu@hptdc.in"
+    ],
+    "source_url": "https://hptdc.hp.gov.in/contacts"
+  },
+  {
+    "type": "marketing_office",
+    "city": "Dharamshala",
+    "address": "KOTWALI BAZAR, DHARAMSALA – 176215",
+    "phone": "9418022250",
+    "fax": null,
+    "emails": [
+      "modharamshala@hptdc.in"
+    ],
+    "source_url": "https://hptdc.hp.gov.in/contacts"
+  },
+  {
+    "type": "marketing_office",
+    "city": "Chandigarh",
+    "address": "HPTDC Marketing Office, Plot No-4, Himachal Bhawan, Shop No-1, Sector-28 B, Madhya Marg, Chandigarh",
+    "phone": "0172-2637504, 2637604",
+    "fax": null,
+    "emails": [
+      "chandigarh@hptdc.in"
+    ],
+    "source_url": "https://hptdc.hp.gov.in/contacts"
+  },
+  {
+    "type": "marketing_office",
+    "city": "New Delhi",
+    "address": "Himachal Bhawan, 27 Sikandra Road,, New Delhi-110001. (Near Mandi House Metro station)",
+    "phone": "011- 23716689 / 23325320/ 23324764",
+    "fax": null,
+    "emails": [
+      "newdelhi@hptdc.in"
+    ],
+    "source_url": "https://hptdc.hp.gov.in/contacts"
+  },
+  {
+    "type": "marketing_office",
+    "city": "Ahmedabad",
+    "address": "205, SHILP-II NEAR INCOME TAX OFFICE,, ASHRAM ROAD, AHMEDABAD – 380009",
+    "phone": "(079) 27544800",
+    "fax": "(079) 27544548",
+    "emails": [
+      "ahmedabad@hptdc.in"
+    ],
+    "source_url": "https://hptdc.hp.gov.in/contacts"
+  },
+  {
+    "type": "marketing_office",
+    "city": "Mumbai",
+    "address": "36, WORLD TRADE CENTRE, CUFFE PARADE, MUMBAI – 400005",
+    "phone": "(022) 22180080, 22181123",
+    "fax": null,
+    "emails": [
+      "mumbai@hptdc.in"
+    ],
+    "source_url": "https://hptdc.hp.gov.in/contacts"
+  },
+  {
+    "type": "marketing_office",
+    "city": "Kolkata",
+    "address": "2H, 2ND FLOOR, ELECTRONIC CENTRE, 1/1 A,, BIPLABI ANUKUL CHANDRA ST. KOLKATA-700072",
+    "phone": "(033) 22126361",
+    "fax": "(033) 22127470",
+    "emails": [
+      "kolkata@hptdc.in"
+    ],
+    "source_url": "https://hptdc.hp.gov.in/contacts"
+  },
+  {
+    "type": "marketing_office",
+    "city": "Chennai",
+    "address": "TAMILNADU TOURISM COMPLEX, WALLAJAH ROAD, CHENNAI – 600102",
+    "phone": "9857713000",
+    "fax": "(044) 25333689",
+    "emails": [
+      "chennai@hptdc.in"
+    ],
+    "source_url": "https://hptdc.hp.gov.in/contacts"
+  },
+  {
+    "type": "general_sales_agent",
+    "city": "Kolkata",
+    "address": "M/s Diamond Tours & Travels,30, Jadunath Road, Opp. Indian Airlines House, Kolkata – 700012",
+    "phone": "(033) 22259639",
+    "fax": "(033) 22376714",
+    "emails": [
+      "diatvl@vsnl.net"
+    ],
+    "source_url": "https://hptdc.hp.gov.in/contacts"
+  },
+  {
+    "type": "general_sales_agent",
+    "city": "Kolkata",
+    "address": "M/s The Wheels Tours & Travels,171F, Rash Behari Avenue, Kolkata- 700019",
+    "phone": "(033) 24601886",
+    "fax": "(033) 24402881",
+    "emails": [
+      "wheelstt@hotmail.com"
+    ],
+    "source_url": "https://hptdc.hp.gov.in/contacts"
+  },
+  {
+    "type": "general_sales_agent",
+    "city": "Kolkata",
+    "address": "M/s Himalchura Travels & Tours, P-263, STI Scheme-IV(M), CIT, Kolkata – 700010, www.himalchura.com, www.himalchura.in",
+    "phone": "(033) 23633000",
+    "fax": "(033) 23631718",
+    "emails": [
+      "himalchura@gmail.com"
+    ],
+    "source_url": "https://hptdc.hp.gov.in/contacts"
+  },
+  {
+    "type": "general_sales_agent",
+    "city": "Delhi",
+    "address": "M/s Adotrip.com Pvt. Ltd.,, Near Round black, 3rd Plot No. 48, Tower No. 1,, Bild High Construction, Rama road, Industrial area,, New Delhi-110015",
+    "phone": "7428001455",
+    "fax": null,
+    "emails": [
+      "founder@adotrip.com"
+    ],
+    "source_url": "https://hptdc.hp.gov.in/contacts"
+  },
+  {
+    "type": "general_sales_agent",
+    "city": "Thane",
+    "address": "M/s Uday Enterprises, 105/ B, Jagruti Apartments, Opp. Shivaji chowk,, Bombay Thane, 400605",
+    "phone": "9987445511",
+    "fax": null,
+    "emails": [
+      "tourseva@gmail.com"
+    ],
+    "source_url": "https://hptdc.hp.gov.in/contacts"
+  },
+  {
+    "type": "general_sales_agent",
+    "city": "New Delhi",
+    "address": "Trail Blazer Tours India Pvt. Ltd., 2e/23, Orion Plaza, 303-304, 3rd Floor, Jhandewalan Extension, (Opp. Metro Station), New Delhi-110055",
+    "phone": "9310534000, 9810619208 Tel: 011-42838036",
+    "fax": null,
+    "emails": [
+      "mpathak@tbi.co.in",
+      "rajesh@tbi.co.in"
+    ],
+    "source_url": "https://hptdc.hp.gov.in/contacts"
+  },
+  {
+    "type": "general_sales_agent",
+    "city": "New Delhi",
+    "address": "M/s Agnihotri Hotel & Impex Pvt. Ltd., L-101, Dua Complex, 24, Veer Savarkar Block, Shakarpur, Vikas Marg, New Delhi-110092",
+    "phone": "9910433151, 9871724144",
+    "fax": null,
+    "emails": [
+      "munim2k2@gmail.com"
+    ],
+    "source_url": "https://hptdc.hp.gov.in/contacts"
+  },
+  {
+    "type": "general_sales_agent",
+    "city": "Pune",
+    "address": "Aumkar Tours & Travels, Nandan Pride, Opp. Karve Statue, Karve Road, Kothrud, Pune-400029, Branch Office:, Devdha Manzil, 2nd Floor, D. REGE Road, Shivaji Park, Dadar, Mumbai. Tel: (022) 24450622, 32936166, www.aumkartourstravels.com",
+    "phone": "(022) 24450622, 32936166",
+    "fax": "(020) 25382348",
+    "emails": [
+      "aumkartourstravels@gmail.com"
+    ],
+    "source_url": "https://hptdc.hp.gov.in/contacts"
+  },
+  {
+    "type": "general_sales_agent",
+    "city": "Kochi",
+    "address": "Seasonal Trip, 55/1435, S.A. Road, Kadavanthra, Kochi, Kerala-Pin-682020, www.seasonaltrip.com",
+    "phone": "0484 4073333, Mob: 9961422333",
+    "fax": null,
+    "emails": [
+      "info@seasonaltrip.com"
+    ],
+    "source_url": "https://hptdc.hp.gov.in/contacts"
+  },
+  {
+    "type": "general_sales_agent",
+    "city": "Kolkata",
+    "address": "Himachal Tours, Shop No.108,, Chhedi Plaza Building,, 3, Chandni Chowk Street, Kolkata",
+    "phone": "9418011874",
+    "fax": null,
+    "emails": [
+      "harish_vyas2003@yahoo.com"
+    ],
+    "source_url": "https://hptdc.hp.gov.in/contacts"
+  },
+  {
+    "type": "general_sales_agent",
+    "city": "Jaipur",
+    "address": "M/s Sankalp Tour and Travels , G-29, Pink City Tower,, Near Peetal Factory, Bani Park, Jaipur",
+    "phone": "9413334965, 8233333391",
+    "fax": null,
+    "emails": [
+      "sales@sankalptours.in"
+    ],
+    "source_url": "https://hptdc.hp.gov.in/contacts"
+  }
+]

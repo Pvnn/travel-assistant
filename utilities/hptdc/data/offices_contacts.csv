@@ -1,0 +1,22 @@
+type,city,address,phone,fax,emails,source_url
+marketing_office,Shimla,"THE MALL, SHIMLA -171001","(0177) 2652561, 2652557",,shimla@hptdc.in,https://hptdc.hp.gov.in/contacts
+marketing_office,Manali,"THE MALL, MANALI -175131",(01902) 253531,(01902) 252325,manali@hptdc.in,https://hptdc.hp.gov.in/contacts
+marketing_office,Kullu,"DHALPUR, KULLU – 175101",(01902) 222349,,kullu@hptdc.in,https://hptdc.hp.gov.in/contacts
+marketing_office,Dharamshala,"KOTWALI BAZAR, DHARAMSALA – 176215",9418022250,,modharamshala@hptdc.in,https://hptdc.hp.gov.in/contacts
+marketing_office,Chandigarh,"HPTDC Marketing Office, Plot No-4, Himachal Bhawan, Shop No-1, Sector-28 B, Madhya Marg, Chandigarh","0172-2637504, 2637604",,chandigarh@hptdc.in,https://hptdc.hp.gov.in/contacts
+marketing_office,New Delhi,"Himachal Bhawan, 27 Sikandra Road,, New Delhi-110001. (Near Mandi House Metro station)",011- 23716689 / 23325320/ 23324764,,newdelhi@hptdc.in,https://hptdc.hp.gov.in/contacts
+marketing_office,Ahmedabad,"205, SHILP-II NEAR INCOME TAX OFFICE,, ASHRAM ROAD, AHMEDABAD – 380009",(079) 27544800,(079) 27544548,ahmedabad@hptdc.in,https://hptdc.hp.gov.in/contacts
+marketing_office,Mumbai,"36, WORLD TRADE CENTRE, CUFFE PARADE, MUMBAI – 400005","(022) 22180080, 22181123",,mumbai@hptdc.in,https://hptdc.hp.gov.in/contacts
+marketing_office,Kolkata,"2H, 2ND FLOOR, ELECTRONIC CENTRE, 1/1 A,, BIPLABI ANUKUL CHANDRA ST. KOLKATA-700072",(033) 22126361,(033) 22127470,kolkata@hptdc.in,https://hptdc.hp.gov.in/contacts
+marketing_office,Chennai,"TAMILNADU TOURISM COMPLEX, WALLAJAH ROAD, CHENNAI – 600102",9857713000,(044) 25333689,chennai@hptdc.in,https://hptdc.hp.gov.in/contacts
+general_sales_agent,Kolkata,"M/s Diamond Tours & Travels,30, Jadunath Road, Opp. Indian Airlines House, Kolkata – 700012",(033) 22259639,(033) 22376714,diatvl@vsnl.net,https://hptdc.hp.gov.in/contacts
+general_sales_agent,Kolkata,"M/s The Wheels Tours & Travels,171F, Rash Behari Avenue, Kolkata- 700019",(033) 24601886,(033) 24402881,wheelstt@hotmail.com,https://hptdc.hp.gov.in/contacts
+general_sales_agent,Kolkata,"M/s Himalchura Travels & Tours, P-263, STI Scheme-IV(M), CIT, Kolkata – 700010, www.himalchura.com, www.himalchura.in",(033) 23633000,(033) 23631718,himalchura@gmail.com,https://hptdc.hp.gov.in/contacts
+general_sales_agent,Delhi,"M/s Adotrip.com Pvt. Ltd.,, Near Round black, 3rd Plot No. 48, Tower No. 1,, Bild High Construction, Rama road, Industrial area,, New Delhi-110015",7428001455,,founder@adotrip.com,https://hptdc.hp.gov.in/contacts
+general_sales_agent,Thane,"M/s Uday Enterprises, 105/ B, Jagruti Apartments, Opp. Shivaji chowk,, Bombay Thane, 400605",9987445511,,tourseva@gmail.com,https://hptdc.hp.gov.in/contacts
+general_sales_agent,New Delhi,"Trail Blazer Tours India Pvt. Ltd., 2e/23, Orion Plaza, 303-304, 3rd Floor, Jhandewalan Extension, (Opp. Metro Station), New Delhi-110055","9310534000, 9810619208 Tel: 011-42838036",,mpathak@tbi.co.in; rajesh@tbi.co.in,https://hptdc.hp.gov.in/contacts
+general_sales_agent,New Delhi,"M/s Agnihotri Hotel & Impex Pvt. Ltd., L-101, Dua Complex, 24, Veer Savarkar Block, Shakarpur, Vikas Marg, New Delhi-110092","9910433151, 9871724144",,munim2k2@gmail.com,https://hptdc.hp.gov.in/contacts
+general_sales_agent,Pune,"Aumkar Tours & Travels, Nandan Pride, Opp. Karve Statue, Karve Road, Kothrud, Pune-400029, Branch Office:, Devdha Manzil, 2nd Floor, D. REGE Road, Shivaji Park, Dadar, Mumbai. Tel: (022) 24450622, 32936166, www.aumkartourstravels.com","(022) 24450622, 32936166",(020) 25382348,aumkartourstravels@gmail.com,https://hptdc.hp.gov.in/contacts
+general_sales_agent,Kochi,"Seasonal Trip, 55/1435, S.A. Road, Kadavanthra, Kochi, Kerala-Pin-682020, www.seasonaltrip.com","0484 4073333, Mob: 9961422333",,info@seasonaltrip.com,https://hptdc.hp.gov.in/contacts
+general_sales_agent,Kolkata,"Himachal Tours, Shop No.108,, Chhedi Plaza Building,, 3, Chandni Chowk Street, Kolkata",9418011874,,harish_vyas2003@yahoo.com,https://hptdc.hp.gov.in/contacts
+general_sales_agent,Jaipur,"M/s Sankalp Tour and Travels , G-29, Pink City Tower,, Near Peetal Factory, Bani Park, Jaipur","9413334965, 8233333391",,sales@sankalptours.in,https://hptdc.hp.gov.in/contacts

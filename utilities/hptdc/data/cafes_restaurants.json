@@ -1,0 +1,259 @@
+[
+  {
+    "cafe_id": 6,
+    "name": "Cafe Auhar",
+    "district": "Bilaspur",
+    "city": "Bilaspur",
+    "facilities": [
+      "Drive in, Parking, Restaurant with delicious cuisines (Capacity: 56 Pax)"
+    ],
+    "email": "bilaspur@hptdc.in",
+    "phones": [
+      "01978-222838"
+    ],
+    "nearby_hotels": [
+      {
+        "hotel_id": 44,
+        "name": "Hotel Lakeview, Bilaspur",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/44"
+      }
+    ],
+    "image": "https://hptdc.hp.gov.in/public/uploads/cafe_restaurant/banner_686fa61caff49.png",
+    "images": [
+      "https://hptdc.hp.gov.in/public/uploads/cafe_restaurant/banner_686fa61caff49.png"
+    ],
+    "url": "https://hptdc.hp.gov.in/cafe-restaurant-detail/6",
+    "source_url": "https://hptdc.hp.gov.in/cafe-restaurant-view"
+  },
+  {
+    "cafe_id": 8,
+    "name": "Cafe Ravi View",
+    "district": "Chamba",
+    "city": "Chamba",
+    "facilities": [
+      "Restaurant (Capacity: 72 Pax)"
+    ],
+    "email": "chamba@hptdc.in",
+    "phones": [
+      "01899-222671"
+    ],
+    "nearby_hotels": [
+      {
+        "hotel_id": 20,
+        "name": "Hotel Iravati, Chamba",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/20"
+      }
+    ],
+    "image": "https://hptdc.hp.gov.in/public/uploads/cafe_restaurant/banner_686fa6fe541ec.png",
+    "images": [
+      "https://hptdc.hp.gov.in/public/uploads/cafe_restaurant/banner_686fa6fe541ec.png"
+    ],
+    "url": "https://hptdc.hp.gov.in/cafe-restaurant-detail/8",
+    "source_url": "https://hptdc.hp.gov.in/cafe-restaurant-view"
+  },
+  {
+    "cafe_id": 5,
+    "name": "Cafe Monal",
+    "district": "Kullu",
+    "city": "Kullu",
+    "facilities": [
+      "Restaurant (Capacity: 40 Pax)",
+      "Confectionary Booth"
+    ],
+    "email": "kullu@hptdc.in",
+    "phones": [
+      "01902-222349"
+    ],
+    "nearby_hotels": [
+      {
+        "hotel_id": 60,
+        "name": "Hotel Sarvari, Kullu",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/60"
+      }
+    ],
+    "image": "https://hptdc.hp.gov.in/public/uploads/cafe_restaurant/banner_686fa5a4168c8.png",
+    "images": [
+      "https://hptdc.hp.gov.in/public/uploads/cafe_restaurant/banner_686fa5a4168c8.png"
+    ],
+    "url": "https://hptdc.hp.gov.in/cafe-restaurant-detail/5",
+    "source_url": "https://hptdc.hp.gov.in/cafe-restaurant-view"
+  },
+  {
+    "cafe_id": 10,
+    "name": "Club House",
+    "district": "Kullu",
+    "city": "Manali",
+    "facilities": [
+      "Restaurant (28 pax), Bar (16 pax), Conference Hall (40 pax), Multipurpose Hall (150-200 pax), Billiard Room, Table Tennis, Snooker, Carrom Board, Badminton, Chess, Parking, Outdoor catering"
+    ],
+    "email": "clubhouse@hptdc.in",
+    "phones": [
+      "01902-252141"
+    ],
+    "nearby_hotels": [
+      {
+        "hotel_id": 62,
+        "name": "Hotel Kunzam, Manali",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/62"
+      }
+    ],
+    "image": "https://hptdc.hp.gov.in/public/uploads/cafe_restaurant/banner_686fa7fdbb8c1.png",
+    "images": [
+      "https://hptdc.hp.gov.in/public/uploads/cafe_restaurant/banner_686fa7fdbb8c1.png"
+    ],
+    "url": "https://hptdc.hp.gov.in/cafe-restaurant-detail/10",
+    "source_url": "https://hptdc.hp.gov.in/cafe-restaurant-view"
+  },
+  {
+    "cafe_id": 9,
+    "name": "Cafe Atal",
+    "district": "Lahaul-Spiti",
+    "city": "Sissu",
+    "facilities": [
+      "Drive in, Parking, Restaurant with delicious cuisines.",
+      "Capacity: 72 Pax"
+    ],
+    "email": "manali@hptdc.in",
+    "phones": [
+      "01902-253197"
+    ],
+    "nearby_hotels": [
+      {
+        "hotel_id": 11,
+        "name": "Hotel Chanderbhaga, Keylong",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/11"
+      }
+    ],
+    "image": "https://hptdc.hp.gov.in/public/uploads/cafe_restaurant/banner_686fa79de66dc.png",
+    "images": [
+      "https://hptdc.hp.gov.in/public/uploads/cafe_restaurant/banner_686fa79de66dc.png"
+    ],
+    "url": "https://hptdc.hp.gov.in/cafe-restaurant-detail/9",
+    "source_url": "https://hptdc.hp.gov.in/cafe-restaurant-view"
+  },
+  {
+    "cafe_id": 3,
+    "name": "Cafe Lalit",
+    "district": "Shimla",
+    "city": "Kufri",
+    "facilities": [
+      "Restaurant (Capacity: 70 Pax), Lawn, Beer Bar, Ice Cream Parlour"
+    ],
+    "email": "fagu@hptdc.in",
+    "phones": [
+      "0177-2648223"
+    ],
+    "nearby_hotels": [
+      {
+        "hotel_id": 15,
+        "name": "Hotel Apple Blossom, Fagu",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/15"
+      }
+    ],
+    "image": "https://hptdc.hp.gov.in/public/uploads/cafe_restaurant/banner_686fa3ca3c870.png",
+    "images": [
+      "https://hptdc.hp.gov.in/public/uploads/cafe_restaurant/banner_686fa3ca3c870.png"
+    ],
+    "url": "https://hptdc.hp.gov.in/cafe-restaurant-detail/3",
+    "source_url": "https://hptdc.hp.gov.in/cafe-restaurant-view"
+  },
+  {
+    "cafe_id": 2,
+    "name": "Cafe Satluj",
+    "district": "Shimla",
+    "city": "Rampur",
+    "facilities": [],
+    "email": "rampur@hptdc.in",
+    "phones": [
+      "01782-233239"
+    ],
+    "nearby_hotels": [
+      {
+        "hotel_id": 70,
+        "name": "Hotel Bushehr Regency, Rampur",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/70"
+      }
+    ],
+    "image": "https://hptdc.hp.gov.in/public/uploads/cafe_restaurant/banner_686fa343454d2.png",
+    "images": [
+      "https://hptdc.hp.gov.in/public/uploads/cafe_restaurant/banner_686fa343454d2.png"
+    ],
+    "url": "https://hptdc.hp.gov.in/cafe-restaurant-detail/2",
+    "source_url": "https://hptdc.hp.gov.in/cafe-restaurant-view"
+  },
+  {
+    "cafe_id": 1,
+    "name": "Goofa Ashiana Restaurant",
+    "district": "Shimla",
+    "city": "Shimla",
+    "facilities": [
+      "Ashiana Restaurant (Capacity: 60 Pax),",
+      "Goofa Restaurant (Capacity: 46 Pax),",
+      "Open Air Terrace (Capacity: 40 Pax)",
+      "Conference Lounge (Capacity: 30-50 Pax)",
+      "Bar facility",
+      "Entire restaurant (on reservation) can serve lunch/ dinner for upto 250 pax",
+      "Singature dish: Jumbo Samosa",
+      "Himachali Dham available",
+      "Fast Food counter",
+      "Online Food Delivery available through Swiggy"
+    ],
+    "email": "ashiana@hptdc.in",
+    "phones": [
+      "0177 265 8464"
+    ],
+    "nearby_hotels": [
+      {
+        "hotel_id": 23,
+        "name": "Hotel Holiday Home, Shimla",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/23"
+      },
+      {
+        "hotel_id": 74,
+        "name": "Hotel Willy's Park, Shimla",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/74"
+      },
+      {
+        "hotel_id": 14,
+        "name": "Hotel Peterhof, Shimla",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/14"
+      }
+    ],
+    "image": "https://hptdc.hp.gov.in/public/uploads/cafe_restaurant/banner_6880b4bc7b123.png",
+    "images": [
+      "https://hptdc.hp.gov.in/public/uploads/cafe_restaurant/banner_6880b4bc7b123.png",
+      "https://hptdc.hp.gov.in/public/uploads/cafe_restaurant/1752063069_686e5c5dcdff6_unnamed (3).webp",
+      "https://hptdc.hp.gov.in/public/uploads/cafe_restaurant/1752063069_686e5c5dd037d_unnamed (1).webp",
+      "https://hptdc.hp.gov.in/public/uploads/cafe_restaurant/1752063069_686e5c5dd1fba_unnamed.webp",
+      "https://hptdc.hp.gov.in/public/uploads/cafe_restaurant/1752063069_686e5c5dd4aec_unnamed (4).webp"
+    ],
+    "url": "https://hptdc.hp.gov.in/cafe-restaurant-detail/1",
+    "source_url": "https://hptdc.hp.gov.in/cafe-restaurant-view"
+  },
+  {
+    "cafe_id": 4,
+    "name": "Cafe Pinewood",
+    "district": "Solan",
+    "city": "Barog",
+    "facilities": [
+      "Open Air Cafe, Drive in, Parking, Children Park, Handloom Shop"
+    ],
+    "email": "pinewood@hptdc.in",
+    "phones": [
+      "01792-238825"
+    ],
+    "nearby_hotels": [
+      {
+        "hotel_id": 16,
+        "name": "The Pinewood, Barog",
+        "url": "https://hptdc.hp.gov.in/hotel-detail/16"
+      }
+    ],
+    "image": "https://hptdc.hp.gov.in/public/uploads/cafe_restaurant/banner_686fa50be79ff.png",
+    "images": [
+      "https://hptdc.hp.gov.in/public/uploads/cafe_restaurant/banner_686fa50be79ff.png"
+    ],
+    "url": "https://hptdc.hp.gov.in/cafe-restaurant-detail/4",
+    "source_url": "https://hptdc.hp.gov.in/cafe-restaurant-view"
+  }
+]
