@@ -22,3 +22,5 @@ Thumbs.db
 # Scraped data
 backend/data/raw/*
 !backend/data/raw/.gitkeep
+
+research/
