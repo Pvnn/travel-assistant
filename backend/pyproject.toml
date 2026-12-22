@@ -7,7 +7,9 @@ authors = [
     { name = "Pavan Raj", email = "pvnnraj@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "fastapi[standard]==0.168.4",
+]
 
 [dependency-groups]
 dev = [
