@@ -7,7 +7,12 @@ authors = [
     { name = "Pavan Raj", email = "pvnnraj@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "alembic>=1.20.1",
+    "psycopg[binary]>=3.3.10",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy>=2.1.10",
+]
 
 [dependency-groups]
 dev = [
@@ -25,4 +30,9 @@ select = ["E", "F", "I"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["app", "ingestion"]
+known-third-party = ["alembic"]
 force-sort-within-sections = true
+
+[tool.ruff.lint.per-file-ignores]
+# Generated migrations have long lines.
+"alembic/versions/*" = ["E501"]
