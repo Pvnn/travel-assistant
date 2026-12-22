@@ -5,9 +5,7 @@ from app.config import settings
 
 app = FastAPI(title="Travel Assistant")
 
-origins = [
-    "http://localhost:3000"
-]
+origins = [origin.strip() for origin in settings.cors_origins.split(",")]
 
 app.add_middleware(
     CORSMiddleware,
@@ -17,6 +15,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 @app.get("/health")
 def health_check():
-    return {"status": "ok"  }
+    return {"status": "ok"}
