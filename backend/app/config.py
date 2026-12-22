@@ -15,6 +15,9 @@ class Settings(BaseSettings):
     postgres_host: str = "127.0.0.1"
     postgres_port: int = 5432
 
+    CORS_ORIGINS: str = "http://localhost:3000" #comma separted list of allowed origin
+
+
     @property
     def database_url(self) -> URL:
         return URL.create(
