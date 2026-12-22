@@ -1,0 +1,46 @@
+{
+  "external_id": 18,
+  "name": "The Hatu",
+  "city": "Narkanda",
+  "district": "Shimla",
+  "state": "HP",
+  "type": "hotel",
+  "price_band": "mid",
+  "categories": [
+    "wedding_destination"
+  ],
+  "address": "The Hatu, Narkanda, Dist. Shimla (H.P.) -171213",
+  "email": "hatu@hptdc.in",
+  "phones": [
+    "01782-242430"
+  ],
+  "distances": [
+    "Chandigarh to Narkanda : 175 KM – Five hours drive",
+    "Shimla Airport to Narkanda- 80 KM – Two hours drive"
+  ],
+  "raw_facilities": [
+    "Restaurant",
+    "Intercom, Drive in, Parking, Dish Satellite connection, LED TV",
+    "Taxi on demand",
+    "Doctor on call, Debit/Credit Cards accepted",
+    "Public Washroom"
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/18",
+  "amenities": [
+    {
+      "key": "parking",
+      "status": "yes",
+      "evidence": "Intercom, Drive in, Parking, Dish Satellite connection, LED TV"
+    },
+    {
+      "key": "restaurant",
+      "status": "yes",
+      "evidence": "Restaurant"
+    },
+    {
+      "key": "tv",
+      "status": "yes",
+      "evidence": "Intercom, Drive in, Parking, Dish Satellite connection, LED TV"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "external_id": 16,
+  "name": "The Pinewood",
+  "city": "Barog",
+  "district": "Solan",
+  "state": "HP",
+  "type": "hotel",
+  "price_band": "mid",
+  "categories": [
+    "wedding_destination"
+  ],
+  "address": "The Pinewood, Barog, District Solan, (HP) – 173212",
+  "email": "pinewood@hptdc.in",
+  "phones": [
+    "01792 – 238825–27"
+  ],
+  "distances": [
+    "Chandigarh to Barog: 57 KM – One an Half hours drive Kalka Railway Station to Barog- 34 KM – 40 minutes drive"
+  ],
+  "raw_facilities": [
+    "Restaurant, Bar, Open Air Cafe",
+    "Conference Hall New Block (Capacity 450 Pax Theater Style)",
+    "Conference Hall Old Block (Capacity 100 Pax Theater Style)",
+    "Drive in, Parking, LED TV, Billiard Room, Table Tennis, Intercom",
+    "Debit/Credit Cards also accepted",
+    "Children Park, Doctor on call, Taxi on demand, Room service, Handloom shop, local sightseeing on demand",
+    "Public Washroom"
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/16",
+  "amenities": [
+    {
+      "key": "restaurant",
+      "status": "yes",
+      "evidence": "Restaurant, Bar, Open Air Cafe"
+    },
+    {
+      "key": "bar",
+      "status": "yes",
+      "evidence": "Restaurant, Bar, Open Air Cafe"
+    },
+    {
+      "key": "conference_hall",
+      "status": "yes",
+      "evidence": "Conference Hall New Block (Capacity 450 Pax Theater Style)"
+    },
+    {
+      "key": "parking",
+      "status": "yes",
+      "evidence": "Drive in, Parking, LED TV, Billiard Room, Table Tennis, Intercom"
+    },
+    {
+      "key": "tv",
+      "status": "yes",
+      "evidence": "Drive in, Parking, LED TV, Billiard Room, Table Tennis, Intercom"
+    },
+    {
+      "key": "room_service",
+      "status": "yes",
+      "evidence": "Children Park, Doctor on call, Taxi on demand, Room service, Handloom shop, local sightseeing on demand"
+    }
+  ]
+}

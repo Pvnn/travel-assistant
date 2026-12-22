@@ -1,0 +1,56 @@
+{
+  "external_id": 66,
+  "name": "Hotel Neugal",
+  "city": "Palampur",
+  "district": "Kangra",
+  "state": "HP",
+  "type": "hotel",
+  "price_band": "mid",
+  "categories": [],
+  "address": "Hotel Neugal, Palampur (H.P. )- 176061",
+  "email": "palampur@hptdc.in",
+  "phones": [
+    "01894-233342"
+  ],
+  "distances": [
+    "Chandigarh to Palampur: 252 KM – Six and half hour drive",
+    "Shimla to Palampur: 200 KM – Six hour drive",
+    "Dharamshala to Palampur: 40 KM – 70 minutes drive"
+  ],
+  "raw_facilities": [
+    "Restaurant",
+    "Parking",
+    "Wifi facility",
+    "Room service",
+    "Laundry service (on call)",
+    "Public Washroom"
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/66",
+  "amenities": [
+    {
+      "key": "wifi",
+      "status": "yes",
+      "evidence": "Wifi facility"
+    },
+    {
+      "key": "parking",
+      "status": "yes",
+      "evidence": "Parking"
+    },
+    {
+      "key": "restaurant",
+      "status": "yes",
+      "evidence": "Restaurant"
+    },
+    {
+      "key": "room_service",
+      "status": "yes",
+      "evidence": "Room service"
+    },
+    {
+      "key": "laundry",
+      "status": "yes",
+      "evidence": "Laundry service (on call)"
+    }
+  ]
+}

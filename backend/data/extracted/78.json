@@ -1,0 +1,42 @@
+{
+  "external_id": 78,
+  "name": "Naldehra Cottages",
+  "city": "Naldehra",
+  "district": "Shimla",
+  "state": "HP",
+  "type": "cottage",
+  "price_band": "mid",
+  "categories": [
+    "loghuts_cottages"
+  ],
+  "address": "Hotel Golf Glade, Naldehra, Distt. Shimla (HP)",
+  "email": "naldehra@hptdc.in",
+  "phones": [
+    "0177– 2747739"
+  ],
+  "distances": [
+    "Chandigarh to Naldehra : 138 KM – Three and half hours drive",
+    "Shimla to Naldehra – 23 KM – 40 minutes drive"
+  ],
+  "raw_facilities": [
+    "Drive in",
+    "Well furnished isolated Log Huts",
+    "Cottages in jungle",
+    "Beer Bar",
+    "Restaurant serving Indian, continental, chienese food.",
+    "Golf Course"
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/78",
+  "amenities": [
+    {
+      "key": "bar",
+      "status": "yes",
+      "evidence": "Beer Bar"
+    },
+    {
+      "key": "restaurant",
+      "status": "yes",
+      "evidence": "Restaurant serving Indian, continental, chienese food."
+    }
+  ]
+}

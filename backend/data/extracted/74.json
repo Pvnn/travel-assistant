@@ -1,0 +1,60 @@
+{
+  "external_id": 74,
+  "name": "Hotel Willy's Park",
+  "city": "Shimla",
+  "district": "Shimla",
+  "state": "HP",
+  "type": "hotel",
+  "price_band": "mid",
+  "categories": [],
+  "address": "Hotel Willys Park, Choura Maidan, Shimla ( H.P.) - 171004",
+  "email": "willyspark@hptdc.in",
+  "phones": [
+    "0177-2811802",
+    "03"
+  ],
+  "distances": [
+    "Chandigarh to Shimla: 115 KM – Two and half hour drive",
+    "Shimla Airport to Hotel Willy's Park- 21 KM – Half hour drive"
+  ],
+  "raw_facilities": [
+    "Multi Cuisine Restaurant",
+    "Bar, Open Air Restaurant",
+    "In house Bakery, LED TV, Dish connection",
+    "Wi Fi, Laundry",
+    "Drive in, Parking Area"
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/74",
+  "amenities": [
+    {
+      "key": "restaurant",
+      "status": "yes",
+      "evidence": "Multi Cuisine Restaurant"
+    },
+    {
+      "key": "bar",
+      "status": "yes",
+      "evidence": "Bar, Open Air Restaurant"
+    },
+    {
+      "key": "tv",
+      "status": "yes",
+      "evidence": "LED TV, Dish connection"
+    },
+    {
+      "key": "wifi",
+      "status": "yes",
+      "evidence": "Wi Fi, Laundry"
+    },
+    {
+      "key": "laundry",
+      "status": "yes",
+      "evidence": "Wi Fi, Laundry"
+    },
+    {
+      "key": "parking",
+      "status": "yes",
+      "evidence": "Drive in, Parking Area"
+    }
+  ]
+}

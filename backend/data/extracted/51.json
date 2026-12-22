@@ -1,0 +1,55 @@
+{
+  "external_id": 51,
+  "name": "Hotel Manimahesh",
+  "city": "Dalhousie",
+  "district": "Chamba",
+  "state": "HP",
+  "type": "hotel",
+  "price_band": "mid",
+  "categories": [],
+  "address": "The Manimahesh, Dalhousie (H.P.) – 176304",
+  "email": "manimahesh@hptdc.in",
+  "phones": [
+    "01899-242793"
+  ],
+  "distances": [
+    "Chandigarh to Dalhousie: 315 KM – Seven hours drive",
+    "Pathankot to Dalhousie: 86 KM – Three hours drive",
+    "Dharamshala to Dalhousie : 120 KM – Four hours drive"
+  ],
+  "raw_facilities": [
+    "Rooms are airy, spacious, decently furnished with attached baths and running hot & cold water.",
+    "Restaurant, Room Service. Doctor on call.",
+    "Conference Hall and Lounge. Parking within premises.",
+    "Mastercard / Visa Credit Cards accepted",
+    "Public Washroom"
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/51",
+  "amenities": [
+    {
+      "key": "hot_water",
+      "status": "yes",
+      "evidence": "running hot & cold water"
+    },
+    {
+      "key": "restaurant",
+      "status": "yes",
+      "evidence": "Restaurant, Room Service."
+    },
+    {
+      "key": "room_service",
+      "status": "yes",
+      "evidence": "Restaurant, Room Service."
+    },
+    {
+      "key": "conference_hall",
+      "status": "yes",
+      "evidence": "Conference Hall and Lounge."
+    },
+    {
+      "key": "parking",
+      "status": "yes",
+      "evidence": "Parking within premises."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "external_id": 27,
+  "name": "The Club House",
+  "city": "Mcleodganj",
+  "district": "Kangra",
+  "state": "HP",
+  "type": "hotel",
+  "price_band": "mid",
+  "categories": [],
+  "address": "The Club House, Mcleodganj, Dharamshala (H.P.) – 176219.",
+  "email": "club.dharamshala@hptdc.in",
+  "phones": [
+    "01892– 220834"
+  ],
+  "distances": [
+    "Shimla to Mcleodganj: 233 KM – Six and half hour drive",
+    "Chandigarh to Mcleodganj: 247 KM – Six and half hour drive",
+    "Gaggal Airport to Mcleodganj: 23 KM – half hour drive"
+  ],
+  "raw_facilities": [
+    "Rooms are well furnished with attached baths and running hot & cold water.",
+    "Restaurant Room service",
+    "Laundry service",
+    "Parking within premises",
+    "Conference Hall, Table Tennis, Billiard room.",
+    "WiFi facility",
+    "Public Washroom"
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/27",
+  "amenities": [
+    {
+      "key": "hot_water",
+      "status": "yes",
+      "evidence": "Rooms are well furnished with attached baths and running hot & cold water."
+    },
+    {
+      "key": "restaurant",
+      "status": "yes",
+      "evidence": "Restaurant Room service"
+    },
+    {
+      "key": "room_service",
+      "status": "yes",
+      "evidence": "Restaurant Room service"
+    },
+    {
+      "key": "laundry",
+      "status": "yes",
+      "evidence": "Laundry service"
+    },
+    {
+      "key": "parking",
+      "status": "yes",
+      "evidence": "Parking within premises"
+    },
+    {
+      "key": "conference_hall",
+      "status": "yes",
+      "evidence": "Conference Hall, Table Tennis, Billiard room."
+    },
+    {
+      "key": "wifi",
+      "status": "yes",
+      "evidence": "WiFi facility"
+    }
+  ]
+}

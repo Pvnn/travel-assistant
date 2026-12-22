@@ -1,0 +1,80 @@
+{
+  "external_id": 53,
+  "name": "Hotel Dhauladhar",
+  "city": "Dharamshala",
+  "district": "Kangra",
+  "state": "HP",
+  "type": "hotel",
+  "price_band": "mid",
+  "categories": [],
+  "address": "The Dhauladhar, Kotwali Bazar, Dharamshala (H.P.) – 176215",
+  "email": "dhauladhar@hptdc.in",
+  "phones": [
+    "01892-224926"
+  ],
+  "distances": [
+    "Shimla to Dharamshala: 224 KM – Six hours drive",
+    "Chandigarh to Dharamshala: 238 KM – Six hours drive",
+    "Gaggal Airport to Dharamshala: 14 KM – 20 Minutes drive"
+  ],
+  "raw_facilities": [
+    "Luxury suites have fire place, separate sitting and dressing room, balcony",
+    "Rooms are airy, spacious, well furnished with attached baths and running hot & cold water",
+    "WiFi Internet",
+    "Room Service, Laundry and Dry Cleaning",
+    "Parking within premises",
+    "Conference facility for 60 persons",
+    "Bar & Restaurant serving Indian, Chinese, Continental and Himachali cuisine",
+    "Open air restaurant in lawn, overlooks the valley",
+    "MasterCard / Visa credit cards accepted",
+    "Public Washroom"
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/53",
+  "amenities": [
+    {
+      "key": "wifi",
+      "status": "yes",
+      "evidence": "WiFi Internet"
+    },
+    {
+      "key": "parking",
+      "status": "yes",
+      "evidence": "Parking within premises"
+    },
+    {
+      "key": "restaurant",
+      "status": "yes",
+      "evidence": "Bar & Restaurant serving Indian, Chinese, Continental and Himachali cuisine"
+    },
+    {
+      "key": "bar",
+      "status": "yes",
+      "evidence": "Bar & Restaurant serving Indian, Chinese, Continental and Himachali cuisine"
+    },
+    {
+      "key": "room_service",
+      "status": "yes",
+      "evidence": "Room Service, Laundry and Dry Cleaning"
+    },
+    {
+      "key": "laundry",
+      "status": "yes",
+      "evidence": "Room Service, Laundry and Dry Cleaning"
+    },
+    {
+      "key": "conference_hall",
+      "status": "yes",
+      "evidence": "Conference facility for 60 persons"
+    },
+    {
+      "key": "hot_water",
+      "status": "yes",
+      "evidence": "Rooms are airy, spacious, well furnished with attached baths and running hot & cold water"
+    },
+    {
+      "key": "lawn",
+      "status": "yes",
+      "evidence": "Open air restaurant in lawn, overlooks the valley"
+    }
+  ]
+}

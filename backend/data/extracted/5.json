@@ -1,0 +1,41 @@
+{
+  "external_id": 5,
+  "name": "The Hamta Huts",
+  "city": "Manali",
+  "district": "Kullu",
+  "state": "HP",
+  "type": "hut",
+  "price_band": "mid",
+  "categories": [
+    "loghuts_cottages"
+  ],
+  "address": "Hamta Cottage, Old Manali, Manali, Himachal Pradesh 175131.",
+  "email": "manali@hptdc.in",
+  "phones": [
+    "01902-253225",
+    "253226"
+  ],
+  "distances": [
+    "Shimla to Manali: 236 KM – Seven and half hour drive",
+    "Chandigarh to Manali: 298 KM – Nine hours drive",
+    "Bhuntar Airport to Manali: 49 KM – One hour drive"
+  ],
+  "raw_facilities": [
+    "Drive in, Parking, LED Television",
+    "Debit/Credit Cards accepted",
+    "Taxi on demand"
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/5",
+  "amenities": [
+    {
+      "key": "parking",
+      "status": "yes",
+      "evidence": "Drive in, Parking, LED Television"
+    },
+    {
+      "key": "tv",
+      "status": "yes",
+      "evidence": "Drive in, Parking, LED Television"
+    }
+  ]
+}

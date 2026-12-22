@@ -1,0 +1,55 @@
+{
+  "external_id": 3,
+  "name": "The Log Huts",
+  "city": "Manali",
+  "district": "Kullu",
+  "state": "HP",
+  "type": "hut",
+  "price_band": "premium",
+  "categories": [
+    "loghuts_cottages"
+  ],
+  "address": "The Log Huts, Manali, District Kullu, H.P.",
+  "email": "loghutsmanali@hptdc.in",
+  "phones": [
+    "01902-253225"
+  ],
+  "distances": [
+    "Shimla to Manali: 236 KM – Seven and half hour drive",
+    "Chandigarh to Manali: 298 KM – Nine hours drive",
+    "Bhuntar Airport to Manali: 49 KM – One hour drive"
+  ],
+  "raw_facilities": [
+    "Free Wi-Fi",
+    "Two double bed rooms with independent washrooms",
+    "Sitting cum-dining room",
+    "Kitchenette with utensils",
+    "Refrigerator",
+    "Drive in, Parking, LED Television, Intercom",
+    "Spacious Lawn",
+    "Debit/Credit Cards accepted."
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/3",
+  "amenities": [
+    {
+      "key": "wifi",
+      "status": "yes",
+      "evidence": "Free Wi-Fi"
+    },
+    {
+      "key": "parking",
+      "status": "yes",
+      "evidence": "Drive in, Parking, LED Television, Intercom"
+    },
+    {
+      "key": "tv",
+      "status": "yes",
+      "evidence": "Drive in, Parking, LED Television, Intercom"
+    },
+    {
+      "key": "lawn",
+      "status": "yes",
+      "evidence": "Spacious Lawn"
+    }
+  ]
+}
