@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     litellm_api_key: str = ""
     litellm_base_url: str = ""
     llm_model: str = "anthropic/claude-haiku-4-5-20251001"
+    embedding_model: str = "openai/text-embedding-3-small"
 
     cors_origins: str = "http://localhost:5173"  # comma-separated
 
