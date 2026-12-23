@@ -1,0 +1,184 @@
+[
+  {
+    "name": "Barog",
+    "district": "Solan",
+    "state": "HP",
+    "lat": 30.889933,
+    "lng": 77.082393
+  },
+  {
+    "name": "Bharmour",
+    "district": "Chamba",
+    "state": "HP",
+    "lat": 32.441669,
+    "lng": 76.536455
+  },
+  {
+    "name": "Bilaspur",
+    "district": "Bilaspur",
+    "state": "HP",
+    "lat": 31.319364,
+    "lng": 76.780578
+  },
+  {
+    "name": "Bir",
+    "district": "Kangra",
+    "state": "HP",
+    "lat": 32.044523,
+    "lng": 76.725511
+  },
+  {
+    "name": "Chail",
+    "district": "Solan",
+    "state": "HP",
+    "lat": 30.96891,
+    "lng": 77.198186
+  },
+  {
+    "name": "Chamba",
+    "district": "Chamba",
+    "state": "HP",
+    "lat": 32.556504,
+    "lng": 76.124997
+  },
+  {
+    "name": "Chandigarh",
+    "district": "Chandigarh",
+    "state": "CH",
+    "lat": 30.733442,
+    "lng": 76.779714
+  },
+  {
+    "name": "Dalhousie",
+    "district": "Chamba",
+    "state": "HP",
+    "lat": 32.543576,
+    "lng": 75.944841
+  },
+  {
+    "name": "Dharamshala",
+    "district": "Kangra",
+    "state": "HP",
+    "lat": 32.214304,
+    "lng": 76.319672
+  },
+  {
+    "name": "Fagu",
+    "district": "Shimla",
+    "state": "HP",
+    "lat": 31.086977,
+    "lng": 77.303321
+  },
+  {
+    "name": "Kasauli",
+    "district": "Solan",
+    "state": "HP",
+    "lat": 30.899948,
+    "lng": 76.961974
+  },
+  {
+    "name": "Kaza",
+    "district": "Lahaul-Spiti",
+    "state": "HP",
+    "lat": 32.224384,
+    "lng": 78.072263
+  },
+  {
+    "name": "Keylong",
+    "district": "Lahaul-Spiti",
+    "state": "HP",
+    "lat": 32.571789,
+    "lng": 77.028148
+  },
+  {
+    "name": "Khajjiar",
+    "district": "Chamba",
+    "state": "HP",
+    "lat": 32.54857,
+    "lng": 76.059722
+  },
+  {
+    "name": "Kufri",
+    "district": "Shimla",
+    "state": "HP",
+    "lat": 31.100663,
+    "lng": 77.263384
+  },
+  {
+    "name": "Kullu",
+    "district": "Kullu",
+    "state": "HP",
+    "lat": 31.957897,
+    "lng": 77.108923
+  },
+  {
+    "name": "Manali",
+    "district": "Kullu",
+    "state": "HP",
+    "lat": 32.245461,
+    "lng": 77.187293
+  },
+  {
+    "name": "Mandi",
+    "district": "Mandi",
+    "state": "HP",
+    "lat": 31.669856,
+    "lng": 76.949251
+  },
+  {
+    "name": "Mcleodganj",
+    "district": "Kangra",
+    "state": "HP",
+    "lat": 32.24141,
+    "lng": 76.321287
+  },
+  {
+    "name": "Naldehra",
+    "district": "Shimla",
+    "state": "HP",
+    "lat": 31.18,
+    "lng": 77.19
+  },
+  {
+    "name": "Narkanda",
+    "district": "Shimla",
+    "state": "HP",
+    "lat": 31.254751,
+    "lng": 77.461269
+  },
+  {
+    "name": "Palampur",
+    "district": "Kangra",
+    "state": "HP",
+    "lat": 32.109549,
+    "lng": 76.535953
+  },
+  {
+    "name": "Rampur",
+    "district": "Shimla",
+    "state": "HP",
+    "lat": 31.448656,
+    "lng": 77.63021
+  },
+  {
+    "name": "Sarahan",
+    "district": "Shimla",
+    "state": "HP",
+    "lat": 31.509336,
+    "lng": 77.793011
+  },
+  {
+    "name": "Shimla",
+    "district": "Shimla",
+    "state": "HP",
+    "lat": 31.104039,
+    "lng": 77.170792
+  },
+  {
+    "name": "Sissu",
+    "district": "Lahaul-Spiti",
+    "state": "HP",
+    "lat": 32.468851,
+    "lng": 77.132328
+  }
+]
