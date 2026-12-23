@@ -1,18 +1,30 @@
-"""Load destinations, amenities and hotels into Postgres"""
+"""Load destinations, amenities, hotels, cafes and attractions into Postgres"""
 
 import json
 from pathlib import Path
+import re
 from typing import get_args
 
 from sqlalchemy import delete, func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from app.db.models import Amenity, Base, Destination, Property, PropertyAmenity
+from app.db.models import (
+    Amenity,
+    Attraction,
+    Base,
+    CafeRestaurant,
+    Destination,
+    Property,
+    PropertyAmenity,
+    PropertyAttraction,
+    PropertyCafe,
+)
 from app.db.session import SessionLocal
 from ingestion.extract.hotels import AmenityKey
 
 DATA = Path(__file__).resolve().parents[1] / "data"
+SCRAPED = DATA.parents[1] / "utilities" / "hptdc" / "data"
 
 
 def read_json(path: Path):
@@ -43,6 +55,95 @@ def replace_amenities(session: Session, property_id: int, rows: list[dict]) -> N
     if rows:
         stmt = insert(PropertyAmenity).values(rows)
         session.execute(stmt)
+
+
+# Attractions whose text names no town, or a wider area first: id -> town.
+ATTRACTION_TOWN = {
+    6: "Kaza",  # Kye Monastery
+    12: "Manali",  # "Solang Valley Kullu Manali"
+}
+
+
+def find_destination(text: str, destination_ids: dict[str, int]) -> int | None:
+    """The id of the destination named earliest in the text, or None."""
+    found = [
+        (match.start(), destination_id)
+        for name, destination_id in destination_ids.items()
+        # \b: whole words only, so "Bir" does not match inside another word.
+        if (match := re.search(rf"\b{name}\b", text, re.IGNORECASE))
+    ]
+    return min(found)[1] if found else None
+
+
+def replace_links(
+    session: Session,
+    link_model: type[Base],
+    column: str,
+    places: list[dict],
+    id_key: str,
+    place_ids: dict[int, int],
+    property_ids: dict[int, int],
+) -> None:
+    """Link each cafe or attraction to the hotels the source site lists for it."""
+    session.execute(delete(link_model))
+    links = [
+        {"property_id": property_ids[h["hotel_id"]], column: place_ids[place[id_key]]}
+        for place in places
+        for h in place["nearby_hotels"]
+        if h["hotel_id"] in property_ids  # we only loaded some of the hotels
+    ]
+    if links:
+        session.execute(insert(link_model).values(links))
+
+
+def load_places(session: Session, property_ids: dict[int, int]) -> None:
+    destination_ids = {d.name: d.id for d in session.scalars(select(Destination))}
+
+    cafes = read_json(SCRAPED / "cafes_restaurants.json")
+    rows = [
+        {
+            "external_id": c["cafe_id"],
+            "destination_id": find_destination(c["city"], destination_ids),
+            "name": c["name"],
+            "facilities": c["facilities"],
+            "email": c["email"],
+            "phones": c["phones"],
+            "source_url": c["url"],
+        }
+        for c in cafes
+    ]
+    upsert(session, CafeRestaurant, rows, ["external_id"])
+    cafe_ids = {c.external_id: c.id for c in session.scalars(select(CafeRestaurant))}
+    replace_links(
+        session, PropertyCafe, "cafe_id", cafes, "cafe_id", cafe_ids, property_ids
+    )
+
+    attractions = read_json(SCRAPED / "attractions.json")
+    rows = [
+        {
+            "external_id": a["attraction_id"],
+            "destination_id": find_destination(
+                ATTRACTION_TOWN.get(a["attraction_id"])
+                or f"{a['name']} {a['location']}",
+                destination_ids,
+            ),
+            "name": a["name"],
+            "description": a["description"],
+            "source_url": a["url"],
+        }
+        for a in attractions
+    ]
+    upsert(session, Attraction, rows, ["external_id"])
+    attraction_ids = {a.external_id: a.id for a in session.scalars(select(Attraction))}
+    replace_links(
+        session,
+        PropertyAttraction,
+        "attraction_id",
+        attractions,
+        "attraction_id",
+        attraction_ids,
+        property_ids,
+    )
 
 
 def load(session: Session) -> None:
@@ -90,12 +191,23 @@ def load(session: Session) -> None:
         ]
         replace_amenities(session, property_id, rows)
 
+    load_places(session, property_ids)
+
 
 def main() -> None:
     # One transaction: if any step fails, nothing is saved.
     with SessionLocal.begin() as session:
         load(session)
-        for model in (Destination, Amenity, Property, PropertyAmenity):
+        for model in (
+            Destination,
+            Amenity,
+            Property,
+            PropertyAmenity,
+            CafeRestaurant,
+            Attraction,
+            PropertyCafe,
+            PropertyAttraction,
+        ):
             count = session.scalar(select(func.count()).select_from(model))
             print(f"{model.__tablename__}: {count}")
 
