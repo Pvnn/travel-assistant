@@ -1,0 +1,54 @@
+{
+  "external_id": 62,
+  "name": "Hotel Kunzam",
+  "city": "Manali",
+  "district": "Kullu",
+  "state": "HP",
+  "type": "hotel",
+  "price_band": "mid",
+  "categories": [],
+  "address": "The Kunzam, Manali (H.P.) – 175131",
+  "email": "kunzam@hptdc.in",
+  "phones": [
+    "01902-253197",
+    "98"
+  ],
+  "distances": [
+    "Shimla to Manali: 236 KM – Seven and half hour drive",
+    "Chandigarh to Manali: 298 KM – Nine hours drive",
+    "Bhuntar Airport to Manali: 49 KM – One hour drive"
+  ],
+  "raw_facilities": [
+    "Restaurant, Bar",
+    "Conference Room (Capacity 50 Pax)",
+    "Cable TV, Intercom",
+    "Open Air Café",
+    "Debit/Credit Cards accepted",
+    "Taxi on demand",
+    "During May and June rooms will be sold on MAP (Veg. Meal) for two persons in one DBR",
+    "Only one Extra Person is allowed in DBRs against extra charges"
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/62",
+  "amenities": [
+    {
+      "key": "restaurant",
+      "status": "yes",
+      "evidence": "Restaurant, Bar"
+    },
+    {
+      "key": "bar",
+      "status": "yes",
+      "evidence": "Restaurant, Bar"
+    },
+    {
+      "key": "conference_hall",
+      "status": "yes",
+      "evidence": "Conference Room (Capacity 50 Pax)"
+    },
+    {
+      "key": "tv",
+      "status": "yes",
+      "evidence": "Cable TV, Intercom"
+    }
+  ]
+}

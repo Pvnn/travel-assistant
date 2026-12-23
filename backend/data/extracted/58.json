@@ -1,0 +1,56 @@
+{
+  "external_id": 58,
+  "name": "Hotel Ros Common",
+  "city": "Kasauli",
+  "district": "Solan",
+  "state": "HP",
+  "type": "hotel",
+  "price_band": "premium",
+  "categories": [
+    "heritage"
+  ],
+  "address": "The Ros Common, Kasauli (H.P.) – 173204",
+  "email": "kasauli@hptdc.in",
+  "phones": [
+    "01792-272005"
+  ],
+  "distances": [
+    "Chandigarh to Kasauli : 57 KM – 70 minutes drive",
+    "Kalka Railway Station to Kasauli – 25 KM – 40 minutes drive"
+  ],
+  "raw_facilities": [
+    "Restaurant, Room Service",
+    "Drive in, Parking, LED TV, Hot & Cold Water, Doctor on call, Intercom",
+    "Debit/Credit Cards accepted",
+    "Taxi on demand",
+    "Public Washroom"
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/58",
+  "amenities": [
+    {
+      "key": "restaurant",
+      "status": "yes",
+      "evidence": "Restaurant, Room Service"
+    },
+    {
+      "key": "room_service",
+      "status": "yes",
+      "evidence": "Restaurant, Room Service"
+    },
+    {
+      "key": "parking",
+      "status": "yes",
+      "evidence": "Drive in, Parking, LED TV, Hot & Cold Water, Doctor on call, Intercom"
+    },
+    {
+      "key": "tv",
+      "status": "yes",
+      "evidence": "Drive in, Parking, LED TV, Hot & Cold Water, Doctor on call, Intercom"
+    },
+    {
+      "key": "hot_water",
+      "status": "yes",
+      "evidence": "Drive in, Parking, LED TV, Hot & Cold Water, Doctor on call, Intercom"
+    }
+  ]
+}

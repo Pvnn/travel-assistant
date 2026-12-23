@@ -1,0 +1,73 @@
+{
+  "external_id": 25,
+  "name": "Hotel Bhagsu",
+  "city": "Mcleodganj",
+  "district": "Kangra",
+  "state": "HP",
+  "type": "hotel",
+  "price_band": "mid",
+  "categories": [],
+  "address": "The Bhagsu, Mcleodganj, Dharamshala (H.P.) – 176219",
+  "email": "bhagsu@hptdc.in",
+  "phones": [
+    "01892-221091"
+  ],
+  "distances": [
+    "Shimla to Mcleodganj: 233 KM – Six and half hour drive",
+    "Chandigarh to Mcleodganj: 247 KM – Six and half hour drive",
+    "Gaggal Airport to Mcleodganj: 23 KM – Half hour drive"
+  ],
+  "raw_facilities": [
+    "Restaurant, Bar",
+    "Intercom, Drive in, Parking",
+    "Dish Satellite connection, LED TV, Debit/Credit Cards accepted",
+    "Taxi on demand",
+    "Public Washroom",
+    "Room service",
+    "WiFi facility",
+    "Laundry service"
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/25",
+  "amenities": [
+    {
+      "key": "restaurant",
+      "status": "yes",
+      "evidence": "Restaurant, Bar"
+    },
+    {
+      "key": "bar",
+      "status": "yes",
+      "evidence": "Restaurant, Bar"
+    },
+    {
+      "key": "parking",
+      "status": "yes",
+      "evidence": "Intercom, Drive in, Parking"
+    },
+    {
+      "key": "room_service",
+      "status": "yes",
+      "evidence": "Room service"
+    },
+    {
+      "key": "tv",
+      "status": "yes",
+      "evidence": "Dish Satellite connection, LED TV, Debit/Credit Cards accepted"
+    },
+    {
+      "key": "wifi",
+      "status": "yes",
+      "evidence": "WiFi facility"
+    },
+    {
+      "key": "laundry",
+      "status": "yes",
+      "evidence": "Laundry service"
+    },
+    {
+      "key": "lawn",
+      "status": "yes",
+      "evidence": "Sprawled over wide area with lush green deodar trees, spacious lawns and backdrop of the majestic Dhauladhar mountains"
+    }
+  ]
+}

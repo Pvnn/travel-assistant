@@ -1,0 +1,62 @@
+{
+  "external_id": 21,
+  "name": "Hotel Devdar",
+  "city": "Khajjiar",
+  "district": "Chamba",
+  "state": "HP",
+  "type": "hotel",
+  "price_band": "mid",
+  "categories": [],
+  "address": "The Devdar, Khajjiar (H.P.) – 176314",
+  "email": "khajjiar@hptdc.in",
+  "phones": [
+    "01899-236333",
+    "94180-02306"
+  ],
+  "distances": [
+    "Chamba to Kahjjiar: 25 km - 1 hour drive",
+    "Dalhousie to Khajjiar: 26 km- 1 hour 156 minutes drive"
+  ],
+  "raw_facilities": [
+    "Newly renovated rooms",
+    "Airy, spacious and decently furnished accommodation with attached baths and running hot & cold water.",
+    "Dish Satellite connection, LED TV's, Parking, Restaurant serving multi cuisines.",
+    "Free WiFi (only main building)",
+    "Wide view of Khajjiar Lake from the rooms/ balconies",
+    "Drive in parking",
+    "Laundry service"
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/21",
+  "amenities": [
+    {
+      "key": "wifi",
+      "status": "yes",
+      "evidence": "Free WiFi (only main building)"
+    },
+    {
+      "key": "parking",
+      "status": "yes",
+      "evidence": "Drive in parking"
+    },
+    {
+      "key": "restaurant",
+      "status": "yes",
+      "evidence": "Restaurant serving multi cuisines."
+    },
+    {
+      "key": "tv",
+      "status": "yes",
+      "evidence": "Dish Satellite connection, LED TV's, Parking, Restaurant serving multi cuisines."
+    },
+    {
+      "key": "hot_water",
+      "status": "yes",
+      "evidence": "Airy, spacious and decently furnished accommodation with attached baths and running hot & cold water."
+    },
+    {
+      "key": "laundry",
+      "status": "yes",
+      "evidence": "Laundry service"
+    }
+  ]
+}

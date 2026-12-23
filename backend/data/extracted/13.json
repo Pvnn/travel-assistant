@@ -1,0 +1,88 @@
+{
+  "external_id": 13,
+  "name": "The Palace",
+  "city": "Chail",
+  "district": "Solan",
+  "state": "HP",
+  "type": "palace",
+  "price_band": "premium",
+  "categories": [
+    "heritage",
+    "wedding_destination"
+  ],
+  "address": "The Palace, Chail Distt. Solan (H.P.)-173217",
+  "email": "palace@hptdc.in",
+  "phones": [
+    "01792- 248141-42"
+  ],
+  "distances": [
+    "Chandigarh to Chail: 108 KM – Three hours drive",
+    "Kalka Railway Station to Chail- 82 KM – Two and half hour drive",
+    "Shimla to Chail : 50 KM – One and half hours drive",
+    "Shimla Airport to Chail – 72 KM – Two hours drive"
+  ],
+  "raw_facilities": [
+    "During May-June and 23rd December to 2nd January the rooms can optionally be sold on MAP or CP basis (Veg. Food).",
+    "The suites, rooms and cottages are sumptuously furnished with ornate and antique furniture and wall to wall carpeting with fire place. The bathrooms are luxurious with bath tubs provided.",
+    "The regular rooms and log huts have wall to wall carpeting. They are airy, spacious, well furnished with attached baths and running hot & cold water.",
+    "LED TV",
+    "Room service, Laundry and Dry Cleaning facility",
+    "Firewood or room heaters provided. Gift shop.",
+    "Parking within premises. Taxi on demand. Safe deposit facility.",
+    "Bar & Restaurant serving Indian, Chinese, Continental and Himachali cuisine",
+    "Conference facility for 70 person.",
+    "Children’s Park, Billiards, Lawn Tennis.",
+    "MasterCard / Visa / American Express Credit Cards accepted",
+    "Ayurvedic Rejuvenation Therapies.",
+    "CAFE PALACE : HPTDC runs Open air Cafe at Palace.",
+    "Public Washroom"
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/13",
+  "amenities": [
+    {
+      "key": "tv",
+      "status": "yes",
+      "evidence": "LED TV"
+    },
+    {
+      "key": "room_service",
+      "status": "yes",
+      "evidence": "Room service, Laundry and Dry Cleaning facility"
+    },
+    {
+      "key": "laundry",
+      "status": "yes",
+      "evidence": "Room service, Laundry and Dry Cleaning facility"
+    },
+    {
+      "key": "heater",
+      "status": "yes",
+      "evidence": "Firewood or room heaters provided."
+    },
+    {
+      "key": "parking",
+      "status": "yes",
+      "evidence": "Parking within premises."
+    },
+    {
+      "key": "bar",
+      "status": "yes",
+      "evidence": "Bar & Restaurant serving Indian, Chinese, Continental and Himachali cuisine"
+    },
+    {
+      "key": "restaurant",
+      "status": "yes",
+      "evidence": "Bar & Restaurant serving Indian, Chinese, Continental and Himachali cuisine"
+    },
+    {
+      "key": "conference_hall",
+      "status": "yes",
+      "evidence": "Conference facility for 70 person."
+    },
+    {
+      "key": "hot_water",
+      "status": "yes",
+      "evidence": "running hot & cold water"
+    }
+  ]
+}

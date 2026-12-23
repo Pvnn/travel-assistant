@@ -1,0 +1,59 @@
+{
+  "external_id": 45,
+  "name": "Hotel New Ros Common",
+  "city": "Kasauli",
+  "district": "Solan",
+  "state": "HP",
+  "type": "hotel",
+  "price_band": "premium",
+  "categories": [
+    "wedding_destination"
+  ],
+  "address": "The New Ros Common, Kasauli (H.P.) – 173204",
+  "email": "kasauli@hptdc.in",
+  "phones": [
+    "01792- 272006",
+    "272007"
+  ],
+  "distances": [
+    "Chandigarh to Kasauli: 57 KM – one hour drive",
+    "Kalka Railway Station to Kasauli: 25 KM – 40 minutes drive"
+  ],
+  "raw_facilities": [
+    "32 luxuriously furnished rooms with views of mesmerizing mountains",
+    "Multi cuisine restaurant, Bar",
+    "Conference facilities",
+    "Drive in with parking",
+    "Open play area",
+    "Centrally heated",
+    "Children Park"
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/45",
+  "amenities": [
+    {
+      "key": "restaurant",
+      "status": "yes",
+      "evidence": "Multi cuisine restaurant, Bar"
+    },
+    {
+      "key": "bar",
+      "status": "yes",
+      "evidence": "Multi cuisine restaurant, Bar"
+    },
+    {
+      "key": "conference_hall",
+      "status": "yes",
+      "evidence": "Conference facilities"
+    },
+    {
+      "key": "parking",
+      "status": "yes",
+      "evidence": "Drive in with parking"
+    },
+    {
+      "key": "heater",
+      "status": "yes",
+      "evidence": "Centrally heated"
+    }
+  ]
+}

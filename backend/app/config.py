@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     postgres_host: str = "127.0.0.1"
     postgres_port: int = 5432
 
+    litellm_api_key: str = ""
+    litellm_base_url: str = ""
+    llm_model: str = "anthropic/claude-haiku-4-5-20251001"
+
     cors_origins: str = "http://localhost:5173"  # comma-separated
 
     @property

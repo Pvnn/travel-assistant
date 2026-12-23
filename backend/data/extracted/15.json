@@ -1,0 +1,52 @@
+{
+  "external_id": 15,
+  "name": "Hotel Apple Blossom",
+  "city": "Fagu",
+  "district": "Shimla",
+  "state": "HP",
+  "type": "hotel",
+  "price_band": "mid",
+  "categories": [
+    "wedding_destination"
+  ],
+  "address": "The Apple Blossom, Fagu, Distt. Shimla (HP)",
+  "email": "fagu@hptdc.in",
+  "phones": [
+    "01783 – 239469"
+  ],
+  "distances": [
+    "Chandigarh to Fagu : 133 KM – Three hours drive",
+    "Shimla Airport toFagu- 38 KM – One hour drive"
+  ],
+  "raw_facilities": [
+    "Restaurant",
+    "Conference Hall (Capacity 70 Pax Theatre Style)",
+    "Intercom, Drive in, Parking, LED TV, Dish Satellite connection",
+    "Debit/Credit Cards accepted",
+    "Taxi on demand, Doctor on call",
+    "Public Washroom"
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/15",
+  "amenities": [
+    {
+      "key": "restaurant",
+      "status": "yes",
+      "evidence": "Restaurant"
+    },
+    {
+      "key": "conference_hall",
+      "status": "yes",
+      "evidence": "Conference Hall (Capacity 70 Pax Theatre Style)"
+    },
+    {
+      "key": "parking",
+      "status": "yes",
+      "evidence": "Intercom, Drive in, Parking, LED TV, Dish Satellite connection"
+    },
+    {
+      "key": "tv",
+      "status": "yes",
+      "evidence": "Intercom, Drive in, Parking, LED TV, Dish Satellite connection"
+    }
+  ]
+}

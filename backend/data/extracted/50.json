@@ -1,0 +1,43 @@
+{
+  "external_id": 50,
+  "name": "Hotel Geetanjali",
+  "city": "Dalhousie",
+  "district": "Chamba",
+  "state": "HP",
+  "type": "hotel",
+  "price_band": "budget",
+  "categories": [],
+  "address": "The Geetanjali, Dalhousie (H.P. )- 176304",
+  "email": "geetanjali@hptdc.in",
+  "phones": [
+    "01899-242155"
+  ],
+  "distances": [
+    "Chandigarh to Dalhousie: 315 KM – Seven hours drive",
+    "Pathankot to Dalhousie: 86 KM – Three hours drive",
+    "Dharamshala to Dalhousie : 120 KM – Four hours drive"
+  ],
+  "raw_facilities": [
+    "Rooms are airy, spacious and decently furnished with attached baths and running hot cold water.",
+    "Restaurant.",
+    "Cable connection with LED TV's"
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/50",
+  "amenities": [
+    {
+      "key": "hot_water",
+      "status": "yes",
+      "evidence": "running hot cold water"
+    },
+    {
+      "key": "restaurant",
+      "status": "yes",
+      "evidence": "Restaurant."
+    },
+    {
+      "key": "tv",
+      "status": "yes",
+      "evidence": "Cable connection with LED TV's"
+    }
+  ]
+}

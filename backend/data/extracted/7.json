@@ -1,0 +1,42 @@
+{
+  "external_id": 7,
+  "name": "Hotel Golf Glade",
+  "city": "Naldehra",
+  "district": "Shimla",
+  "state": "HP",
+  "type": "hotel",
+  "price_band": "mid",
+  "categories": [],
+  "address": "Hotel Golf Glade, Naldehra, Distt. Shimla (HP)",
+  "email": "naldehra@hptdc.in",
+  "phones": [
+    "0177- 2747739",
+    "2747809"
+  ],
+  "distances": [
+    "Chandigarh to Naldehra : 138 KM – Three and half hours drive",
+    "Shimla to Naldehra – 23 KM – 40 minutes drive"
+  ],
+  "raw_facilities": [
+    "Drive in",
+    "Well furnished isolated Log Huts",
+    "Cottages in jungle",
+    "Beer Bar",
+    "Restaurant serving Indian, continental, Chienese food.",
+    "Golf Course",
+    "Public Washroom"
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/7",
+  "amenities": [
+    {
+      "key": "bar",
+      "status": "yes",
+      "evidence": "Beer Bar"
+    },
+    {
+      "key": "restaurant",
+      "status": "yes",
+      "evidence": "Restaurant serving Indian, continental, Chienese food."
+    }
+  ]
+}

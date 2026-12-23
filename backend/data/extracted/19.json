@@ -1,0 +1,77 @@
+{
+  "external_id": 19,
+  "name": "The Tea Bud",
+  "city": "Palampur",
+  "district": "Kangra",
+  "state": "HP",
+  "type": "hotel",
+  "price_band": "mid",
+  "categories": [
+    "wedding_destination"
+  ],
+  "address": "Hotel Tea Bud, Palampur (H.P. )- 176061",
+  "email": "palampur@hptdc.in",
+  "phones": [
+    "01894 – 231298",
+    "294044"
+  ],
+  "distances": [
+    "Chandigarh to Palampur: 252 KM – Six and half hour drive",
+    "Shimla to Palampur: 200 KM – Six hour drive",
+    "Dharamshala to Palampur: 40 KM – 70 minutes drive"
+  ],
+  "raw_facilities": [
+    "Airy and well furnished rooms. Attached baths with running hot & cold water. Parking within premises.",
+    "Restaurant, Room service, Satellite Television, Conference Hall.",
+    "MasterCard / Visa credit cards accepted.",
+    "Conference Hall",
+    "WiFi facility",
+    "Laundry service (on call)",
+    "Public Washroom",
+    "Golf Cart for Sightseeing",
+    "Kids Zone, Bonfire"
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/19",
+  "amenities": [
+    {
+      "key": "hot_water",
+      "status": "yes",
+      "evidence": "Attached baths with running hot & cold water."
+    },
+    {
+      "key": "parking",
+      "status": "yes",
+      "evidence": "Parking within premises."
+    },
+    {
+      "key": "restaurant",
+      "status": "yes",
+      "evidence": "Restaurant, Room service, Satellite Television, Conference Hall."
+    },
+    {
+      "key": "room_service",
+      "status": "yes",
+      "evidence": "Restaurant, Room service, Satellite Television, Conference Hall."
+    },
+    {
+      "key": "tv",
+      "status": "yes",
+      "evidence": "Restaurant, Room service, Satellite Television, Conference Hall."
+    },
+    {
+      "key": "conference_hall",
+      "status": "yes",
+      "evidence": "Conference Hall"
+    },
+    {
+      "key": "wifi",
+      "status": "yes",
+      "evidence": "WiFi facility"
+    },
+    {
+      "key": "laundry",
+      "status": "yes",
+      "evidence": "Laundry service (on call)"
+    }
+  ]
+}

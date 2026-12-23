@@ -1,0 +1,95 @@
+{
+  "external_id": 14,
+  "name": "Hotel Peterhof",
+  "city": "Shimla",
+  "district": "Shimla",
+  "state": "HP",
+  "type": "hotel",
+  "price_band": "premium",
+  "categories": [
+    "heritage"
+  ],
+  "address": "HPTDC The Peterhof, Chaura Maidan, District Shimla ( H.P.) – 171004",
+  "email": "peterhof@hptdc.in",
+  "phones": [
+    "0177-2812236",
+    "2652538",
+    "2813801",
+    "2815347"
+  ],
+  "distances": [
+    "Chandigarh to Shimla: 115 KM – Two an half hour drive",
+    "Shimla Airport to Hotel Peterhof- 21 KM – Half hour drive"
+  ],
+  "raw_facilities": [
+    "Multi Cuisine Restaurant",
+    "Bar",
+    "Open Air Cedar Cafe",
+    "24- hour Front Desk service",
+    "Laundry service",
+    "Conference Hall (Capacity 60-65 Pax)",
+    "Darbar Hall (Capacity 450 Pax)",
+    "Lawn with a seating capacity upto 4,000 chairs",
+    "Drive In, Parking, LED TV, Taxi on demand, Doctor on call, Intercom, Room service, hot & cold water, WiFi Facility",
+    "Credit Debit/Cards accepted",
+    "Electric Car charging station"
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/14",
+  "amenities": [
+    {
+      "key": "wifi",
+      "status": "yes",
+      "evidence": "WiFi Facility"
+    },
+    {
+      "key": "parking",
+      "status": "yes",
+      "evidence": "Drive In, Parking, LED TV, Taxi on demand, Doctor on call, Intercom, Room service, hot & cold water, WiFi Facility"
+    },
+    {
+      "key": "restaurant",
+      "status": "yes",
+      "evidence": "Multi Cuisine Restaurant"
+    },
+    {
+      "key": "bar",
+      "status": "yes",
+      "evidence": "Bar"
+    },
+    {
+      "key": "room_service",
+      "status": "yes",
+      "evidence": "Drive In, Parking, LED TV, Taxi on demand, Doctor on call, Intercom, Room service, hot & cold water, WiFi Facility"
+    },
+    {
+      "key": "laundry",
+      "status": "yes",
+      "evidence": "Laundry service"
+    },
+    {
+      "key": "conference_hall",
+      "status": "yes",
+      "evidence": "Conference Hall (Capacity 60-65 Pax)"
+    },
+    {
+      "key": "ev_charging",
+      "status": "yes",
+      "evidence": "Electric Car charging station"
+    },
+    {
+      "key": "tv",
+      "status": "yes",
+      "evidence": "Drive In, Parking, LED TV, Taxi on demand, Doctor on call, Intercom, Room service, hot & cold water, WiFi Facility"
+    },
+    {
+      "key": "lawn",
+      "status": "yes",
+      "evidence": "Lawn with a seating capacity upto 4,000 chairs"
+    },
+    {
+      "key": "hot_water",
+      "status": "yes",
+      "evidence": "Drive In, Parking, LED TV, Taxi on demand, Doctor on call, Intercom, Room service, hot & cold water, WiFi Facility"
+    }
+  ]
+}

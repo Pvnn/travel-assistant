@@ -1,0 +1,66 @@
+{
+  "external_id": 23,
+  "name": "Hotel Holiday Home",
+  "city": "Shimla",
+  "district": "Shimla",
+  "state": "HP",
+  "type": "hotel",
+  "price_band": "mid",
+  "categories": [
+    "wedding_destination"
+  ],
+  "address": "Hotel Holiday Home, Shimla ( H.P.) – 171001",
+  "email": "hhh@hptdc.in",
+  "phones": [
+    "0177-2812890-95"
+  ],
+  "distances": [
+    "Chandigarh to Shimla: 115 KM – Two and half hour drive",
+    "Shimla Airport to Hotel Holiday Home, Shimla- 23 KM – Half hour drive"
+  ],
+  "raw_facilities": [
+    "Restaurant, Bar, Intercom",
+    "Conference Halls (Jalsa-I Hall Capacity 250 Pax Theatre style)",
+    "Jalsa-II Hall Capacity 80 Pax Theatre style",
+    "Dragon Hall Capacity 60 Pax Theatre style and Baithak Hall capacity 20 Pax",
+    "Open Air Restaurant, Pastry Shop, Coffee Shop",
+    "Steam & Sauna Bath",
+    "Panchkarma Rejuvenation & Massage Centre",
+    "SPA",
+    "Lounges, Drive In, Parking, LED TV, Travel Desk, Cyber Cafe, Taxi on demand, Doctor on call",
+    "Debit/Credit Cards accepted",
+    "Instant reservation of HPTDC Hotels and Luxury coaches",
+    "Public Washroom",
+    "Pets not allowed",
+    "Gymnasium",
+    "Hotel not pet friendly"
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/23",
+  "amenities": [
+    {
+      "key": "restaurant",
+      "status": "yes",
+      "evidence": "Open Air Restaurant, Pastry Shop, Coffee Shop"
+    },
+    {
+      "key": "bar",
+      "status": "yes",
+      "evidence": "Restaurant, Bar, Intercom"
+    },
+    {
+      "key": "parking",
+      "status": "yes",
+      "evidence": "Lounges, Drive In, Parking, LED TV, Travel Desk, Cyber Cafe, Taxi on demand, Doctor on call"
+    },
+    {
+      "key": "conference_hall",
+      "status": "yes",
+      "evidence": "Conference Halls (Jalsa-I Hall Capacity 250 Pax Theatre style)"
+    },
+    {
+      "key": "tv",
+      "status": "yes",
+      "evidence": "Lounges, Drive In, Parking, LED TV, Travel Desk, Cyber Cafe, Taxi on demand, Doctor on call"
+    }
+  ]
+}

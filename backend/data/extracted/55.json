@@ -1,0 +1,55 @@
+{
+  "external_id": 55,
+  "name": "Hotel Kunal",
+  "city": "Dharamshala",
+  "district": "Kangra",
+  "state": "HP",
+  "type": "hotel",
+  "price_band": "mid",
+  "categories": [],
+  "address": "The Kunal, Dharamshala (H.P.) – 176215",
+  "email": "kunal@hptdc.in",
+  "phones": [
+    "01892-223163"
+  ],
+  "distances": [
+    "Shimla to Dharamshala: 224 KM – Six hours drive",
+    "Chandigarh to Dharamshala: 238 KM – Six hours drive",
+    "Gaggal Airport to Dharamshala: 14 KM – 20 Minutes drive"
+  ],
+  "raw_facilities": [
+    "Airy and well furnished rooms. Attached baths with running hot & cold water.",
+    "Parking within premises.",
+    "Restaurant, Room service",
+    "Public Washroom",
+    "WiFi facility"
+  ],
+  "source_url": "https://hptdc.hp.gov.in/hotel-detail/55",
+  "amenities": [
+    {
+      "key": "wifi",
+      "status": "yes",
+      "evidence": "WiFi facility"
+    },
+    {
+      "key": "parking",
+      "status": "yes",
+      "evidence": "Parking within premises."
+    },
+    {
+      "key": "restaurant",
+      "status": "yes",
+      "evidence": "Restaurant, Room service"
+    },
+    {
+      "key": "room_service",
+      "status": "yes",
+      "evidence": "Restaurant, Room service"
+    },
+    {
+      "key": "hot_water",
+      "status": "yes",
+      "evidence": "Attached baths with running hot & cold water."
+    }
+  ]
+}
