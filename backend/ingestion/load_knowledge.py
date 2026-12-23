@@ -5,6 +5,7 @@ Run from backend/:  uv run python -m ingestion.load_knowledge
 
 import json
 from pathlib import Path
+import re
 
 from agno.utils.log import set_log_level_to_warning
 from sqlalchemy import select
@@ -12,6 +13,7 @@ from sqlalchemy import select
 from app.db.models import Attraction, CafeRestaurant, Property
 from app.db.session import SessionLocal
 from app.knowledge import knowledge
+from ingestion.load_domain import clean_phones
 
 SOURCE = Path(__file__).resolve().parents[2] / "utilities" / "hptdc" / "data"
 
@@ -32,13 +34,33 @@ DOC_TYPES = {
     "pdf_packages": "package",
 }
 
+# Documents that only add noise to search. Any stored copy is removed.
+SKIP = {
+    "page:district-wise",  # navigation only
+    "page:city-wise",  # a list of towns, many without loaded hotels
+    "page:cards",  # membership prices, easily mistaken for room rates
+    "pdf:hotels-and-cafe-directory",  # lists hotels we did not load
+    "pdf:homepage-packages",  # real New Year rates that clash with demo prices
+}
+
+
+def clean_text(text: str) -> str:
+    # Every hotel page has the same tagline, so it only adds noise to search.
+    text = text.replace("Tagline: Luxury Experience\n", "")
+    # "Nearby Hotels" names hotels that we may not be able to search or book.
+    text = re.sub(r"(?m)^Nearby Hotels:.*\n?", "", text)
+    return re.sub(
+        r"(?m)^Phones: (.*)$",
+        lambda m: "Phones: " + ", ".join(clean_phones(m[1].split(", "))),
+        text,
+    ).strip()
+
 
 def read_documents() -> list[dict]:
     lines = (SOURCE / "knowledge_base.jsonl").read_text(encoding="utf-8").split("\n")
     documents = [json.loads(line) for line in lines if line.strip()]
     for doc in documents:
-        # Every hotel page has the same tagline, so it only adds noise to search.
-        doc["text"] = doc["text"].replace("Tagline: Luxury Experience\n", "")
+        doc["text"] = clean_text(doc["text"])
     return documents
 
 
@@ -97,6 +119,9 @@ def main() -> None:
     lookups = read_lookups()
     loaded = 0
     for doc in read_documents():
+        if doc["id"] in SKIP:
+            knowledge.remove_vectors_by_metadata({"doc_id": doc["id"]})
+            continue
         # doc["id"] looks like "hotel:14", "cafe:3" or "page:contacts".
         kind, key = doc["id"].split(":", 1)
         # We only loaded some of the scraped hotels.

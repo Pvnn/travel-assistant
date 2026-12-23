@@ -31,6 +31,11 @@ def read_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def clean_phones(phones: list[str]) -> list[str]:
+    """Drop fragments such as "98" left over from the source page."""
+    return [p for p in phones if sum(c.isdigit() for c in p) >= 5]
+
+
 def upsert(
     session: Session, model: type[Base], rows: list[dict], conflict_columns: list[str]
 ) -> None:
@@ -107,7 +112,7 @@ def load_places(session: Session, property_ids: dict[int, int]) -> None:
             "name": c["name"],
             "facilities": c["facilities"],
             "email": c["email"],
-            "phones": c["phones"],
+            "phones": clean_phones(c["phones"]),
             "source_url": c["url"],
         }
         for c in cafes
@@ -167,11 +172,14 @@ def load(session: Session) -> None:
     # Columns that are named the same in the JSON and in the table.
     same_name = [
         "external_id", "name", "type", "price_band", "categories", "address",
-        "email", "phones", "distances", "raw_facilities", "source_url",
+        "email", "distances", "raw_facilities", "source_url",
     ]  # fmt: skip
     properties = [
         {column: h[column] for column in same_name}
-        | {"destination_id": destination_ids[h["city"], h["state"]]}
+        | {
+            "destination_id": destination_ids[h["city"], h["state"]],
+            "phones": clean_phones(h["phones"]),
+        }
         for h in hotels
     ]
     upsert(session, Property, properties, ["external_id"])
