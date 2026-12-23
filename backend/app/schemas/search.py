@@ -1,0 +1,38 @@
+"""The shapes that go into and come out of a property search."""
+
+from datetime import date
+from decimal import Decimal
+from typing import Literal
+
+from pydantic import BaseModel, Field, model_validator
+
+
+class SearchFilters(BaseModel):
+    destination: str
+    check_in: date
+    check_out: date  # the morning you leave, so that night is not booked
+    guests: int = Field(default=2, ge=1)
+    must_have: list[str] = []  # amenity keys a property needs, e.g. "parking"
+    nice_to_have: list[str] = []  # amenity keys that only affect the order
+    budget_max: Decimal | None = None  # highest average price per night
+
+    @model_validator(mode="after")
+    def dates_in_order(self):
+        if self.check_out <= self.check_in:
+            raise ValueError("check_out must be after check_in")
+        return self
+
+    @property
+    def nights(self) -> int:
+        return (self.check_out - self.check_in).days
+
+
+class PropertyResult(BaseModel):
+    property_id: int
+    name: str
+    type: str
+    price_band: str | None
+    room_name: str
+    total_price: Decimal  # for the whole stay
+    is_synthetic: bool  # true means demo prices
+    amenities: dict[str, Literal["yes", "no", "unknown"]]  # only those asked for
