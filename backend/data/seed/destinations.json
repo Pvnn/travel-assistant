@@ -1,0 +1,100 @@
+[
+  {
+    "name": "Barog",
+    "district": "Solan",
+    "state": "HP",
+    "lat": 30.889933,
+    "lng": 77.082393
+  },
+  {
+    "name": "Chail",
+    "district": "Solan",
+    "state": "HP",
+    "lat": 30.96891,
+    "lng": 77.198186
+  },
+  {
+    "name": "Chandigarh",
+    "district": "Chandigarh",
+    "state": "CH",
+    "lat": 30.733442,
+    "lng": 76.779714
+  },
+  {
+    "name": "Dalhousie",
+    "district": "Chamba",
+    "state": "HP",
+    "lat": 32.543576,
+    "lng": 75.944841
+  },
+  {
+    "name": "Dharamshala",
+    "district": "Kangra",
+    "state": "HP",
+    "lat": 32.214304,
+    "lng": 76.319672
+  },
+  {
+    "name": "Fagu",
+    "district": "Shimla",
+    "state": "HP",
+    "lat": 31.086977,
+    "lng": 77.303321
+  },
+  {
+    "name": "Kasauli",
+    "district": "Solan",
+    "state": "HP",
+    "lat": 30.899948,
+    "lng": 76.961974
+  },
+  {
+    "name": "Khajjiar",
+    "district": "Chamba",
+    "state": "HP",
+    "lat": 32.54857,
+    "lng": 76.059722
+  },
+  {
+    "name": "Manali",
+    "district": "Kullu",
+    "state": "HP",
+    "lat": 32.245461,
+    "lng": 77.187293
+  },
+  {
+    "name": "Mcleodganj",
+    "district": "Kangra",
+    "state": "HP",
+    "lat": 32.24141,
+    "lng": 76.321287
+  },
+  {
+    "name": "Naldehra",
+    "district": "Shimla",
+    "state": "HP",
+    "lat": 31.18,
+    "lng": 77.19
+  },
+  {
+    "name": "Narkanda",
+    "district": "Shimla",
+    "state": "HP",
+    "lat": 31.254751,
+    "lng": 77.461269
+  },
+  {
+    "name": "Palampur",
+    "district": "Kangra",
+    "state": "HP",
+    "lat": 32.109549,
+    "lng": 76.535953
+  },
+  {
+    "name": "Shimla",
+    "district": "Shimla",
+    "state": "HP",
+    "lat": 31.104039,
+    "lng": 77.170792
+  }
+]
