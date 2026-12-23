@@ -22,6 +22,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
     "ruff>=0.17.8",
 ]
 
@@ -41,3 +42,7 @@ force-sort-within-sections = true
 [tool.ruff.lint.per-file-ignores]
 # Generated migrations have long lines.
 "alembic/versions/*" = ["E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
