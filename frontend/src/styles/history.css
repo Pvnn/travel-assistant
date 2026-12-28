@@ -1,0 +1,127 @@
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.icon-button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 99rem;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.icon-button:enabled:hover {
+  background: rgba(154, 74, 42, 0.1);
+}
+.icon-button:focus-visible,
+.chat-open:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+.icon-button:disabled,
+.chat-open:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.drawer {
+  width: min(20rem, 85vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.15);
+}
+.drawer[open] {
+  animation: slide-in 0.25s var(--ease);
+}
+.drawer::backdrop {
+  background: rgba(21, 19, 18, 0.3);
+}
+.drawer-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+  padding: 1rem;
+}
+.drawer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.drawer h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.chat-list {
+  flex: 1;
+  margin: 0;
+  padding: 0.125rem;
+  overflow-y: auto;
+  list-style: none;
+}
+.chat-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+.chat-open {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.9rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.chat-open:enabled:hover {
+  background: rgba(154, 74, 42, 0.08);
+}
+.chat-open[aria-current] {
+  border-color: var(--stone);
+  background: var(--card);
+}
+.chat-title {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.chat-date,
+.drawer-note {
+  color: var(--subtitle);
+  font-size: 0.8rem;
+}
+.drawer-note {
+  margin: 0;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+/* No room for both on a phone: "New chat" is in the drawer. */
+@media (max-width: 760px) {
+  header .new-chat {
+    display: none;
+  }
+}

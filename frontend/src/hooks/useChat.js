@@ -2,9 +2,11 @@
 import { useEffect, useState } from "react";
 
 import { fetchHistory, streamMessage } from "../api/streamClient.js";
+import * as history from "../storage/chatHistory.js";
 
 const KEY = "travel-session-id";
 
+// The open chat is remembered per tab, so two tabs do not fight over it.
 // sessionStorage survives a refresh and is cleared when the tab closes.
 function loadSessionId() {
   let id = sessionStorage.getItem(KEY);
@@ -41,17 +43,39 @@ function applyEvent(reply, name, data) {
 }
 
 export function useChat() {
-  const [sessionId] = useState(loadSessionId);
+  const [sessionId, setSessionId] = useState(loadSessionId);
+  const [chats, setChats] = useState(history.listChats);
   const [messages, setMessages] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isReplying, setIsReplying] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
+    // False once another chat is opened, so a late answer is ignored.
+    let current = true;
     fetchHistory(sessionId)
-      .then(setMessages)
-      .catch(() => setError("Could not load the chat. Is the server running?"))
-      .finally(() => setIsLoading(false));
+      .then((loaded) => {
+        if (!current) return;
+        setMessages(loaded);
+        const listed = history.listChats().some((c) => c.id === sessionId);
+        if (loaded.length && !listed) {
+          setChats(history.saveChat(sessionId, loaded[0].text));
+        }
+        if (!loaded.length && listed) {
+          setError("This chat is no longer available.");
+        }
+      })
+      .catch(() => {
+        if (current) {
+          setError("Could not load the chat. Is the server running?");
+        }
+      })
+      .finally(() => {
+        if (current) setIsLoading(false);
+      });
+    return () => {
+      current = false;
+    };
   }, [sessionId]);
 
   // The reply being written is always the last message.
@@ -62,6 +86,7 @@ export function useChat() {
   async function send(text) {
     setError("");
     setIsReplying(true);
+    setChats(history.saveChat(sessionId, text));
     setMessages((all) => [
       ...all,
       { role: "user", text, steps: [] },
@@ -88,11 +113,36 @@ export function useChat() {
     }
   }
 
-  // A new tab session: forget the id and start over.
-  function newChat() {
-    sessionStorage.removeItem(KEY);
-    window.location.reload();
+  // Not while a reply is streaming: it would be written into the wrong chat.
+  function openChat(id) {
+    if (isReplying || id === sessionId) return;
+    sessionStorage.setItem(KEY, id);
+    setMessages([]);
+    setError("");
+    setIsLoading(true);
+    setSessionId(id);
   }
 
-  return { messages, isLoading, isReplying, error, send, newChat };
+  function newChat() {
+    openChat(crypto.randomUUID());
+  }
+
+  function removeChat(id) {
+    if (isReplying) return;
+    setChats(history.removeChat(id));
+    if (id === sessionId) newChat();
+  }
+
+  return {
+    sessionId,
+    chats,
+    messages,
+    isLoading,
+    isReplying,
+    error,
+    send,
+    openChat,
+    newChat,
+    removeChat,
+  };
 }
