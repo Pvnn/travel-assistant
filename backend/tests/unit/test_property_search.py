@@ -4,38 +4,22 @@ from datetime import date, timedelta
 
 import pytest
 from sqlalchemy import select
-from sqlalchemy.orm import Session
 
 from app.db.models import (
     Amenity,
     Availability,
-    Destination,
     Property,
     PropertyAmenity,
     RoomType,
 )
-from app.db.session import engine
 from app.schemas.search import SearchFilters
 from app.services.property_search import search_properties
 
 CHECK_IN = date(2030, 1, 10)
 
 
-@pytest.fixture
-def session():
-    with engine.connect() as connection:
-        transaction = connection.begin()
-        with Session(bind=connection) as session:
-            session.add(
-                Destination(id=9000, name="Testville", state="HP", lat=31, lng=77)
-            )
-            session.flush()
-            yield session
-        transaction.rollback()
-
-
-def add_property(session, name, amenities=()):
-    prop = Property(destination_id=9000, name=name, type="hotel")
+def add_property(session, name, amenities=(), destination_id=9000):
+    prop = Property(destination_id=destination_id, name=name, type="hotel")
     session.add(prop)
     session.flush()
     for key in amenities:
