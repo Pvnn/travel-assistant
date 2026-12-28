@@ -9,11 +9,11 @@ Hotel details come from the public website of [HPTDC](https://hptdc.hp.gov.in), 
 - **Backend:** Python 3.12, FastAPI, [Agno](https://docs.agno.com) (agent and API), SQLAlchemy, Alembic
 - **Database:** PostgreSQL 17 with pgvector
 - **Models:** reached through a LiteLLM gateway
-- **Frontend:** React (in progress)
+- **Frontend:** React and Vite
 
 ## Setup
 
-You need [Docker](https://docs.docker.com/get-docker/), [uv](https://docs.astral.sh/uv/) and a LiteLLM key.
+You need [Docker](https://docs.docker.com/get-docker/), [uv](https://docs.astral.sh/uv/), [Node.js](https://nodejs.org) 20.19 or newer and a LiteLLM key.
 
 **1. Create `.env`** in the project root by copying `.env.example`. Choose a `POSTGRES_PASSWORD`, and fill in `LITELLM_API_KEY` and `LITELLM_BASE_URL`.
 
@@ -43,6 +43,18 @@ uv run uvicorn app.main:app --reload
 ```
 
 Open <http://localhost:8000/health> to check that it is running.
+
+**5. Start the chat page** in a second terminal:
+
+```shell
+cd frontend
+npm install
+npm run dev
+```
+
+Open <http://localhost:5173>.
+
+The page calls the API at `http://127.0.0.1:8000`. To use another address, copy `frontend/.env.example` to `frontend/.env.local` and set `VITE_API_URL`. It is read when the page is built or the dev server starts. Add the page's own address to `CORS_ORIGINS` as well.
 
 ## Using the API
 

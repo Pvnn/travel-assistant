@@ -29,6 +29,8 @@ export default function ChatWindow() {
   return (
     <main className={`page ${welcome ? "welcome" : "chat"}`}>
       <Header
+        // The chat stays in the list. On the welcome screen there is nothing to do.
+        onHome={() => !welcome && newChat()}
         onOpenChats={() => setDrawerOpen(true)}
         showNewChat={!welcome}
         onNewChat={newChat}
