@@ -8,13 +8,20 @@ from test_property_search import CHECK_IN, add_property, add_room, names
 from app.config import settings
 from app.db.models import Destination
 from app.schemas.search import Place, SearchFilters
-from app.services.relaxation import search_with_relaxation
+from app.services.relaxation import (
+    near_misses,
+    over_budget_by,
+    search_with_relaxation,
+)
 
 
 @pytest.fixture
 def places(session, monkeypatch):
     """Testville is at lat 31. One degree of latitude is about 111 km."""
-    monkeypatch.setattr(settings, "nearby_km", 50)  # whatever .env says
+    # whatever .env says
+    monkeypatch.setattr(settings, "nearby_km", 50)
+    monkeypatch.setattr(settings, "near_miss_percent", 20)
+    monkeypatch.setattr(settings, "max_near_misses", 3)
     session.add_all(
         [
             Destination(id=9001, name="Nearville", state="HP", lat=31.3, lng=77),
@@ -104,6 +111,54 @@ def test_nearby_must_hold_the_whole_group(session, places):
     add_room(session, add_property(session, "Near small", (), 9001), units=(2, 2))
     add_room(session, add_property(session, "Near big", (), 9001), units=(3, 3))
     assert names(search(session, guests=6, groups=[2, 2, 2])) == ["Near big"]
+
+
+def budget_of_1000(**filters):
+    return SearchFilters(
+        destination="testville",
+        check_in=CHECK_IN,
+        check_out=CHECK_IN + timedelta(days=2),
+        budget_max=1000,
+        **filters,
+    )
+
+
+def test_near_misses_are_least_over_budget_first(session, places):
+    for name, price in [("20%", 1200), ("Past it", 1201), ("5%", 1050), ("9%", 1090)]:
+        add_room(session, add_property(session, name), price=price)
+    filters = budget_of_1000()
+    assert search_with_relaxation(session, filters) == []
+    results = near_misses(session, filters)
+    assert [(r.name, over_budget_by(filters, r)) for r in results] == [
+        ("5%", 50),
+        ("9%", 90),
+        ("20%", 200),
+    ]
+
+
+def test_only_a_few_near_misses_are_shown(session, places, monkeypatch):
+    monkeypatch.setattr(settings, "max_near_misses", 1)
+    add_room(session, add_property(session, "A"), price=1100)
+    add_room(session, add_property(session, "B"), price=1050)
+    assert names(near_misses(session, budget_of_1000())) == ["B"]
+
+
+def test_a_dear_hotel_does_not_hide_a_nearby_near_miss(session, places):
+    add_room(session, add_property(session, "Dear"), price=5000)
+    add_room(session, add_property(session, "Near", (), 9001), price=1100)
+    assert names(near_misses(session, budget_of_1000())) == ["Near"]
+
+
+def test_a_near_miss_never_lacks_a_must_have(session, places):
+    add_room(session, add_property(session, "Bare"), price=1100)
+    assert near_misses(session, budget_of_1000(must_have=["parking"])) == []
+
+
+def test_a_group_near_miss_counts_all_the_rooms(session, places):
+    add_room(session, add_property(session, "Two"), units=(2, 2), price=550)
+    filters = budget_of_1000(guests=4, groups=[2, 2], budget_for="group")
+    [result] = near_misses(session, filters)
+    assert over_budget_by(filters, result) == 100
 
 
 def test_property_coordinates_beat_the_destination_centre(session, places):

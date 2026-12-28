@@ -24,6 +24,8 @@ class Settings(BaseSettings):
     max_places: int = 5  # the most hotels one search shows
     text_results: int = 3  # how many pieces of text a question gets back
     nearby_km: int = 50  # how far to look when a destination has no match
+    near_miss_percent: int = 20  # how far over budget is still worth showing
+    max_near_misses: int = 3  # the most over-budget hotels shown when nothing fits
 
     # Looks up places that are not in our destinations table (OpenStreetMap).
     geocoder_url: str = "https://nominatim.openstreetmap.org/search"

@@ -7,7 +7,7 @@ from agno.tools.function import Function, FunctionCall
 import pytest
 
 from app.config import settings
-from app.schemas.search import Place, PropertyResult
+from app.schemas.search import Place, PropertyResult, RoomPick
 from app.tools import search_properties as tool
 from app.tools.update_trip_request import update_trip_request
 
@@ -31,13 +31,18 @@ def context(**changes):
 @pytest.fixture
 def searched(monkeypatch):
     """Replace the search. Holds the filters it got and the results to give."""
-    calls = {"filters": None, "results": []}
+    calls = {"filters": None, "results": [], "at_any_price": [], "near_misses": []}
 
     def fake(session, filters):
-        calls["filters"] = filters
-        return calls["results"]
+        if calls["filters"] is None:
+            calls["filters"] = filters
+            return calls["results"]
+        assert filters.budget_max is None  # the second search leaves out the budget
+        return calls["at_any_price"]
 
     monkeypatch.setattr(tool, "search_with_relaxation", fake)
+    monkeypatch.setattr(tool, "near_misses", lambda *args: calls["near_misses"])
+    monkeypatch.setattr(tool, "has_hotels", lambda session, name: True)
     monkeypatch.setattr(tool, "largest_room", lambda session: 4)
     monkeypatch.setattr(tool, "is_known_destination", lambda session, name: True)
     return calls
@@ -76,6 +81,7 @@ def place_found(name="Hut"):
         type="hut",
         price_band=None,
         room_name="Double",
+        rooms=[RoomPick(name="Double", count=1, price_per_night=3000)],
         total_price=6000,
         is_synthetic=True,
         amenities={"parking": "yes", "quiet": "unknown"},
@@ -167,6 +173,49 @@ def test_a_place_not_on_the_map_is_not_called_unavailable(searched, monkeypatch)
 
 def test_nothing_found_is_a_sentence_not_an_empty_list(searched):
     assert tool.search_properties(context()).startswith("No hotels found")
+
+
+def test_no_hotels_in_a_town_is_not_called_full(searched, monkeypatch):
+    monkeypatch.setattr(tool, "has_hotels", lambda session, name: False)
+    reply = tool.search_properties(context())
+    assert reply.startswith("We have no hotels in Kullu itself, on any dates.")
+    assert "Suggest a different destination." in reply  # and not other dates
+
+    searched.update(filters=None, results=[place_found()])
+    note, places = tool.search_properties(context()).split("\n")
+    assert note.startswith("We have no hotels in Kullu itself")
+    assert json.loads(places)[0]["name"] == "Hut"
+
+
+@pytest.mark.parametrize(
+    ("trip", "check"),
+    [
+        ({"budget_max": 2600}, "OVER the budget of 2600 by 400 per night"),
+        (
+            {"budget_max": 2600, "groups": [1, 1], "budget_for": "group"},
+            "OVER the budget of 2600 by 400 per night for all the rooms",
+        ),
+    ],
+)
+def test_near_misses_say_how_far_over_budget_they_are(searched, trip, check):
+    searched["near_misses"] = [place_found()]
+    reply, places = tool.search_properties(context(**trip)).split("\n")
+    assert reply.startswith("Nothing fits the budget")
+    [place] = json.loads(places)
+    assert place["budget_check"] == check
+
+
+def test_a_far_dearer_hotel_is_not_named(searched):
+    searched["at_any_price"] = [place_found()]
+    reply = tool.search_properties(context(budget_max=1000))
+    assert "close to the budget of 1000" in reply
+    assert "Hut" not in reply and "3000" not in reply
+
+
+def test_a_higher_budget_is_suggested_only_if_it_would_help(searched):
+    assert "budget is not the reason" in tool.search_properties(context())
+    searched["filters"] = None
+    assert "budget" not in tool.search_properties(context(budget_max=None))
 
 
 @pytest.mark.parametrize(
