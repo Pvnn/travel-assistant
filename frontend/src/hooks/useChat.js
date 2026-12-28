@@ -1,8 +1,13 @@
 // The chat's state: messages, whether a reply is on its way, and errors.
 import { useEffect, useState } from "react";
 
-import { fetchHistory, streamMessage } from "../api/streamClient.js";
+import {
+  fetchHistory,
+  fetchTrip,
+  streamMessage,
+} from "../api/streamClient.js";
 import * as history from "../storage/chatHistory.js";
+import { titleFromTrip } from "../storage/chatTitle.js";
 
 const KEY = "travel-session-id";
 
@@ -62,6 +67,16 @@ export function useChat() {
   const [isReplying, setIsReplying] = useState(false);
   const [error, setError] = useState("");
 
+  // A failure here is not shown: the chat keeps the title it has.
+  async function refreshTitle(id) {
+    try {
+      const title = titleFromTrip(await fetchTrip(id));
+      if (title) setChats(history.renameChat(id, title));
+    } catch (problem) {
+      console.warn(problem);
+    }
+  }
+
   useEffect(() => {
     // False once another chat is opened, so a late answer is ignored.
     let current = true;
@@ -73,6 +88,7 @@ export function useChat() {
         if (loaded.length && !listed) {
           setChats(history.saveChat(sessionId, loaded[0].text));
         }
+        if (loaded.length) refreshTitle(sessionId);
         if (!loaded.length && listed) {
           setError("This chat is no longer available.");
         }
@@ -123,6 +139,8 @@ export function useChat() {
     } finally {
       setIsReplying(false);
     }
+    // Also after a failed reply: the trip may have been saved before it failed.
+    refreshTitle(sessionId);
   }
 
   // Not while a reply is streaming: it would be written into the wrong chat.
