@@ -25,3 +25,5 @@ backend/data/raw/*
 !backend/data/raw/.gitkeep
 
 research/
+# Frontend
+node_modules/

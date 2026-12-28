@@ -1,0 +1,35 @@
+.hero {
+  padding: clamp(0.5rem, 4vh, 3rem) 1rem 2rem;
+  text-align: center;
+}
+.hero h1 {
+  margin: 0 0 20px;
+  color: var(--heading);
+  font-size: clamp(40px, 6vw, 68px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.hero p {
+  max-width: 500px;
+  margin: 0 auto;
+  color: var(--subtitle);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.hero h1,
+.hero p {
+  animation: rise 0.7s var(--ease) both;
+}
+.hero p {
+  animation-delay: 0.1s;
+}
+
+@media (max-width: 760px) {
+  .hero p {
+    font-size: 1.125rem;
+  }
+}

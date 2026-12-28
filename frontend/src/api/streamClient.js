@@ -1,0 +1,63 @@
+// Talks to AgentOS. Knows about HTTP and events, not about React.
+
+const API_URL = "http://127.0.0.1:8000";
+const AGENT_ID = "travel-assistant";
+
+/** Cut complete SSE events out of the text. Returns them and the unfinished rest. */
+function takeEvents(text) {
+  const blocks = text.split("\n\n");
+  const rest = blocks.pop();
+  const events = [];
+  for (const block of blocks) {
+    let name = "";
+    const data = [];
+    for (const line of block.split("\n")) {
+      if (line.startsWith("event:")) name = line.slice("event:".length).trim();
+      if (line.startsWith("data:")) data.push(line.slice("data:".length).trim());
+    }
+    if (data.length) events.push({ name, data: JSON.parse(data.join("\n")) });
+  }
+  return { events, rest };
+}
+
+/** Send one message and call onEvent(name, data) for each event as it arrives. */
+export async function streamMessage({ message, sessionId, onEvent }) {
+  const form = new FormData();
+  form.append("message", message);
+  form.append("session_id", sessionId);
+  form.append("stream", "true");
+
+  const response = await fetch(`${API_URL}/agents/${AGENT_ID}/runs`, {
+    method: "POST",
+    body: form,
+  });
+  if (!response.ok) throw new Error(`The server answered ${response.status}`);
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const { events, rest } = takeEvents(buffer);
+    buffer = rest;
+    for (const { name, data } of events) onEvent(name, data);
+  }
+}
+
+/** Earlier turns of this session as chat messages. A new session has none. */
+export async function fetchHistory(sessionId) {
+  const response = await fetch(
+    `${API_URL}/sessions/${sessionId}/runs?type=agent`,
+  );
+  if (response.status === 404) return [];
+  if (!response.ok) throw new Error(`The server answered ${response.status}`);
+
+  const runs = await response.json();
+  return runs.flatMap((run) => [
+    { role: "user", text: run.run_input ?? "", steps: [] },
+    { role: "assistant", text: run.content ?? "", steps: [] },
+  ]);
+}
