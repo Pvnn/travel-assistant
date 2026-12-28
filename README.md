@@ -84,7 +84,7 @@ To run the code checks on every commit, run `uv run pre-commit install` once.
 1. The agent saves what the visitor says as a trip: destination, dates, guests, needs and budget.
 2. Once destination, dates and guests are known, it searches with SQL. The model never writes SQL.
 3. A party too big for one room, or made of several groups, gets the cheapest set of rooms in one hotel that are all free together. Groups never share a room.
-4. If nothing matches, the search drops one needed amenity, then looks within 50 km. A place we do not know is looked up on OpenStreetMap first. Dates, guests and budget are never relaxed.
+4. If nothing matches, the search drops one needed amenity, then looks within 50 km. A place we do not know is looked up on OpenStreetMap first. Dates and guests are never relaxed. If nothing fits the budget, it shows hotels up to 20% over it, marked as over budget.
 5. Each result says how it falls short, such as `not confirmed: heater`. Code writes this, not the model.
 6. Questions about hotels, policies and places are answered from the scraped text.
 
@@ -115,6 +115,8 @@ These are optional in `.env`. The defaults are in `backend/app/config.py`.
 | `CORS_ORIGINS` | `http://localhost:5173` | Sites allowed to call the API, comma-separated |
 | `LLM_MODEL` | Claude Haiku 4.5 | The chat model |
 | `NEARBY_KM` | 50 | How far to look when a destination has no match |
+| `NEAR_MISS_PERCENT` | 20 | How far over budget a hotel can be and still be shown when nothing fits |
+| `MAX_NEAR_MISSES` | 3 | The most over-budget hotels shown |
 | `GEOCODER_USER_AGENT` | `hotel-search-demo/1.0` | How we identify ourselves to OpenStreetMap |
 | `MAX_PLACES` | 5 | The most hotels one search shows |
 | `TEXT_RESULTS` | 3 | How many pieces of text a question gets back |

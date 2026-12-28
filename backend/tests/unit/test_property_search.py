@@ -13,7 +13,7 @@ from app.db.models import (
     RoomType,
 )
 from app.schemas.search import SearchFilters
-from app.services.property_search import search_properties
+from app.services.property_search import has_hotels, search_properties
 
 CHECK_IN = date(2030, 1, 10)
 
@@ -140,6 +140,12 @@ def test_budget_for_each_room_or_for_the_group(session):
     assert search(session, **group, budget_max=3200, budget_for="group")
     [result] = search(session, **group, budget_max=1599, budget_for="room")
     assert result.room_name == "4 × Double"
+
+
+def test_a_full_town_still_has_hotels(session):
+    assert not has_hotels(session, "testville")
+    add_room(session, add_property(session, "Full"), units=(0, 0))
+    assert has_hotels(session, "testville")
 
 
 def test_budget_is_per_night(session):

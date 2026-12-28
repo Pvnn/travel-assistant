@@ -3,19 +3,25 @@
 import json
 
 from agno.run import RunContext
+from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.db.session import SessionLocal
-from app.schemas.search import SearchFilters
+from app.schemas.search import PropertyResult, SearchFilters
 from app.schemas.trip import Trip, TripState
 from app.services.disclaimers import disclaimer
 from app.services.geocoding import find_place
 from app.services.property_search import (
+    has_hotels,
     is_known_destination,
     largest_room,
     towns_with_hotels,
 )
-from app.services.relaxation import search_with_relaxation
+from app.services.relaxation import (
+    near_misses,
+    over_budget_by,
+    search_with_relaxation,
+)
 from app.services.trip_state import missing_required
 
 
@@ -57,6 +63,78 @@ def to_filters(trip: Trip, largest: int) -> SearchFilters:
     )
 
 
+def within_budget(filters: SearchFilters) -> str:
+    """The search already applied the budget. Models get this comparison wrong."""
+    if filters.budget_max is None:
+        return "no budget given"
+    check = f"within budget of {filters.budget_max:.0f} per night"
+    if not filters.groups:
+        return check
+    if filters.budget_for == "room":
+        return f"each room is {check}"
+    return f"all rooms together are {check}"
+
+
+def over_budget(filters: SearchFilters, result: PropertyResult) -> str:
+    covers = ""
+    if filters.groups:
+        covers = " per room" if filters.budget_for == "room" else " for all the rooms"
+    return (
+        f"OVER the budget of {filters.budget_max:.0f} by "
+        f"{over_budget_by(filters, result)} per night{covers}"
+    )
+
+
+def to_place(filters: SearchFilters, result: PropertyResult, budget_check: str) -> dict:
+    """One hotel, as the model sees it."""
+    place = result.model_dump(mode="json") | {
+        "nights": filters.nights,
+        "price_per_night": round(result.total_price / filters.nights),
+        "budget_check": budget_check,
+        "disclaimer": disclaimer(filters, result),
+    }
+    if filters.origin is not None:
+        place["searched_near"] = f"{filters.origin.name}, {filters.origin.district}"
+    return place
+
+
+def nothing_in_budget(session: Session, filters: SearchFilters, no_hotels: str) -> str:
+    """The reply when the search finds nothing: near misses, or the true reason."""
+    misses = near_misses(session, filters)
+    if misses:
+        places = [to_place(filters, r, over_budget(filters, r)) for r in misses]
+        return (
+            f"{no_hotels}Nothing fits the budget. These are a little over it and meet "
+            "every other need. For each, say it is over budget and by how much. Then "
+            "ask if they want to raise the budget. Do not save a new one until they "
+            f"agree.\n{json.dumps(places)}"
+        )
+
+    # Other dates cannot help in a town where we have no hotels.
+    advice = "Suggest a different destination"
+    if not no_hotels:
+        advice += " or other dates"
+    where = f"in {filters.destination} or within {settings.nearby_km} km of it"
+
+    if filters.budget_max is not None:
+        any_price = filters.model_copy(update={"budget_max": None})
+        if search_with_relaxation(session, any_price):
+            return (
+                f"{no_hotels}Nothing {where} is close to the budget of "
+                f"{filters.budget_max:.0f} per night. The price is the only reason. "
+                f"Say that, but name no hotel or price. {advice}, or a higher budget."
+            )
+        advice += ". The budget is not the reason, so do not suggest a higher one"
+
+    if filters.groups:
+        return (
+            f"{no_hotels}No single hotel {where} can take all {filters.guests} people "
+            "on these dates. Say so, and that we cannot search for a split across "
+            f"several hotels. {advice}."
+        )
+    return f"{no_hotels}No hotels found for these dates {where}. {advice}."
+
+
 def search_properties(run_context: RunContext) -> str:
     """Search for places to stay that match the visitor's saved trip.
 
@@ -79,6 +157,9 @@ def search_properties(run_context: RunContext) -> str:
     - `is_synthetic` true means the price and availability are demo data.
     - `searched_near`, if there, is the place we found on the map. If it is clearly
       not the one the visitor meant, ask them.
+
+    If we have no hotels in the destination on any dates, the reply says so first.
+    If nothing fits the budget, the reply says why, or lists hotels just over it.
     """
     state = TripState.model_validate(run_context.session_state or {})
 
@@ -103,47 +184,20 @@ def search_properties(run_context: RunContext) -> str:
                     f"{', '.join(towns_with_hotels(session))}."
                 )
             filters = filters.model_copy(update={"origin": place})
+
+        no_hotels = ""
+        if not has_hotels(session, filters.destination):
+            no_hotels = (
+                f"We have no hotels in {filters.destination} itself, on any dates. "
+                'Tell the visitor that, without "on those dates": other dates will not '
+                "change it. Never call it full or unavailable.\n"
+            )
         results = search_with_relaxation(session, filters)
+        if not results:
+            return nothing_in_budget(session, filters, no_hotels)
 
-    if not results and filters.groups:
-        return (
-            f"No single hotel in {filters.destination} or within {settings.nearby_km} "
-            f"km of it can take all {filters.guests} people on these dates. Say so, "
-            "and that we cannot search for a split across several hotels. Suggest "
-            "other dates, a different destination or a higher budget."
-        )
-
-    if not results:
-        return (
-            f"No hotels found for these dates in {filters.destination} or within "
-            f"{settings.nearby_km} km of it. "
-            "Try other dates, a different destination or a higher budget."
-        )
-
-    # The search already applied the budget. Models get this comparison wrong.
-    if filters.budget_max is None:
-        budget_check = "no budget given"
-    else:
-        budget_check = f"within budget of {filters.budget_max:.0f} per night"
-        if filters.groups and filters.budget_for == "room":
-            budget_check = f"each room is {budget_check}"
-        elif filters.groups:
-            budget_check = f"all rooms together are {budget_check}"
-
-    extra = {}
-    if filters.origin is not None:
-        extra["searched_near"] = f"{filters.origin.name}, {filters.origin.district}"
-
-    return json.dumps(
-        [
-            r.model_dump(mode="json")
-            | {
-                "nights": filters.nights,
-                "price_per_night": round(r.total_price / filters.nights),
-                "budget_check": budget_check,
-                "disclaimer": disclaimer(filters, r),
-            }
-            | extra
-            for r in results[: settings.max_places]
-        ]
-    )
+    budget_check = within_budget(filters)
+    places = [
+        to_place(filters, r, budget_check) for r in results[: settings.max_places]
+    ]
+    return no_hotels + json.dumps(places)

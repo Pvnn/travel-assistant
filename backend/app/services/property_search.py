@@ -199,6 +199,13 @@ def is_known_destination(session: Session, name: str) -> bool:
     return session.scalar(query.limit(1)) is not None
 
 
+def has_hotels(session: Session, name: str) -> bool:
+    """Whether we have any hotel in this town, free or not."""
+    query = select(Property.id).join(Destination)
+    query = query.where(func.lower(Destination.name) == name.lower())
+    return session.scalar(query.limit(1)) is not None
+
+
 def towns_with_hotels(session: Session) -> list[str]:
     query = (
         select(Destination.name).join(Property).distinct().order_by(Destination.name)
