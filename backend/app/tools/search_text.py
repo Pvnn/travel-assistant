@@ -26,7 +26,8 @@ def search_text(question: str, hotel_name: str | None = None) -> str:
 
     Use this for questions such as "what is the history of this hotel?", "what is
     the cancellation policy?" or "what is there to see in Manali?". Never use it
-    for prices or availability: that is `search_properties`.
+    for prices, availability or which hotels are near a place: that is
+    `search_properties`.
 
     Returns the closest text we have, which may not answer the question. Answer
     only from what the text says. If it does not say, tell the visitor we do not

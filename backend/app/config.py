@@ -25,6 +25,10 @@ class Settings(BaseSettings):
     text_results: int = 3  # how many pieces of text a question gets back
     nearby_km: int = 50  # how far to look when a destination has no match
 
+    # Looks up places that are not in our destinations table (OpenStreetMap).
+    geocoder_url: str = "https://nominatim.openstreetmap.org/search"
+    geocoder_user_agent: str = "hotel-search-demo/1.0"  # they require one
+
     cors_origins: str = "http://localhost:5173"  # comma-separated
 
     @property

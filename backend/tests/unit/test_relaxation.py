@@ -7,7 +7,7 @@ from test_property_search import CHECK_IN, add_property, add_room, names
 
 from app.config import settings
 from app.db.models import Destination
-from app.schemas.search import SearchFilters
+from app.schemas.search import Place, SearchFilters
 from app.services.relaxation import search_with_relaxation
 
 
@@ -67,6 +67,36 @@ def test_nearby_keeps_must_haves_and_respects_the_radius(session, places):
     [result] = search(session, must_have=["parking"])
     assert (result.name, result.destination) == ("Near", "Nearville")
     assert result.distance_km == pytest.approx(33.4, abs=0.1)
+
+
+def test_nearby_drops_a_must_have_only_as_a_last_step(session, places):
+    add_room(session, add_property(session, "Near bare", (), 9001))
+    [result] = search(session, must_have=["parking"])
+    assert result.amenities == {"parking": "unknown"}
+    add_room(session, add_property(session, "Near", ["parking"], 9001))
+    assert names(search(session, must_have=["parking"])) == ["Near"]
+
+
+def test_nearby_results_are_closest_first(session, places):
+    session.add(Destination(id=9003, name="Closer", state="HP", lat=31.1, lng=77))
+    session.flush()
+    add_room(session, add_property(session, "Near cheap", (), 9001), price=1000)
+    add_room(session, add_property(session, "Closer dear", (), 9003), price=5000)
+    assert names(search(session)) == ["Closer dear", "Near cheap"]
+
+
+def test_a_looked_up_place_finds_hotels_around_it(session, places):
+    add_room(session, add_property(session, "Near", (), 9001))
+    add_room(session, add_property(session, "Far", (), 9002))
+    filters = SearchFilters(
+        destination="Hamlet",
+        check_in=CHECK_IN,
+        check_out=CHECK_IN + timedelta(days=2),
+        origin=Place(name="Hamlet", district="X", lat=31.2, lng=77),
+    )
+    [result] = search_with_relaxation(session, filters)
+    assert result.name == "Near"
+    assert result.distance_km == pytest.approx(11.1, abs=0.1)
 
 
 def test_property_coordinates_beat_the_destination_centre(session, places):

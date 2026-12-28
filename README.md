@@ -2,7 +2,7 @@
 
 A chatbot that helps people find a place to stay in Himachal Pradesh, India. A visitor describes a trip in their own words, such as "2 people, Manali, 10 to 12 January, with parking". The agent asks for anything missing, searches for hotels, explains the results, and answers questions about hotels, policies and places.
 
-Hotel details come from the public website of [HPTDC](https://hptdc.hp.gov.in), the state tourism corporation. **Prices and availability are made up for the demo.**
+Hotel details come from the public website of [HPTDC](https://hptdc.hp.gov.in), the state tourism corporation. **Prices and availability are made up for the demo.** Place coordinates are © OpenStreetMap contributors.
 
 ## Stack
 
@@ -83,7 +83,7 @@ To run the code checks on every commit, run `uv run pre-commit install` once.
 
 1. The agent saves what the visitor says as a trip: destination, dates, guests, needs and budget.
 2. Once destination, dates and guests are known, it searches with SQL. The model never writes SQL.
-3. If nothing matches, the search drops one needed amenity, then looks within 50 km. Dates, guests and budget are never relaxed.
+3. If nothing matches, the search drops one needed amenity, then looks within 50 km. A place we do not know is looked up on OpenStreetMap first. Dates, guests and budget are never relaxed.
 4. Each result says how it falls short, such as `not confirmed: heater`. Code writes this, not the model.
 5. Questions about hotels, policies and places are answered from the scraped text.
 
@@ -114,6 +114,7 @@ These are optional in `.env`. The defaults are in `backend/app/config.py`.
 | `CORS_ORIGINS` | `http://localhost:5173` | Sites allowed to call the API, comma-separated |
 | `LLM_MODEL` | Claude Haiku 4.5 | The chat model |
 | `NEARBY_KM` | 50 | How far to look when a destination has no match |
+| `GEOCODER_USER_AGENT` | `hotel-search-demo/1.0` | How we identify ourselves to OpenStreetMap |
 | `MAX_PLACES` | 5 | The most hotels one search shows |
 | `TEXT_RESULTS` | 3 | How many pieces of text a question gets back |
 | `HISTORY_RUNS` | 5 | How many past turns the agent is shown |

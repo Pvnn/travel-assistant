@@ -30,22 +30,26 @@ def search_with_relaxation(
 
     1. Drop one must-have amenity, trying each in turn.
     2. Keep every amenity, but look within settings.nearby_km of the destination.
+    3. Look nearby and drop one must-have amenity.
+
+    A destination that had to be looked up has no hotels of its own, so the search
+    starts at step 2.
 
     Dates, guests and budget are never relaxed. nice_to_have needs no step because
     it only affects the order.
     """
-    results = search_properties(session, filters)
-    if results:
-        return results
-
-    # A property found here lacks exactly one amenity, so it cannot appear twice.
-    for key in dict.fromkeys(filters.must_have):
-        results += search_properties(session, without_must_have(filters, key))
-    if results:
-        return results
-
     nearby = filters.model_copy(update={"radius_km": settings.nearby_km})
-    return search_properties(session, nearby)
+    for area in [nearby] if filters.origin else [filters, nearby]:
+        results = search_properties(session, area)
+        if results:
+            return results
+
+        # A property found here lacks exactly one amenity, so it cannot appear twice.
+        for key in dict.fromkeys(area.must_have):
+            results += search_properties(session, without_must_have(area, key))
+        if results:
+            return results
+    return []
 
 
 def main() -> None:
