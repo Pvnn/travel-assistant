@@ -86,7 +86,6 @@ export default function ChatDrawer({
             </li>
           ))}
         </ul>
-        <p className="drawer-note">{COPY.deviceOnly}</p>
       </div>
     </dialog>
   );

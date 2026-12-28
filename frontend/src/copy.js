@@ -17,5 +17,4 @@ export const COPY = {
   closeChats: "Close",
   removeChat: "Remove",
   confirmRemove: "Remove this chat from the list?",
-  deviceOnly: "Saved on this device only.",
 };
