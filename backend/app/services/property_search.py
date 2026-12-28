@@ -1,0 +1,167 @@
+"""Typed filters -> SQL -> results
+
+Run from backend/:
+    uv run python -m app.services.property_search Manali 2027-01-10 2027-01-12 2
+"""
+
+import sys
+
+from sqlalchemy import Select, func, select
+from sqlalchemy.orm import Session, aliased
+
+from app.db.models import (
+    Amenity,
+    Availability,
+    Destination,
+    Property,
+    PropertyAmenity,
+    RoomType,
+)
+from app.db.session import SessionLocal
+from app.schemas.search import PropertyResult, SearchFilters
+
+EARTH_RADIUS_KM = 6371
+
+
+def distance_km(origin: type[Destination]):
+    """Straight-line km from origin to a property, or to its destination's centre."""
+    lat = func.radians(func.coalesce(Property.lat, Destination.lat))
+    lng = func.radians(func.coalesce(Property.lng, Destination.lng))
+    origin_lat, origin_lng = func.radians(origin.lat), func.radians(origin.lng)
+    cosine = func.cos(origin_lat) * func.cos(lat) * func.cos(
+        lng - origin_lng
+    ) + func.sin(origin_lat) * func.sin(lat)
+    # Rounding can push this just above 1, which acos rejects.
+    return EARTH_RADIUS_KM * func.acos(func.least(1, cosine))
+
+
+def build_query(filters: SearchFilters) -> Select:
+    """One row for every room type that can be booked for the whole stay.
+
+    Columns, with these labels:
+        property_id, name, destination, distance_km, type, price_band, room_name,
+        total_price, is_synthetic
+
+    A room counts only if:
+      - its property is in filters.destination (ignore upper and lower case),
+        or within filters.radius_km of it, if given
+      - it uses the "standard" rate plan and holds filters.guests
+      - EVERY night from check_in up to, not including, check_out has units left
+      - the average price per night is within filters.budget_max, if given
+      - its property has every filters.must_have amenity with status "yes"
+    """
+    origin = aliased(Destination)  # the place asked for
+    distance = distance_km(origin)
+    query = (
+        select(
+            Property.id.label("property_id"),
+            Property.name,
+            Destination.name.label("destination"),
+            distance.label("distance_km"),
+            Property.type,
+            Property.price_band,
+            RoomType.name.label("room_name"),
+            func.sum(Availability.price).label("total_price"),
+            func.bool_or(Availability.is_synthetic).label("is_synthetic"),
+        )
+        .select_from(Property)
+        .join(Destination)
+        .join(RoomType)
+        .join(Availability)
+        .join(origin, func.lower(origin.name) == filters.destination.lower())
+        .where(
+            RoomType.rate_plan == "standard",
+            RoomType.capacity >= filters.guests,
+            Availability.date >= filters.check_in,
+            Availability.date < filters.check_out,
+        )
+        .group_by(Property.id, RoomType.id, Destination.id, origin.id)
+        .having(
+            func.count() == filters.nights,
+            func.min(Availability.units_left) > 0,
+        )
+    )
+
+    if filters.radius_km is None:
+        query = query.where(Destination.id == origin.id)
+    else:
+        query = query.where(distance <= filters.radius_km)
+
+    if filters.budget_max is not None:
+        query = query.having(func.avg(Availability.price) <= filters.budget_max)
+
+    for key in filters.must_have:
+        has_amenity = (
+            select(PropertyAmenity.property_id)
+            .join(Amenity)
+            .where(Amenity.key == key, PropertyAmenity.status == "yes")
+        )
+        query = query.where(Property.id.in_(has_amenity))
+
+    return query
+
+
+def amenity_statuses(
+    session: Session, property_ids: list[int], keys: list[str]
+) -> dict[tuple[int, str], str]:
+    """(property_id, amenity key) -> status. A missing pair means unknown."""
+    rows = session.execute(
+        select(PropertyAmenity.property_id, Amenity.key, PropertyAmenity.status)
+        .join(Amenity)
+        .where(PropertyAmenity.property_id.in_(property_ids), Amenity.key.in_(keys))
+    )
+    return {(property_id, key): status for property_id, key, status in rows}
+
+
+def search_properties(session: Session, filters: SearchFilters) -> list[PropertyResult]:
+    """One result per property: its cheapest bookable room.
+
+    Properties with more of the nice_to_have amenities come first, then cheaper ones.
+    """
+    cheapest = {}
+    for row in session.execute(build_query(filters)):
+        best = cheapest.get(row.property_id)
+        if best is None or row.total_price < best.total_price:
+            cheapest[row.property_id] = row
+
+    wanted = filters.must_have + filters.nice_to_have
+    statuses = amenity_statuses(session, list(cheapest), wanted)
+    results = [
+        PropertyResult(
+            **row._mapping,
+            amenities={
+                k: statuses.get((row.property_id, k), "unknown") for k in wanted
+            },
+        )
+        for row in cheapest.values()
+    ]
+
+    def order(result: PropertyResult):
+        matches = sum(result.amenities[k] == "yes" for k in filters.nice_to_have)
+        return -matches, result.total_price, result.name
+
+    return sorted(results, key=order)
+
+
+def filters_from_args() -> SearchFilters:
+    destination, check_in, check_out, guests = sys.argv[1:5]
+    return SearchFilters(
+        destination=destination,
+        check_in=check_in,
+        check_out=check_out,
+        guests=guests,
+        must_have=sys.argv[5:],  # any further words are required amenities
+    )
+
+
+def main() -> None:
+    filters = filters_from_args()
+    with SessionLocal() as session:
+        results = search_properties(session, filters)
+    for r in results:
+        print(f"{r.name:28} {r.room_name:12} Rs {r.total_price:>8}  {r.amenities}")
+    print(f"{len(results)} properties")
+
+
+if __name__ == "__main__":
+    main()
