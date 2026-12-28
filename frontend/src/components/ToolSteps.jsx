@@ -3,6 +3,8 @@ const LABELS = {
   update_trip_request: ["Saving your trip", "Saved your trip"],
   save_stated_fact: ["Noting that", "Noted that"],
   save_inferred_fact: ["Noting that", "Noted that"],
+  search_properties: ["Searching for stays", "Searched for stays"],
+  search_text: ["Looking that up", "Looked that up"],
 };
 
 function Tick() {

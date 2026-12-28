@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 
+import Markdown from "./Markdown.jsx";
 import ToolSteps from "./ToolSteps.jsx";
 
 export default function MessageList({ messages, isReplying }) {
@@ -16,7 +17,13 @@ export default function MessageList({ messages, isReplying }) {
           <div key={index} className={`message ${message.role}`}>
             <ToolSteps steps={message.steps} />
             {(message.text || waiting) && (
-              <div className="bubble">{message.text || "…"}</div>
+              <div className="bubble">
+                {message.role === "assistant" && message.text ? (
+                  <Markdown text={message.text} />
+                ) : (
+                  message.text || "…"
+                )}
+              </div>
             )}
           </div>
         );

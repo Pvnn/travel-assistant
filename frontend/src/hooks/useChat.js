@@ -20,15 +20,27 @@ function loadSessionId() {
 /** How one stream event changes the reply being written. */
 function applyEvent(reply, name, data) {
   switch (name) {
-    case "RunContent":
-      return { ...reply, text: reply.text + (data.content ?? "") };
+    case "RunContent": {
+      if (!data.content) return reply;
+      // Text from before and after a tool call gets its own paragraph.
+      const gap = reply.newParagraph ? "\n\n" : "";
+      return {
+        ...reply,
+        text: reply.text + gap + data.content,
+        newParagraph: false,
+      };
+    }
     case "ToolCallStarted": {
       const step = {
         id: data.tool.tool_call_id,
         name: data.tool.tool_name,
         done: false,
       };
-      return { ...reply, steps: [...reply.steps, step] };
+      return {
+        ...reply,
+        steps: [...reply.steps, step],
+        newParagraph: reply.text !== "",
+      };
     }
     case "ToolCallCompleted":
       return {

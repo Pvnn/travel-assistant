@@ -1,6 +1,7 @@
 // Talks to AgentOS. Knows about HTTP and events, not about React.
 
-const API_URL = "http://127.0.0.1:8000";
+// Set VITE_API_URL when the backend is somewhere else. See .env.example.
+const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 const AGENT_ID = "travel-assistant";
 
 /** Cut complete SSE events out of the text. Returns them and the unfinished rest. */
@@ -47,6 +48,16 @@ export async function streamMessage({ message, sessionId, onEvent }) {
   }
 }
 
+// run.content joins the text around tool calls with no space, so use the
+// separate assistant messages when the run has them.
+function replyText(run) {
+  const parts = (run.messages ?? [])
+    .filter((m) => m.role === "assistant" && !m.from_history)
+    .map((m) => m.content)
+    .filter((content) => typeof content === "string" && content.trim());
+  return parts.join("\n\n") || (run.content ?? "");
+}
+
 /** Earlier turns of this session as chat messages. A new session has none. */
 export async function fetchHistory(sessionId) {
   const response = await fetch(
@@ -58,6 +69,6 @@ export async function fetchHistory(sessionId) {
   const runs = await response.json();
   return runs.flatMap((run) => [
     { role: "user", text: run.run_input ?? "", steps: [] },
-    { role: "assistant", text: run.content ?? "", steps: [] },
+    { role: "assistant", text: replyText(run), steps: [] },
   ]);
 }
