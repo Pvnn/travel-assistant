@@ -17,6 +17,7 @@ dependencies = [
     "litellm>=1.114.2",
     "openai>=3.74.1",
     "pgvector>=0.5.1",
+    "pytest>=9.2.0",
 ]
 
 [dependency-groups]

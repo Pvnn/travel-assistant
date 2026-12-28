@@ -58,6 +58,6 @@ agent_with_db = Agent(
 #         stream=True,
 #     )
 
-##run agent in a loop
-if __name__ == "__main__":
-    agent_with_db.cli_app(session_id="test-2", stream=True)
+# ##run agent in a loop
+# if __name__ == "__main__":
+#     agent_with_db.cli_app(session_id="test-2", stream=True)

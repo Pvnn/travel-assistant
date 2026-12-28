@@ -1,6 +1,8 @@
+from agno.os import AgentOS
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.agents.travel_agent import agent_with_db
 from app.config import settings
 
 app = FastAPI(title="Travel Assistant")
@@ -15,7 +17,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+agent_os = AgentOS(
+    agents=[agent_with_db],
+    base_app=app,
+    on_route_conflict="error",
+)
 
-@app.get("/health")
-def health_check():
-    return {"status": "ok"}
+app = agent_os.get_app()
