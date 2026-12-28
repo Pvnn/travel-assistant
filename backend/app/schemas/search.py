@@ -15,6 +15,7 @@ class SearchFilters(BaseModel):
     must_have: list[str] = []  # amenity keys a property needs, e.g. "parking"
     nice_to_have: list[str] = []  # amenity keys that only affect the order
     budget_max: Decimal | None = None  # highest average price per night
+    radius_km: int | None = None  # set by relaxation to also search nearby
 
     @model_validator(mode="after")
     def dates_in_order(self):
@@ -30,6 +31,8 @@ class SearchFilters(BaseModel):
 class PropertyResult(BaseModel):
     property_id: int
     name: str
+    destination: str
+    distance_km: float  # straight line from the centre of the place asked for
     type: str
     price_band: str | None
     room_name: str
