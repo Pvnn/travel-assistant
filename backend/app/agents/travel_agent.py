@@ -7,6 +7,7 @@ from agno.models.litellm import LiteLLMOpenAI
 
 from app.config import settings
 from app.schemas.trip import TripState
+from app.tools.search_properties import search_properties
 from app.tools.update_trip_request import (
     save_inferred_fact,
     save_stated_fact,
@@ -48,7 +49,12 @@ agent_with_db = Agent(
     instructions=build_instructions,
     session_state=TripState().model_dump(mode="json"),
     add_session_state_to_context=True,
-    tools=[update_trip_request, save_stated_fact, save_inferred_fact],
+    tools=[
+        update_trip_request,
+        save_stated_fact,
+        save_inferred_fact,
+        search_properties,
+    ],
 )
 
 # running this file directly will print a sample response from the agent

@@ -1,0 +1,75 @@
+"""Tool that searches for places to stay. The model reads the docstring."""
+
+import json
+
+from agno.run import RunContext
+
+from app.db.session import SessionLocal
+from app.schemas.search import SearchFilters
+from app.schemas.trip import Trip, TripState
+from app.services.disclaimers import disclaimer
+from app.services.relaxation import search_with_relaxation
+from app.services.trip_state import missing_required
+
+
+def to_filters(trip: Trip) -> SearchFilters:
+    """The agent's trip, in the names the search uses."""
+    return SearchFilters(
+        destination=trip.location,
+        check_in=trip.start_date,
+        check_out=trip.end_date,
+        guests=trip.guests,
+        must_have=trip.must_have,
+        nice_to_have=trip.nice_to_have,
+        budget_max=trip.budget_max,
+    )
+
+
+def search_properties(run_context: RunContext) -> str:
+    """Search for places to stay that match the visitor's saved trip.
+
+    Call this once the destination, dates and number of guests are saved, and
+    again whenever the trip changes. It reads the saved trip, so save any new
+    details with `update_trip_request` first.
+
+    Returns a JSON list of places, best match first. In each one:
+    - `total_price` is in INR for the whole stay. `price_per_night` is the average.
+    - `budget_check` is already worked out. Never compare prices with the budget
+      yourself.
+    - `disclaimer` says how the place falls short of the request. Always tell the
+      visitor about it. It is empty for an exact match.
+    - `is_synthetic` true means the price and availability are demo data.
+    """
+    state = TripState.model_validate(run_context.session_state or {})
+
+    missing = missing_required(state)
+    if missing:
+        return f"Cannot search yet. Still needed: {', '.join(missing)}"
+
+    filters = to_filters(state.trip)
+    with SessionLocal() as session:
+        results = search_with_relaxation(session, filters)
+
+    if not results:
+        return (
+            "No hotels found for given dates, not even nearby. "
+            "Try other dates, a different destination or a higher budget"
+        )
+
+    # The search already applied the budget. Models get this comparison wrong.
+    if filters.budget_max is None:
+        budget_check = "no budget given"
+    else:
+        budget_check = f"within budget of {filters.budget_max:.0f} per night"
+
+    return json.dumps(
+        [
+            r.model_dump(mode="json")
+            | {
+                "price_per_night": round(r.total_price / filters.nights),
+                "budget_check": budget_check,
+                "disclaimer": disclaimer(filters, r),
+            }
+            for r in results
+        ]
+    )
