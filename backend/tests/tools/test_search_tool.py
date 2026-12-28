@@ -38,6 +38,7 @@ def searched(monkeypatch):
         return calls["results"]
 
     monkeypatch.setattr(tool, "search_with_relaxation", fake)
+    monkeypatch.setattr(tool, "largest_room", lambda session: 4)
     return calls
 
 
@@ -92,6 +93,11 @@ def test_results_carry_a_disclaimer_about_the_original_request(searched):
     assert place["budget_check"] == "within budget of 3000 per night"
     assert "nearby: Manali" in place["disclaimer"]
     assert "not confirmed: quiet" in place["disclaimer"]
+
+
+def test_a_group_too_big_for_any_room_is_told_why(searched):
+    reply = tool.search_properties(context(guests=6))
+    assert reply.startswith("No room holds 6 people: the largest holds 4.")
 
 
 def test_nothing_found_is_a_sentence_not_an_empty_list(searched):
