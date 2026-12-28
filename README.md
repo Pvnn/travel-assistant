@@ -105,10 +105,3 @@ These are optional in `.env`. The defaults are in `backend/app/config.py`.
 | `MAX_PLACES` | 5 | The most hotels one search shows |
 | `TEXT_RESULTS` | 3 | How many pieces of text a question gets back |
 | `HISTORY_RUNS` | 5 | How many past turns the agent is shown |
-
-## Common problems
-
-- **Port 5432 is not available:** another Postgres is using it. Set `POSTGRES_PORT=5434` in `.env` and start the database again.
-- **Password authentication failed:** Postgres only reads the password when its volume is first created. Use the original password, or check that `POSTGRES_PORT` points to this database.
-- **DBeaver rejects the time zone `Asia/Calcutta`:** set its time zone to `Asia/Kolkata`.
-- **No hotels are found for any date:** availability covers 180 days from when it was generated. Run `ingestion.synthetic_availability` again.
