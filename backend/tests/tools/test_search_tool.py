@@ -6,6 +6,7 @@ from agno.run import RunContext
 from agno.tools.function import Function, FunctionCall
 import pytest
 
+from app.config import settings
 from app.schemas.search import PropertyResult
 from app.tools import search_properties as tool
 from app.tools.update_trip_request import update_trip_request
@@ -61,21 +62,30 @@ def test_does_not_search_until_the_trip_is_complete(searched, field):
     assert searched["filters"] is None
 
 
+def place_found(name="Hut"):
+    return PropertyResult(
+        property_id=1,
+        name=name,
+        destination="Manali",
+        distance_km=33,
+        type="hut",
+        price_band=None,
+        room_name="Double",
+        total_price=6000,
+        is_synthetic=True,
+        amenities={"parking": "yes", "quiet": "unknown"},
+    )
+
+
+def test_only_the_best_places_are_returned(searched, monkeypatch):
+    monkeypatch.setattr(settings, "max_places", 2)
+    searched["results"] = [place_found(name) for name in ("A", "B", "C")]
+    places = json.loads(tool.search_properties(context()))
+    assert [place["name"] for place in places] == ["A", "B"]
+
+
 def test_results_carry_a_disclaimer_about_the_original_request(searched):
-    searched["results"] = [
-        PropertyResult(
-            property_id=1,
-            name="Hut",
-            destination="Manali",
-            distance_km=33,
-            type="hut",
-            price_band=None,
-            room_name="Double",
-            total_price=6000,
-            is_synthetic=True,
-            amenities={"parking": "yes", "quiet": "unknown"},
-        )
-    ]
+    searched["results"] = [place_found()]
     [place] = json.loads(tool.search_properties(context()))
     assert place["name"] == "Hut"
     assert place["price_per_night"] == 3000

@@ -4,6 +4,7 @@ import json
 
 from agno.run import RunContext
 
+from app.config import settings
 from app.db.session import SessionLocal
 from app.schemas.search import SearchFilters
 from app.schemas.trip import Trip, TripState
@@ -70,6 +71,6 @@ def search_properties(run_context: RunContext) -> str:
                 "budget_check": budget_check,
                 "disclaimer": disclaimer(filters, r),
             }
-            for r in results
+            for r in results[: settings.max_places]
         ]
     )
