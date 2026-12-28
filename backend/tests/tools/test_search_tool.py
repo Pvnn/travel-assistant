@@ -1,0 +1,98 @@
+"""Tests for the search tool and the trip rules it relies on. No LLM or database."""
+
+import json
+
+from agno.run import RunContext
+from agno.tools.function import Function, FunctionCall
+import pytest
+
+from app.schemas.search import PropertyResult
+from app.tools import search_properties as tool
+from app.tools.update_trip_request import update_trip_request
+
+TRIP = {
+    "location": "Kullu",
+    "start_date": "2030-01-10",
+    "end_date": "2030-01-12",
+    "guests": 2,
+    "must_have": ["parking"],
+    "nice_to_have": ["quiet"],
+    "budget_max": 3000,
+}
+
+
+def context(**changes):
+    return RunContext(
+        run_id="t", session_id="t", session_state={"trip": TRIP | changes}
+    )
+
+
+@pytest.fixture
+def searched(monkeypatch):
+    """Replace the search. Holds the filters it got and the results to give."""
+    calls = {"filters": None, "results": []}
+
+    def fake(session, filters):
+        calls["filters"] = filters
+        return calls["results"]
+
+    monkeypatch.setattr(tool, "search_with_relaxation", fake)
+    return calls
+
+
+def test_every_trip_detail_reaches_the_search(searched):
+    tool.search_properties(context())
+    assert searched["filters"].model_dump(mode="json") == {
+        "destination": "Kullu",
+        "check_in": "2030-01-10",
+        "check_out": "2030-01-12",
+        "guests": 2,
+        "must_have": ["parking"],
+        "nice_to_have": ["quiet"],
+        "budget_max": "3000.0",
+        "radius_km": None,
+    }
+
+
+@pytest.mark.parametrize("field", ["location", "start_date", "end_date", "guests"])
+def test_does_not_search_until_the_trip_is_complete(searched, field):
+    reply = tool.search_properties(context(**{field: None}))
+    assert field in reply
+    assert searched["filters"] is None
+
+
+def test_results_carry_a_disclaimer_about_the_original_request(searched):
+    searched["results"] = [
+        PropertyResult(
+            property_id=1,
+            name="Hut",
+            destination="Manali",
+            distance_km=33,
+            type="hut",
+            price_band=None,
+            room_name="Double",
+            total_price=6000,
+            is_synthetic=True,
+            amenities={"parking": "yes", "quiet": "unknown"},
+        )
+    ]
+    [place] = json.loads(tool.search_properties(context()))
+    assert place["name"] == "Hut"
+    assert place["price_per_night"] == 3000
+    assert place["budget_check"] == "within budget of 3000 per night"
+    assert "nearby: Manali" in place["disclaimer"]
+    assert "not confirmed: quiet" in place["disclaimer"]
+
+
+def test_nothing_found_is_a_sentence_not_an_empty_list(searched):
+    assert tool.search_properties(context()).startswith("No hotels found")
+
+
+@pytest.mark.parametrize(
+    ("need", "status"), [("wifi", "success"), ("pet_friendly", "failure")]
+)
+def test_only_known_amenities_can_be_must_haves(need, status):
+    function = Function.from_callable(update_trip_request)
+    function._run_context = context()
+    call = FunctionCall(function=function, arguments={"add_must_have": [need]})
+    assert call.execute().status == status
