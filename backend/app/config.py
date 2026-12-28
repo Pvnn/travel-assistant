@@ -21,6 +21,8 @@ class Settings(BaseSettings):
     embedding_model: str = "openai/text-embedding-3-small"
 
     history_runs: int = 5  # how many past turns the agent is shown
+    max_places: int = 5  # the most hotels one search shows
+    text_results: int = 3  # how many pieces of text a question gets back
     nearby_km: int = 50  # how far to look when a destination has no match
 
     cors_origins: str = "http://localhost:5173"  # comma-separated

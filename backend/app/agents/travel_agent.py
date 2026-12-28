@@ -8,6 +8,7 @@ from agno.models.litellm import LiteLLMOpenAI
 from app.config import settings
 from app.schemas.trip import TripState
 from app.tools.search_properties import search_properties
+from app.tools.search_text import search_text
 from app.tools.update_trip_request import (
     save_inferred_fact,
     save_stated_fact,
@@ -54,6 +55,7 @@ travel_agent = Agent(
         save_stated_fact,
         save_inferred_fact,
         search_properties,
+        search_text,
     ],
 )
 
