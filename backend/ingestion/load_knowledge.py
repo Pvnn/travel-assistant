@@ -4,7 +4,6 @@ Run from backend/:  uv run python -m ingestion.load_knowledge
 """
 
 import json
-from pathlib import Path
 import re
 
 from agno.utils.log import set_log_level_to_warning
@@ -14,8 +13,7 @@ from app.db.models import Attraction, CafeRestaurant, Property
 from app.db.session import SessionLocal
 from app.knowledge import knowledge
 from ingestion.load_domain import clean_phones
-
-SOURCE = Path(__file__).resolve().parents[2] / "utilities" / "hptdc" / "data"
+from ingestion.paths import SCRAPED
 
 # The scraper's doc_type -> the names agreed in the schema.
 DOC_TYPES = {
@@ -57,7 +55,7 @@ def clean_text(text: str) -> str:
 
 
 def read_documents() -> list[dict]:
-    lines = (SOURCE / "knowledge_base.jsonl").read_text(encoding="utf-8").split("\n")
+    lines = (SCRAPED / "knowledge_base.jsonl").read_text(encoding="utf-8").split("\n")
     documents = [json.loads(line) for line in lines if line.strip()]
     for doc in documents:
         doc["text"] = clean_text(doc["text"])

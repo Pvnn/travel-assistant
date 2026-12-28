@@ -22,9 +22,7 @@ from app.db.models import (
 )
 from app.db.session import SessionLocal
 from ingestion.extract.hotels import AmenityKey
-
-DATA = Path(__file__).resolve().parents[1] / "data"
-SCRAPED = DATA.parents[1] / "utilities" / "hptdc" / "data"
+from ingestion.paths import DATA, EXTRACTED, SCRAPED
 
 
 def read_json(path: Path):
@@ -152,7 +150,7 @@ def load_places(session: Session, property_ids: dict[int, int]) -> None:
 
 
 def load(session: Session) -> None:
-    hotels = [read_json(p) for p in sorted((DATA / "extracted").glob("*.json"))]
+    hotels = [read_json(p) for p in sorted(EXTRACTED.glob("*.json"))]
 
     destinations = read_json(DATA / "seed" / "destinations.json")
     upsert(session, Destination, destinations, ["name", "state"])

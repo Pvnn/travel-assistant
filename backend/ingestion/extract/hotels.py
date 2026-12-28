@@ -5,7 +5,6 @@ Run from backend/:  uv run python -m ingestion.extract.hotels --ids 14 3 79
 
 import argparse
 import json
-from pathlib import Path
 import re
 from typing import Literal
 
@@ -14,10 +13,7 @@ from agno.models.litellm import LiteLLMOpenAI
 from pydantic import BaseModel
 
 from app.config import settings
-
-BACKEND = Path(__file__).resolve().parents[2]
-SOURCE = BACKEND.parent / "utilities" / "hptdc" / "data" / "hotels.json"
-OUTPUT = BACKEND / "data" / "extracted"
+from ingestion.paths import EXTRACTED, SCRAPED
 
 AmenityKey = Literal[
     "wifi", "parking", "restaurant", "bar", "room_service", "laundry",
@@ -137,13 +133,13 @@ def main() -> None:
         telemetry=False,
     )
 
-    hotels = json.loads(SOURCE.read_text(encoding="utf-8"))
+    hotels = json.loads((SCRAPED / "hotels.json").read_text(encoding="utf-8"))
     if args.ids:
         hotels = [h for h in hotels if h["hotel_id"] in args.ids]
 
-    OUTPUT.mkdir(parents=True, exist_ok=True)
+    EXTRACTED.mkdir(parents=True, exist_ok=True)
     for hotel in hotels:
-        path = OUTPUT / f"{hotel['hotel_id']}.json"
+        path = EXTRACTED / f"{hotel['hotel_id']}.json"
         if path.exists() and not args.force:
             continue
         print(hotel["hotel_id"], hotel["name"])
