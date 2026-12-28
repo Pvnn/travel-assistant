@@ -1,0 +1,114 @@
+# Travel Assistant
+
+A chatbot that helps people find a place to stay in Himachal Pradesh, India. A visitor describes a trip in their own words, such as "2 people, Manali, 10 to 12 January, with parking". The agent asks for anything missing, searches for hotels, explains the results, and answers questions about hotels, policies and places.
+
+Hotel details come from the public website of [HPTDC](https://hptdc.hp.gov.in), the state tourism corporation. **Prices and availability are made up for the demo.**
+
+## Stack
+
+- **Backend:** Python 3.12, FastAPI, [Agno](https://docs.agno.com) (agent and API), SQLAlchemy, Alembic
+- **Database:** PostgreSQL 17 with pgvector
+- **Models:** reached through a LiteLLM gateway
+- **Frontend:** React (in progress)
+
+## Setup
+
+You need [Docker](https://docs.docker.com/get-docker/), [uv](https://docs.astral.sh/uv/) and a LiteLLM key.
+
+**1. Create `.env`** in the project root by copying `.env.example`. Choose a `POSTGRES_PASSWORD`, and fill in `LITELLM_API_KEY` and `LITELLM_BASE_URL`.
+
+**2. Start the database** from the project root:
+
+```shell
+docker compose up -d --wait
+```
+
+**3. Create the tables and load the data:**
+
+```shell
+cd backend
+uv sync
+uv run alembic upgrade head
+uv run python -m ingestion.load_domain
+uv run python -m ingestion.synthetic_availability
+uv run python -m ingestion.load_knowledge
+```
+
+All of these are safe to run again. The last one calls the embedding model, which costs a little.
+
+**4. Start the API** from `backend/`:
+
+```shell
+uv run uvicorn app.main:app --reload
+```
+
+Open <http://localhost:8000/health> to check that it is running.
+
+## Using the API
+
+| Need | Endpoint |
+|---|---|
+| Send a message | `POST /agents/travel-assistant/runs` with form fields `message`, `session_id` and `stream` |
+| Chat history | `GET /sessions/{session_id}/runs?type=agent` |
+| Saved trip | `GET /sessions/{session_id}?type=agent` |
+
+There is no sign-in, so the `session_id` is what keeps a chat private. Create it with `crypto.randomUUID()`. All other AgentOS endpoints are blocked in `backend/app/public_api.py`.
+
+## Tests
+
+From `backend/`, with the database running and loaded:
+
+```shell
+uv run pytest
+uv run ruff check .
+```
+
+The tests do not call the model. After changing the prompt or a tool, try a few real chats as well.
+
+To run the code checks on every commit, run `uv run pre-commit install` once.
+
+## How it works
+
+1. The agent saves what the visitor says as a trip: destination, dates, guests, needs and budget.
+2. Once destination, dates and guests are known, it searches with SQL. The model never writes SQL.
+3. If nothing matches, the search drops one needed amenity, then looks within 50 km. Dates, guests and budget are never relaxed.
+4. Each result says how it falls short, such as `not confirmed: heater`. Code writes this, not the model.
+5. Questions about hotels, policies and places are answered from the scraped text.
+
+```
+backend/
+  app/
+    agents/       the agent and its prompt
+    tools/        what the agent can call
+    services/     search, relaxation and trip rules, with no Agno code
+    schemas/      the shapes of trips, searches and results
+    db/           tables and connection
+    public_api.py which endpoints visitors can reach
+  ingestion/      scripts that extract and load the data
+  data/           seed data and extracted hotels
+  tests/
+frontend/         the chat page
+utilities/hptdc/  the scraper and its output
+docs/             the original database design
+```
+
+## Settings
+
+These are optional in `.env`. The defaults are in `backend/app/config.py`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `POSTGRES_PORT` | 5432 | Port for the database on your computer |
+| `CORS_ORIGINS` | `http://localhost:5173` | Sites allowed to call the API, comma-separated |
+| `LLM_MODEL` | Claude Haiku 4.5 | The chat model |
+| `NEARBY_KM` | 50 | How far to look when a destination has no match |
+| `MAX_PLACES` | 5 | The most hotels one search shows |
+| `TEXT_RESULTS` | 3 | How many pieces of text a question gets back |
+| `HISTORY_RUNS` | 5 | How many past turns the agent is shown |
+
+## Common problems
+
+- **Port 5432 is not available:** another Postgres is using it. Set `POSTGRES_PORT=5434` in `.env` and start the database again.
+- **Password authentication failed:** Postgres only reads the password when its volume is first created. Use the original password, or check that `POSTGRES_PORT` points to this database.
+- **DBeaver rejects the time zone `Asia/Calcutta`:** set its time zone to `Asia/Kolkata`.
+- **No hotels are found for any date:** availability covers 180 days from when it was generated. Run `ingestion.synthetic_availability` again.
