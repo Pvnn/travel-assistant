@@ -2,6 +2,7 @@
 
 from agno.run import RunContext
 
+from app.schemas.search import AmenityKey
 from app.schemas.trip import InferredFact, TripState
 from app.services import trip_state
 
@@ -23,7 +24,7 @@ def update_trip_request(
     end_date: str | None = None,
     guests: int | None = None,
     budget_max: float | None = None,
-    add_must_have: list[str] | None = None,
+    add_must_have: list[AmenityKey] | None = None,
     add_nice_to_have: list[str] | None = None,
     remove: list[str] | None = None,
     clear: list[str] | None = None,
@@ -40,8 +41,9 @@ def update_trip_request(
         end_date: Check-out date as YYYY-MM-DD.
         guests: Number of people.
         budget_max: Highest price per night in INR.
-        add_must_have: Needs, as short snake_case names such as "parking".
-        add_nice_to_have: Wishes, such as "quiet".
+        add_must_have: Needs we can search by. Only the listed names are accepted.
+        add_nice_to_have: Wishes, such as "quiet", and any need that is not a listed
+            must-have, such as "pet_friendly". Use the listed names where one fits.
         remove: Needs or wishes to drop.
         clear: Fields to empty, such as "budget_max".
     """

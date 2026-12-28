@@ -13,12 +13,8 @@ from agno.models.litellm import LiteLLMOpenAI
 from pydantic import BaseModel
 
 from app.config import settings
+from app.schemas.search import AmenityKey
 from ingestion.paths import EXTRACTED, SCRAPED
-
-AmenityKey = Literal[
-    "wifi", "parking", "restaurant", "bar", "room_service", "laundry",
-    "conference_hall", "ev_charging", "heater", "tv", "lawn", "hot_water",
-]  # fmt: skip
 
 # A quote must also name the amenity, not just appear on the page.
 KEYWORDS = {

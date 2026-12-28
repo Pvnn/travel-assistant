@@ -6,6 +6,11 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
+AmenityKey = Literal[
+    "wifi", "parking", "restaurant", "bar", "room_service", "laundry",
+    "conference_hall", "ev_charging", "heater", "tv", "lawn", "hot_water",
+]  # fmt: skip
+
 
 class SearchFilters(BaseModel):
     destination: str
