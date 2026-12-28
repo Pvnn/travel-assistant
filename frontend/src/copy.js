@@ -12,4 +12,10 @@ export const COPY = {
   followUpSend: "Send",
   newChat: "New chat",
   loading: "Loading…",
+  chats: "Your chats",
+  noChats: "Your chats will appear here.",
+  closeChats: "Close",
+  removeChat: "Remove",
+  confirmRemove: "Remove this chat from the list?",
+  deviceOnly: "Saved on this device only.",
 };
