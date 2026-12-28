@@ -143,6 +143,12 @@ def search_properties(session: Session, filters: SearchFilters) -> list[Property
     return sorted(results, key=order)
 
 
+def largest_room(session: Session) -> int:
+    """The most guests any single room holds."""
+    query = select(func.max(RoomType.capacity)).where(RoomType.rate_plan == "standard")
+    return session.scalar(query) or 0
+
+
 def filters_from_args() -> SearchFilters:
     destination, check_in, check_out, guests = sys.argv[1:5]
     return SearchFilters(

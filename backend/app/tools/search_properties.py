@@ -9,6 +9,7 @@ from app.db.session import SessionLocal
 from app.schemas.search import SearchFilters
 from app.schemas.trip import Trip, TripState
 from app.services.disclaimers import disclaimer
+from app.services.property_search import largest_room
 from app.services.relaxation import search_with_relaxation
 from app.services.trip_state import missing_required
 
@@ -50,6 +51,16 @@ def search_properties(run_context: RunContext) -> str:
     filters = to_filters(state.trip)
     with SessionLocal() as session:
         results = search_with_relaxation(session, filters)
+        largest = largest_room(session)
+
+    if filters.guests > largest:
+        return (
+            f"No room holds {filters.guests} people: the largest holds {largest}. "
+            "Other dates will not help. Suggest splitting into several rooms, and ask "
+            "how many people the fullest room must hold. Once they answer, save that "
+            "number as guests and search again. Then tell them the prices are for one "
+            "room, and that we cannot check whether several rooms are free together."
+        )
 
     if not results:
         return (
