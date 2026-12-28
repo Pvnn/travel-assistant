@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import { COPY } from "../copy.js";
+
 export default function Composer({ onSend, disabled, welcome }) {
   const [text, setText] = useState("");
 
@@ -25,16 +27,12 @@ export default function Composer({ onSend, disabled, welcome }) {
         onChange={(event) => setText(event.target.value)}
         onKeyDown={onKeyDown}
         rows={welcome ? 3 : 1}
-        placeholder={
-          welcome
-            ? "I'm planning a 7-day trip to Manali in January. I love local food, hidden cafés, scenic hikes, and want to avoid crowds...."
-            : "Ask a follow-up"
-        }
-        aria-label="Your message"
+        placeholder={welcome ? COPY.firstPlaceholder : COPY.followUpPlaceholder}
+        aria-label={COPY.inputLabel}
         autoFocus
       />
       <button className="pill" disabled={disabled || !text.trim()}>
-        {welcome ? "Find my stay" : "Send"}
+        {welcome ? COPY.firstSend : COPY.followUpSend}
       </button>
     </form>
   );

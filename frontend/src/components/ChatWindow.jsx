@@ -1,5 +1,8 @@
+import { COPY } from "../copy.js";
 import { useChat } from "../hooks/useChat.js";
 import Composer from "./Composer.jsx";
+import Header from "./Header.jsx";
+import Hero from "./Hero.jsx";
 import MessageList from "./MessageList.jsx";
 import Snow from "./Snow.jsx";
 import Valley from "./Valley.jsx";
@@ -10,24 +13,13 @@ export default function ChatWindow() {
 
   return (
     <main className={`page ${welcome ? "welcome" : "chat"}`}>
-      <header>
-        <span className="wordmark">pahadi stays</span>
-        {!welcome && (
-          <button className="pill" onClick={newChat} disabled={isReplying}>
-            New chat
-          </button>
-        )}
-      </header>
-      {welcome && (
-        <div className="hero">
-          <h1>Where in the hills next?</h1>
-          <p>
-            Tell me where in Himachal, your dates and how many people. I’ll help
-            you find a stay.
-          </p>
-        </div>
-      )}
-      {isLoading && <div className="messages">Loading…</div>}
+      <Header
+        showNewChat={!welcome}
+        onNewChat={newChat}
+        disabled={isReplying}
+      />
+      {welcome && <Hero />}
+      {isLoading && <div className="messages">{COPY.loading}</div>}
       {!isLoading && !welcome && (
         <MessageList messages={messages} isReplying={isReplying} />
       )}

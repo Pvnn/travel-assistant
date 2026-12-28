@@ -1,0 +1,30 @@
+:root {
+  /* Base */
+  --paper: #fbf5ec;
+  --ink: #151312;
+  --ink-hover: #333333;
+  --terracotta: #9a4a2a;
+  --olive: #6b6e4e;
+  --stone: #b9b29a;
+  --heading: #1a1a1a;
+  --subtitle: #767676;
+  --prompt: #905831;
+  --white: #ffffff;
+  /* Glass, values from the reference */
+  --glass-fill: rgba(255, 255, 255, 0.06);
+  --glass-border: 3px solid var(--white);
+  --glass-blur: blur(20px);
+  --glass-shadow: 0 0 4px rgba(0, 0, 0, 0.15);
+  --glass-radius: 2.75rem;
+  --card: rgba(255, 249, 240, 0.92);
+  /* Error */
+  --error-bg: #fbe9e2;
+  --error-border: #d9a08c;
+  --error-ink: #8a2b12;
+  /* Type and motion */
+  --font-ui: "Geist", system-ui, sans-serif;
+  --font-wordmark: "Special Elite", monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: var(--font-ui);
+  color: var(--ink);
+}

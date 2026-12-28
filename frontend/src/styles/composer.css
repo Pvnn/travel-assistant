@@ -1,0 +1,71 @@
+.composer {
+  display: flex;
+  width: min(701px, 100% - 48px);
+  background: var(--glass-fill);
+  border: var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+.welcome .composer {
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.75rem 1.3rem 1.3rem 1.75rem;
+  border-radius: var(--glass-radius);
+}
+.chat .composer {
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin: 0.5rem 0 1rem;
+  padding: 0.6rem 0.6rem 0.6rem 1.25rem;
+  border-radius: 1.25rem;
+}
+textarea {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: transparent;
+  color: var(--prompt);
+  font: inherit;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.chat textarea {
+  align-self: center;
+  field-sizing: content;
+  max-height: 8rem;
+  font-size: 1rem;
+}
+textarea::placeholder {
+  color: var(--prompt);
+}
+
+.welcome .composer .pill {
+  align-self: flex-end;
+  min-width: 10rem;
+  min-height: 3.5rem;
+  font-size: 1rem;
+}
+
+.welcome .composer {
+  animation: rise 0.7s var(--ease) both;
+  animation-delay: 0.2s;
+}
+
+@media (max-width: 760px) {
+  textarea {
+    font-size: 17px;
+  }
+  .welcome .composer {
+    padding: 1.25rem 1rem 1rem 1.25rem;
+    border-radius: 2rem;
+  }
+  /* The long example needs four lines on a phone. */
+  .welcome textarea {
+    min-height: 5.6em;
+  }
+}
