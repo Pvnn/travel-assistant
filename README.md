@@ -83,9 +83,10 @@ To run the code checks on every commit, run `uv run pre-commit install` once.
 
 1. The agent saves what the visitor says as a trip: destination, dates, guests, needs and budget.
 2. Once destination, dates and guests are known, it searches with SQL. The model never writes SQL.
-3. If nothing matches, the search drops one needed amenity, then looks within 50 km. A place we do not know is looked up on OpenStreetMap first. Dates, guests and budget are never relaxed.
-4. Each result says how it falls short, such as `not confirmed: heater`. Code writes this, not the model.
-5. Questions about hotels, policies and places are answered from the scraped text.
+3. A party too big for one room, or made of several groups, gets the cheapest set of rooms in one hotel that are all free together. Groups never share a room.
+4. If nothing matches, the search drops one needed amenity, then looks within 50 km. A place we do not know is looked up on OpenStreetMap first. Dates, guests and budget are never relaxed.
+5. Each result says how it falls short, such as `not confirmed: heater`. Code writes this, not the model.
+6. Questions about hotels, policies and places are answered from the scraped text.
 
 ```
 backend/

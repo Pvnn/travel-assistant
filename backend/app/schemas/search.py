@@ -26,9 +26,11 @@ class SearchFilters(BaseModel):
     check_in: date
     check_out: date  # the morning you leave, so that night is not booked
     guests: int = Field(default=2, ge=1)
+    groups: list[int] = []  # set only when several rooms are needed
     must_have: list[str] = []  # amenity keys a property needs, e.g. "parking"
     nice_to_have: list[str] = []  # amenity keys that only affect the order
     budget_max: Decimal | None = None  # highest average price per night
+    budget_for: Literal["room", "group"] = "room"  # each room, or all of them
     radius_km: int | None = None  # set by relaxation to also search nearby
     origin: Place | None = None  # set when the destination had to be looked up
 
@@ -43,6 +45,12 @@ class SearchFilters(BaseModel):
         return (self.check_out - self.check_in).days
 
 
+class RoomPick(BaseModel):
+    name: str
+    count: int
+    price_per_night: int  # average, for one of them
+
+
 class PropertyResult(BaseModel):
     property_id: int
     name: str
@@ -50,7 +58,8 @@ class PropertyResult(BaseModel):
     distance_km: float  # straight line from the centre of the place asked for
     type: str
     price_band: str | None
-    room_name: str
-    total_price: Decimal  # for the whole stay
+    room_name: str  # "Double", or "2 × Family Room, 1 × Double"
+    rooms: list[RoomPick] = []
+    total_price: Decimal  # all the rooms, for the whole stay
     is_synthetic: bool  # true means demo prices
     amenities: dict[str, Literal["yes", "no", "unknown"]]  # only those asked for

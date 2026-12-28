@@ -1,6 +1,7 @@
 """Shape of the session state. Saved as JSON in Agno's session."""
 
 from datetime import date
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -14,7 +15,10 @@ class Trip(BaseModel):
     start_date: date | None = None
     end_date: date | None = None
     guests: int | None = Field(None, ge=1)
+    # People who stay together, e.g. [4, 4, 3]. Groups never share a room.
+    groups: list[Annotated[int, Field(ge=1)]] | None = Field(None, min_length=1)
     budget_max: float | None = Field(None, gt=0)  # INR per night
+    budget_for: Literal["room", "group"] | None = None  # None: they did not say
     must_have: list[str] = []  # can filter search results
     nice_to_have: list[str] = []  # dropped first when nothing matches
 

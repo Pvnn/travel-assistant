@@ -109,6 +109,39 @@ def test_one_result_per_property_with_its_cheapest_room(session):
     assert (result.room_name, result.total_price) == ("Double", 2000)
 
 
+def add_group_hotel(session, doubles=(4, 4), families=(4, 4)):
+    prop = add_property(session, "Big")
+    add_room(session, prop, units=doubles, price=1000)
+    add_room(session, prop, units=families, price=1600, capacity=4, name="Family Room")
+
+
+def test_a_group_gets_several_rooms_with_one_total(session):
+    add_group_hotel(session)
+    [result] = search(session, guests=10, groups=[10])
+    assert result.room_name == "1 × Double, 2 × Family Room"
+    assert result.total_price == 2 * (1000 + 2 * 1600)
+    assert [(r.count, r.price_per_night) for r in result.rooms] == [
+        (1, 1000),
+        (2, 1600),
+    ]
+
+
+def test_the_night_with_fewest_rooms_decides(session):
+    add_group_hotel(session, doubles=(4, 0), families=(4, 2))
+    assert names(search(session, guests=8, groups=[8])) == ["Big"]
+    assert search(session, guests=10, groups=[10]) == []
+
+
+def test_budget_for_each_room_or_for_the_group(session):
+    """The cheapest rooms for 8 are 2 family rooms: 1600 each, 3200 together."""
+    add_group_hotel(session)
+    group = {"guests": 8, "groups": [8]}
+    assert search(session, **group, budget_max=3199, budget_for="group") == []
+    assert search(session, **group, budget_max=3200, budget_for="group")
+    [result] = search(session, **group, budget_max=1599, budget_for="room")
+    assert result.room_name == "4 × Double"
+
+
 def test_budget_is_per_night(session):
     add_room(session, add_property(session, "Cheap"), price=1000)
     add_room(session, add_property(session, "Dear"), price=2000)
