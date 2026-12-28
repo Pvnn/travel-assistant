@@ -1,5 +1,7 @@
 """Tools that save to the session state. The model reads the docstrings."""
 
+from typing import Literal
+
 from agno.run import RunContext
 
 from app.schemas.search import AmenityKey
@@ -23,7 +25,9 @@ def update_trip_request(
     start_date: str | None = None,
     end_date: str | None = None,
     guests: int | None = None,
+    groups: list[int] | None = None,
     budget_max: float | None = None,
+    budget_for: Literal["room", "group"] | None = None,
     add_must_have: list[AmenityKey] | None = None,
     add_nice_to_have: list[str] | None = None,
     remove: list[str] | None = None,
@@ -39,8 +43,14 @@ def update_trip_request(
         start_date: Check-in date as YYYY-MM-DD. Only a day the visitor named or
             agreed to. "Next month" or "maybe in May" is not a day: leave it out.
         end_date: Check-out date as YYYY-MM-DD.
-        guests: Number of people.
+        guests: Number of people, counting each child as one.
+        groups: People in each group that needs its own room, only if they said how
+            they split up. Two families of 4 and 3 is [4, 3]. Three couples is
+            [2, 2, 2]. If a big party of 10 does not mind how they split, use [10].
         budget_max: Highest price per night in INR.
+        budget_for: Only if they said what the budget covers: "room" for "per room",
+            "group" for "for all of us" or "in total". "10 people, budget 4000 a
+            night" does not say: leave it out.
         add_must_have: Needs we can search by. Only the listed names are accepted.
         add_nice_to_have: Wishes, such as "quiet", and any need that is not a listed
             must-have, such as "pet_friendly". Use the listed names where one fits.
@@ -52,7 +62,9 @@ def update_trip_request(
         "start_date": start_date,
         "end_date": end_date,
         "guests": guests,
+        "groups": groups or None,
         "budget_max": budget_max,
+        "budget_for": budget_for,
     }
     try:
         state = trip_state.apply_trip_update(
@@ -67,7 +79,9 @@ def update_trip_request(
         return f"Not saved: {error}"
     _save(run_context, state)
     missing = trip_state.missing_required(state)
-    return f"Saved. Still needed before searching: {', '.join(missing) or 'nothing'}."
+    people = f" The groups add up to {sum(groups)} people." if groups else ""
+    needed = ", ".join(missing) or "nothing"
+    return f"Saved.{people} Still needed before searching: {needed}."
 
 
 def save_stated_fact(run_context: RunContext, key: str, value: str) -> str:

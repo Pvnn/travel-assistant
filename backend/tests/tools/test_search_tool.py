@@ -50,9 +50,11 @@ def test_every_trip_detail_reaches_the_search(searched):
         "check_in": "2030-01-10",
         "check_out": "2030-01-12",
         "guests": 2,
+        "groups": [],
         "must_have": ["parking"],
         "nice_to_have": ["quiet"],
         "budget_max": "3000.0",
+        "budget_for": "room",
         "radius_km": None,
         "origin": None,
     }
@@ -98,9 +100,49 @@ def test_results_carry_a_disclaimer_about_the_original_request(searched):
     assert "not confirmed: quiet" in place["disclaimer"]
 
 
-def test_a_group_too_big_for_any_room_is_told_why(searched):
-    reply = tool.search_properties(context(guests=6))
-    assert reply.startswith("No room holds 6 people: the largest holds 4.")
+@pytest.mark.parametrize(
+    ("trip", "asks_split", "asks_budget"),
+    [
+        ({"guests": 6}, True, True),
+        ({"guests": 6, "budget_max": None}, True, False),
+        ({"guests": 6, "groups": [6]}, False, True),
+        ({"guests": 6, "budget_for": "room"}, True, False),
+        ({"guests": 4, "groups": [2, 2]}, False, True),
+    ],
+)
+def test_asks_about_a_group_before_searching(searched, trip, asks_split, asks_budget):
+    reply = tool.search_properties(context(**trip))
+    assert reply.startswith("Not searched yet")
+    assert ("how they split up" in reply) == asks_split
+    assert ("for the whole group" in reply) == asks_budget
+    assert searched["filters"] is None
+
+
+@pytest.mark.parametrize("trip", [{"guests": 4}, {"guests": 4, "groups": [4]}])
+def test_one_room_needs_no_questions(searched, trip):
+    tool.search_properties(context(**trip))
+    assert searched["filters"].groups == []
+
+
+@pytest.mark.parametrize(
+    ("budget_for", "check"),
+    [
+        ("room", "each room is within budget of 3000 per night"),
+        ("group", "all rooms together are within budget of 3000 per night"),
+    ],
+)
+def test_a_group_search_says_what_the_budget_covers(searched, budget_for, check):
+    searched["results"] = [place_found()]
+    trip = {"guests": 6, "groups": [4, 2], "budget_for": budget_for}
+    [place] = json.loads(tool.search_properties(context(**trip)))
+    assert searched["filters"].groups == [4, 2]
+    assert place["budget_check"] == check
+
+
+def test_a_group_no_hotel_can_take_is_told_so(searched):
+    trip = {"guests": 30, "groups": [30], "budget_for": "room"}
+    reply = tool.search_properties(context(**trip))
+    assert reply.startswith("No single hotel in Kullu")
 
 
 def test_an_unknown_place_is_looked_up_on_the_map(searched, monkeypatch):

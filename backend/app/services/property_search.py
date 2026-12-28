@@ -4,6 +4,7 @@ Run from backend/:
     uv run python -m app.services.property_search Manali 2027-01-10 2027-01-12 2
 """
 
+from collections import defaultdict
 import sys
 
 from sqlalchemy import Select, func, literal, select
@@ -18,7 +19,8 @@ from app.db.models import (
     RoomType,
 )
 from app.db.session import SessionLocal
-from app.schemas.search import PropertyResult, SearchFilters
+from app.schemas.search import PropertyResult, RoomPick, SearchFilters
+from app.services.room_plan import RoomOffer, pick_rooms
 
 EARTH_RADIUS_KM = 6371
 
@@ -40,15 +42,18 @@ def build_query(filters: SearchFilters) -> Select:
 
     Columns, with these labels:
         property_id, name, destination, distance_km, type, price_band, room_name,
-        total_price, is_synthetic
+        capacity, units_free, total_price, is_synthetic
 
     A room counts only if:
       - its property is in filters.destination (ignore upper and lower case),
         or within filters.radius_km of it, if given
-      - it uses the "standard" rate plan and holds filters.guests
+      - it uses the "standard" rate plan
       - EVERY night from check_in up to, not including, check_out has units left
-      - the average price per night is within filters.budget_max, if given
+      - the average price per night is within filters.budget_max, if that is a
+        budget for each room
       - its property has every filters.must_have amenity with status "yes"
+
+    Whether the rooms hold everyone is checked later, by pick_rooms.
     """
     origin = aliased(Destination)  # the place asked for, if we have it
     if filters.origin is None:
@@ -64,6 +69,9 @@ def build_query(filters: SearchFilters) -> Select:
             Property.type,
             Property.price_band,
             RoomType.name.label("room_name"),
+            RoomType.capacity,
+            # Rooms free on every night, so all of them can be booked together.
+            func.min(Availability.units_left).label("units_free"),
             func.sum(Availability.price).label("total_price"),
             func.bool_or(Availability.is_synthetic).label("is_synthetic"),
         )
@@ -73,7 +81,6 @@ def build_query(filters: SearchFilters) -> Select:
         .join(Availability)
         .where(
             RoomType.rate_plan == "standard",
-            RoomType.capacity >= filters.guests,
             Availability.date >= filters.check_in,
             Availability.date < filters.check_out,
         )
@@ -92,7 +99,7 @@ def build_query(filters: SearchFilters) -> Select:
     if filters.radius_km is not None:
         query = query.where(distance <= filters.radius_km)
 
-    if filters.budget_max is not None:
+    if filters.budget_max is not None and filters.budget_for == "room":
         query = query.having(func.avg(Availability.price) <= filters.budget_max)
 
     for key in filters.must_have:
@@ -118,28 +125,65 @@ def amenity_statuses(
     return {(property_id, key): status for property_id, key, status in rows}
 
 
+def cheapest_stay(filters: SearchFilters, rows: list, largest: int) -> dict | None:
+    """The cheapest rooms of one property that hold everyone, as result fields."""
+    offers = [RoomOffer(r.capacity, r.units_free, r.total_price) for r in rows]
+    counts = pick_rooms(filters.groups or [filters.guests], offers, largest)
+    if counts is None:
+        return None
+
+    picked = [(row, count) for row, count in zip(rows, counts) if count]
+    total = sum(row.total_price * count for row, count in picked)
+    if filters.budget_max is not None and filters.budget_for == "group":
+        if total / filters.nights > filters.budget_max:
+            return None
+
+    if filters.groups:
+        room_name = ", ".join(f"{count} × {row.room_name}" for row, count in picked)
+    else:
+        room_name = picked[0][0].room_name
+    return {
+        **rows[0]._mapping,
+        "room_name": room_name,
+        "rooms": [
+            RoomPick(
+                name=row.room_name,
+                count=count,
+                price_per_night=round(row.total_price / filters.nights),
+            )
+            for row, count in picked
+        ],
+        "total_price": total,
+        "is_synthetic": any(row.is_synthetic for row, _ in picked),
+    }
+
+
 def search_properties(session: Session, filters: SearchFilters) -> list[PropertyResult]:
-    """One result per property: its cheapest bookable room.
+    """One result per property: its cheapest bookable room, or rooms for a group.
 
     Properties with more of the nice_to_have amenities come first, then cheaper ones.
     In a nearby search, closer towns come before cheaper ones.
     """
-    cheapest = {}
+    rows_of = defaultdict(list)
     for row in session.execute(build_query(filters)):
-        best = cheapest.get(row.property_id)
-        if best is None or row.total_price < best.total_price:
-            cheapest[row.property_id] = row
+        rows_of[row.property_id].append(row)
+
+    # Without groups, everyone has to fit in one room.
+    largest = largest_room(session) if filters.groups else filters.guests
+    stays = {}
+    for property_id, rows in rows_of.items():
+        stay = cheapest_stay(filters, rows, largest)
+        if stay is not None:
+            stays[property_id] = stay
 
     wanted = filters.must_have + filters.nice_to_have
-    statuses = amenity_statuses(session, list(cheapest), wanted)
+    statuses = amenity_statuses(session, list(stays), wanted)
     results = [
         PropertyResult(
-            **row._mapping,
-            amenities={
-                k: statuses.get((row.property_id, k), "unknown") for k in wanted
-            },
+            **stay,
+            amenities={k: statuses.get((property_id, k), "unknown") for k in wanted},
         )
-        for row in cheapest.values()
+        for property_id, stay in stays.items()
     ]
 
     def order(result: PropertyResult):

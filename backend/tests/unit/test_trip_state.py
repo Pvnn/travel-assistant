@@ -1,5 +1,7 @@
 from datetime import date, timedelta
 
+import pytest
+
 from app.schemas.trip import Trip, TripState
 from app.services.trip_state import apply_trip_update
 
@@ -56,3 +58,25 @@ def test_start_date_in_past_raises():
         assert False, "Expected ValueError for start_date in the past"
     except ValueError as e:
         assert str(e) == "start_date is in the past"
+
+
+def test_groups_set_the_number_of_guests():
+    trip = update(saved_trip(), {"groups": [4, 4, 3]}).trip
+    assert (trip.guests, trip.groups) == (11, [4, 4, 3])
+
+
+def test_groups_that_do_not_add_up_are_refused():
+    with pytest.raises(ValueError, match="add up to 8 people, not 10"):
+        update(saved_trip(), {"groups": [4, 4], "guests": 10})
+
+
+def test_only_a_new_number_of_guests_clears_the_groups():
+    before = update(saved_trip(), {"groups": [4, 4]})
+    assert update(before, {"guests": 8}).trip.groups == [4, 4]
+    assert update(before, {"guests": 9}).trip.groups is None
+    assert update(before, clear=["guests"]).trip.groups is None
+
+
+def test_clearing_the_budget_clears_what_it_was_for():
+    before = update(saved_trip(), {"budget_max": 3000, "budget_for": "group"})
+    assert update(before, clear=["budget_max"]).trip.budget_for is None

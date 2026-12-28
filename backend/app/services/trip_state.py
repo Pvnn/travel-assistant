@@ -28,6 +28,15 @@ def apply_trip_update(
     # None means "not mentioned", so the old value stays.
     trip.update({key: value for key, value in changes.items() if value is not None})
 
+    # The groups decide the number of guests, so the two can never disagree.
+    groups, guests = changes.get("groups"), changes.get("guests")
+    if groups:
+        if guests and guests != sum(groups):
+            raise ValueError(f"groups add up to {sum(groups)} people, not {guests}")
+        trip["guests"] = sum(groups)
+    elif trip["groups"] and trip["guests"] != sum(trip["groups"]):
+        trip["groups"] = None
+
     # The trip moved to on or after the old end date: ask for a new one.
     if new_start and not changes.get("end_date") and trip["end_date"]:
         if trip["end_date"] <= date.fromisoformat(new_start):
@@ -37,6 +46,10 @@ def apply_trip_update(
     for field in clear:
         if field in trip and field not in LISTS:
             trip[field] = None
+    if "guests" in clear:
+        trip["groups"] = None
+    if "budget_max" in clear:
+        trip["budget_for"] = None
 
     new_must = {item.strip().lower() for item in add_must_have}
     new_nice = {item.strip().lower() for item in add_nice_to_have}

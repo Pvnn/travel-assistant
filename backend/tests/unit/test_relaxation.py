@@ -99,6 +99,13 @@ def test_a_looked_up_place_finds_hotels_around_it(session, places):
     assert result.distance_km == pytest.approx(11.1, abs=0.1)
 
 
+def test_nearby_must_hold_the_whole_group(session, places):
+    add_room(session, add_property(session, "Here"), units=(1, 1))
+    add_room(session, add_property(session, "Near small", (), 9001), units=(2, 2))
+    add_room(session, add_property(session, "Near big", (), 9001), units=(3, 3))
+    assert names(search(session, guests=6, groups=[2, 2, 2])) == ["Near big"]
+
+
 def test_property_coordinates_beat_the_destination_centre(session, places):
     prop = add_property(session, "Edge", (), 9002)
     prop.lat, prop.lng = 31.1, 77

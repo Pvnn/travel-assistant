@@ -19,16 +19,41 @@ from app.services.relaxation import search_with_relaxation
 from app.services.trip_state import missing_required
 
 
-def to_filters(trip: Trip) -> SearchFilters:
+def questions_for_a_group(trip: Trip, largest: int) -> list[str]:
+    """What to ask before looking for several rooms. Empty if one room will do."""
+    questions = []
+    if trip.groups is None and trip.guests > largest:
+        questions.append(
+            f"No room holds {trip.guests} people: the largest holds {largest}. Ask how "
+            "they split up, such as families or couples who each need their own room. "
+            f"Save that as groups, or [{trip.guests}] if they do not mind."
+        )
+    if needs_several_rooms(trip, largest):
+        if trip.budget_max is not None and trip.budget_for is None:
+            questions.append(
+                f"Ask if the budget of {trip.budget_max:.0f} per night is for each "
+                "room or for the whole group. Save that as budget_for."
+            )
+    return questions
+
+
+def needs_several_rooms(trip: Trip, largest: int) -> bool:
+    return trip.guests > largest or len(trip.groups or []) > 1
+
+
+def to_filters(trip: Trip, largest: int) -> SearchFilters:
     """The agent's trip, in the names the search uses."""
+    several = needs_several_rooms(trip, largest)
     return SearchFilters(
         destination=trip.location.split(",")[0].strip(),  # "Kasol, Kullu" -> "Kasol"
         check_in=trip.start_date,
         check_out=trip.end_date,
         guests=trip.guests,
+        groups=(trip.groups or [trip.guests]) if several else [],
         must_have=trip.must_have,
         nice_to_have=trip.nice_to_have,
         budget_max=trip.budget_max,
+        budget_for=trip.budget_for or "room",
     )
 
 
@@ -44,7 +69,9 @@ def search_properties(run_context: RunContext) -> str:
 
     Returns a JSON list of places, best match first. In each one:
     - `nights` is the length of the stay. `total_price` is in INR for all of it, and
-      `price_per_night` is the average.
+      `price_per_night` is the average. Both cover all the rooms together.
+    - `rooms` are all in this hotel and free together on every night. In it,
+      `price_per_night` is for one room.
     - `budget_check` is already worked out. Never compare prices with the budget
       yourself.
     - `disclaimer` says how the place falls short of the request. Always tell the
@@ -59,8 +86,13 @@ def search_properties(run_context: RunContext) -> str:
     if missing:
         return f"Cannot search yet. Still needed: {', '.join(missing)}"
 
-    filters = to_filters(state.trip)
     with SessionLocal() as session:
+        largest = largest_room(session)
+        questions = questions_for_a_group(state.trip, largest)
+        if questions:
+            return "\n".join(["Not searched yet. Ask this in one reply:", *questions])
+
+        filters = to_filters(state.trip, largest)
         if not is_known_destination(session, filters.destination):
             place = find_place(filters.destination)
             if place is None:
@@ -72,15 +104,13 @@ def search_properties(run_context: RunContext) -> str:
                 )
             filters = filters.model_copy(update={"origin": place})
         results = search_with_relaxation(session, filters)
-        largest = largest_room(session)
 
-    if filters.guests > largest:
+    if not results and filters.groups:
         return (
-            f"No room holds {filters.guests} people: the largest holds {largest}. "
-            "Other dates will not help. Suggest splitting into several rooms, and ask "
-            "how many people the fullest room must hold. Once they answer, save that "
-            "number as guests and search again. Then tell them the prices are for one "
-            "room, and that we cannot check whether several rooms are free together."
+            f"No single hotel in {filters.destination} or within {settings.nearby_km} "
+            f"km of it can take all {filters.guests} people on these dates. Say so, "
+            "and that we cannot search for a split across several hotels. Suggest "
+            "other dates, a different destination or a higher budget."
         )
 
     if not results:
@@ -95,6 +125,10 @@ def search_properties(run_context: RunContext) -> str:
         budget_check = "no budget given"
     else:
         budget_check = f"within budget of {filters.budget_max:.0f} per night"
+        if filters.groups and filters.budget_for == "room":
+            budget_check = f"each room is {budget_check}"
+        elif filters.groups:
+            budget_check = f"all rooms together are {budget_check}"
 
     extra = {}
     if filters.origin is not None:
