@@ -4,7 +4,7 @@ from datetime import date
 
 from app.schemas.trip import InferredFact, Trip, TripState
 
-REQUIRED = ("location", "start_date", "end_date")
+REQUIRED = ("location", "start_date", "end_date", "guests")
 LISTS = ("must_have", "nice_to_have")
 
 

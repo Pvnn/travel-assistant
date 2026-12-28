@@ -21,7 +21,7 @@ from app.db.models import (
     PropertyCafe,
 )
 from app.db.session import SessionLocal
-from ingestion.extract.hotels import AmenityKey
+from app.schemas.search import AmenityKey
 from ingestion.paths import DATA, EXTRACTED, SCRAPED
 
 
