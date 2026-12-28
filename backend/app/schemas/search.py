@@ -12,6 +12,15 @@ AmenityKey = Literal[
 ]  # fmt: skip
 
 
+class Place(BaseModel):
+    """Somewhere that is not in our destinations table."""
+
+    name: str
+    district: str
+    lat: float
+    lng: float
+
+
 class SearchFilters(BaseModel):
     destination: str
     check_in: date
@@ -21,6 +30,7 @@ class SearchFilters(BaseModel):
     nice_to_have: list[str] = []  # amenity keys that only affect the order
     budget_max: Decimal | None = None  # highest average price per night
     radius_km: int | None = None  # set by relaxation to also search nearby
+    origin: Place | None = None  # set when the destination had to be looked up
 
     @model_validator(mode="after")
     def dates_in_order(self):

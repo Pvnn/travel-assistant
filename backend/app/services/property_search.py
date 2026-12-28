@@ -6,7 +6,7 @@ Run from backend/:
 
 import sys
 
-from sqlalchemy import Select, func, select
+from sqlalchemy import Select, func, literal, select
 from sqlalchemy.orm import Session, aliased
 
 from app.db.models import (
@@ -23,11 +23,11 @@ from app.schemas.search import PropertyResult, SearchFilters
 EARTH_RADIUS_KM = 6371
 
 
-def distance_km(origin: type[Destination]):
-    """Straight-line km from origin to a property, or to its destination's centre."""
+def distance_km(from_lat, from_lng):
+    """Straight-line km to a property, or to its destination's centre."""
     lat = func.radians(func.coalesce(Property.lat, Destination.lat))
     lng = func.radians(func.coalesce(Property.lng, Destination.lng))
-    origin_lat, origin_lng = func.radians(origin.lat), func.radians(origin.lng)
+    origin_lat, origin_lng = func.radians(from_lat), func.radians(from_lng)
     cosine = func.cos(origin_lat) * func.cos(lat) * func.cos(
         lng - origin_lng
     ) + func.sin(origin_lat) * func.sin(lat)
@@ -50,8 +50,11 @@ def build_query(filters: SearchFilters) -> Select:
       - the average price per night is within filters.budget_max, if given
       - its property has every filters.must_have amenity with status "yes"
     """
-    origin = aliased(Destination)  # the place asked for
-    distance = distance_km(origin)
+    origin = aliased(Destination)  # the place asked for, if we have it
+    if filters.origin is None:
+        distance = distance_km(origin.lat, origin.lng)
+    else:
+        distance = distance_km(literal(filters.origin.lat), literal(filters.origin.lng))
     query = (
         select(
             Property.id.label("property_id"),
@@ -68,23 +71,25 @@ def build_query(filters: SearchFilters) -> Select:
         .join(Destination)
         .join(RoomType)
         .join(Availability)
-        .join(origin, func.lower(origin.name) == filters.destination.lower())
         .where(
             RoomType.rate_plan == "standard",
             RoomType.capacity >= filters.guests,
             Availability.date >= filters.check_in,
             Availability.date < filters.check_out,
         )
-        .group_by(Property.id, RoomType.id, Destination.id, origin.id)
+        .group_by(Property.id, RoomType.id, Destination.id)
         .having(
             func.count() == filters.nights,
             func.min(Availability.units_left) > 0,
         )
     )
 
-    if filters.radius_km is None:
-        query = query.where(Destination.id == origin.id)
-    else:
+    if filters.origin is None:
+        same_name = func.lower(origin.name) == filters.destination.lower()
+        query = query.join(origin, same_name).group_by(origin.id)
+        if filters.radius_km is None:
+            query = query.where(Destination.id == origin.id)
+    if filters.radius_km is not None:
         query = query.where(distance <= filters.radius_km)
 
     if filters.budget_max is not None:
@@ -117,6 +122,7 @@ def search_properties(session: Session, filters: SearchFilters) -> list[Property
     """One result per property: its cheapest bookable room.
 
     Properties with more of the nice_to_have amenities come first, then cheaper ones.
+    In a nearby search, closer towns come before cheaper ones.
     """
     cheapest = {}
     for row in session.execute(build_query(filters)):
@@ -138,9 +144,22 @@ def search_properties(session: Session, filters: SearchFilters) -> list[Property
 
     def order(result: PropertyResult):
         matches = sum(result.amenities[k] == "yes" for k in filters.nice_to_have)
-        return -matches, result.total_price, result.name
+        distance = 0 if filters.radius_km is None else round(result.distance_km)
+        return -matches, distance, result.total_price, result.name
 
     return sorted(results, key=order)
+
+
+def is_known_destination(session: Session, name: str) -> bool:
+    query = select(Destination.id).where(func.lower(Destination.name) == name.lower())
+    return session.scalar(query.limit(1)) is not None
+
+
+def towns_with_hotels(session: Session) -> list[str]:
+    query = (
+        select(Destination.name).join(Property).distinct().order_by(Destination.name)
+    )
+    return list(session.scalars(query))
 
 
 def largest_room(session: Session) -> int:

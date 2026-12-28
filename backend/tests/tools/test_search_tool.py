@@ -7,7 +7,7 @@ from agno.tools.function import Function, FunctionCall
 import pytest
 
 from app.config import settings
-from app.schemas.search import PropertyResult
+from app.schemas.search import Place, PropertyResult
 from app.tools import search_properties as tool
 from app.tools.update_trip_request import update_trip_request
 
@@ -39,6 +39,7 @@ def searched(monkeypatch):
 
     monkeypatch.setattr(tool, "search_with_relaxation", fake)
     monkeypatch.setattr(tool, "largest_room", lambda session: 4)
+    monkeypatch.setattr(tool, "is_known_destination", lambda session, name: True)
     return calls
 
 
@@ -53,6 +54,7 @@ def test_every_trip_detail_reaches_the_search(searched):
         "nice_to_have": ["quiet"],
         "budget_max": "3000.0",
         "radius_km": None,
+        "origin": None,
     }
 
 
@@ -89,7 +91,8 @@ def test_results_carry_a_disclaimer_about_the_original_request(searched):
     searched["results"] = [place_found()]
     [place] = json.loads(tool.search_properties(context()))
     assert place["name"] == "Hut"
-    assert place["price_per_night"] == 3000
+    assert (place["nights"], place["price_per_night"]) == (2, 3000)
+    assert "searched_near" not in place
     assert place["budget_check"] == "within budget of 3000 per night"
     assert "nearby: Manali" in place["disclaimer"]
     assert "not confirmed: quiet" in place["disclaimer"]
@@ -98,6 +101,26 @@ def test_results_carry_a_disclaimer_about_the_original_request(searched):
 def test_a_group_too_big_for_any_room_is_told_why(searched):
     reply = tool.search_properties(context(guests=6))
     assert reply.startswith("No room holds 6 people: the largest holds 4.")
+
+
+def test_an_unknown_place_is_looked_up_on_the_map(searched, monkeypatch):
+    kasol = Place(name="Kasol", district="Kullu", lat=32.01, lng=77.32)
+    monkeypatch.setattr(tool, "is_known_destination", lambda session, name: False)
+    monkeypatch.setattr(tool, "find_place", lambda name: kasol)
+    searched["results"] = [place_found()]
+    [place] = json.loads(tool.search_properties(context(location="Kasol, Kullu")))
+    assert searched["filters"].destination == "Kasol"
+    assert searched["filters"].origin == kasol
+    assert place["searched_near"] == "Kasol, Kullu"
+
+
+def test_a_place_not_on_the_map_is_not_called_unavailable(searched, monkeypatch):
+    monkeypatch.setattr(tool, "is_known_destination", lambda session, name: False)
+    monkeypatch.setattr(tool, "find_place", lambda name: None)
+    monkeypatch.setattr(tool, "towns_with_hotels", lambda session: ["Manali"])
+    reply = tool.search_properties(context(location="Asdfgh"))
+    assert "could not find Asdfgh" in reply and "Manali" in reply
+    assert searched["filters"] is None
 
 
 def test_nothing_found_is_a_sentence_not_an_empty_list(searched):
