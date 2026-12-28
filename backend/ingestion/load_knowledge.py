@@ -37,6 +37,7 @@ SKIP = {
     "page:district-wise",  # navigation only
     "page:city-wise",  # a list of towns, many without loaded hotels
     "page:cards",  # membership prices, easily mistaken for room rates
+    "page:all-cards-terms-and-conditions",  # card discounts, mistaken for offers
     "pdf:hotels-and-cafe-directory",  # lists hotels we did not load
     "pdf:homepage-packages",  # real New Year rates that clash with demo prices
 }
