@@ -72,3 +72,13 @@ export async function fetchHistory(sessionId) {
     { role: "assistant", text: replyText(run), steps: [] },
   ]);
 }
+
+/** The trip the agent has saved for this chat, or null. */
+export async function fetchTrip(sessionId) {
+  const response = await fetch(`${API_URL}/sessions/${sessionId}?type=agent`);
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`The server answered ${response.status}`);
+
+  const session = await response.json();
+  return session.session_state?.trip ?? null;
+}

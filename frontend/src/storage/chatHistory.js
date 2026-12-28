@@ -25,7 +25,7 @@ function write(chats) {
   return chats;
 }
 
-/** Add a chat or move it to the top. It keeps its first title. */
+/** Add a chat or move it to the top. It keeps the title it already has. */
 export function saveChat(id, title) {
   const chats = listChats();
   const chat = {
@@ -35,6 +35,17 @@ export function saveChat(id, title) {
     updatedAt: Date.now(),
   };
   return write([chat, ...chats.filter((old) => old.id !== id)]);
+}
+
+/** Change a listed chat's title. Its place and date stay as they are. */
+export function renameChat(id, title) {
+  return write(
+    listChats().map((chat) =>
+      chat.id === id
+        ? { ...chat, title: title.slice(0, TITLE_LENGTH) }
+        : chat,
+    ),
+  );
 }
 
 /** Forget a chat in this browser. The server still has it. */
