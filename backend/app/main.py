@@ -2,7 +2,7 @@ from agno.os import AgentOS
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.agents.travel_agent import agent_with_db
+from app.agents.travel_agent import travel_agent
 from app.config import settings
 
 app = FastAPI(title="Travel Assistant")
@@ -18,7 +18,7 @@ app.add_middleware(
 )
 
 agent_os = AgentOS(
-    agents=[agent_with_db],
+    agents=[travel_agent],
     base_app=app,
     on_route_conflict="error",
 )

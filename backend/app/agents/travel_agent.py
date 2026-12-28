@@ -22,10 +22,10 @@ db = PostgresDb(db_url=db_url)
 
 
 def create_model() -> LiteLLMOpenAI:
-    """Create the baseline LiteLLMOpenAI model preserving PRD Section 4 settings."""
+    """The chat model, reached through our LiteLLM gateway."""
     return LiteLLMOpenAI(
-        id="anthropic/claude-haiku-4-5-20251001",
-        base_url="https://llm.keyvalue.systems",
+        id=settings.llm_model,
+        base_url=settings.litellm_base_url,
         api_key=settings.litellm_api_key,
     )
 
@@ -37,7 +37,7 @@ def build_instructions() -> str:
     return f"{PROMPT.read_text()}\n## Calendar, starting today\n\n{calendar}\n"
 
 
-agent_with_db = Agent(
+travel_agent = Agent(
     name="Travel Assistant",
     model=create_model(),
     db=db,
@@ -45,7 +45,7 @@ agent_with_db = Agent(
     datetime_format="%A, %d %B %Y, %H:%M",  # the weekday, for "this weekend"
     add_history_to_context=True,
     markdown=True,
-    num_history_runs=5,
+    num_history_runs=settings.history_runs,
     instructions=build_instructions,
     session_state=TripState().model_dump(mode="json"),
     add_session_state_to_context=True,
@@ -66,4 +66,4 @@ agent_with_db = Agent(
 
 # ##run agent in a loop
 # if __name__ == "__main__":
-#     agent_with_db.cli_app(session_id="test-2", stream=True)
+#     travel_agent.cli_app(session_id="test-2", stream=True)

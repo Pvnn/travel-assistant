@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     llm_model: str = "anthropic/claude-haiku-4-5-20251001"
     embedding_model: str = "openai/text-embedding-3-small"
 
+    history_runs: int = 5  # how many past turns the agent is shown
     nearby_km: int = 50  # how far to look when a destination has no match
 
     cors_origins: str = "http://localhost:5173"  # comma-separated
