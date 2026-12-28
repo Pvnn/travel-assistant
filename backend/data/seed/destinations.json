@@ -180,5 +180,292 @@
     "state": "HP",
     "lat": 32.468851,
     "lng": 77.132328
+  },
+  {
+    "name": "Kasol",
+    "district": "Kullu",
+    "state": "HP",
+    "lat": 32.010432,
+    "lng": 77.316604
+  },
+  {
+    "name": "Manikaran",
+    "district": "Kullu",
+    "state": "HP",
+    "lat": 32.027321,
+    "lng": 77.346407
+  },
+  {
+    "name": "Tosh",
+    "district": "Kullu",
+    "state": "HP",
+    "lat": 32.014398,
+    "lng": 77.451864
+  },
+  {
+    "name": "Malana",
+    "district": "Kullu",
+    "state": "HP",
+    "lat": 32.0618,
+    "lng": 77.260022
+  },
+  {
+    "name": "Bhuntar",
+    "district": "Kullu",
+    "state": "HP",
+    "lat": 31.887519,
+    "lng": 77.143624
+  },
+  {
+    "name": "Naggar",
+    "district": "Kullu",
+    "state": "HP",
+    "lat": 32.113249,
+    "lng": 77.164004
+  },
+  {
+    "name": "Banjar",
+    "district": "Kullu",
+    "state": "HP",
+    "lat": 31.637189,
+    "lng": 77.3451
+  },
+  {
+    "name": "Jibhi",
+    "district": "Kullu",
+    "state": "HP",
+    "lat": 31.592283,
+    "lng": 77.352622
+  },
+  {
+    "name": "Shoja",
+    "district": "Kullu",
+    "state": "HP",
+    "lat": 31.564485,
+    "lng": 77.371241
+  },
+  {
+    "name": "Gushaini",
+    "district": "Kullu",
+    "state": "HP",
+    "lat": 31.637327,
+    "lng": 77.427584
+  },
+  {
+    "name": "Solang",
+    "district": "Kullu",
+    "state": "HP",
+    "lat": 32.316096,
+    "lng": 77.156557
+  },
+  {
+    "name": "Sangla",
+    "district": "Kinnaur",
+    "state": "HP",
+    "lat": 31.42588,
+    "lng": 78.263726
+  },
+  {
+    "name": "Chitkul",
+    "district": "Kinnaur",
+    "state": "HP",
+    "lat": 31.351793,
+    "lng": 78.435913
+  },
+  {
+    "name": "Kalpa",
+    "district": "Kinnaur",
+    "state": "HP",
+    "lat": 31.533164,
+    "lng": 78.249833
+  },
+  {
+    "name": "Reckong Peo",
+    "district": "Kinnaur",
+    "state": "HP",
+    "lat": 31.542142,
+    "lng": 78.270822
+  },
+  {
+    "name": "Tabo",
+    "district": "Lahaul-Spiti",
+    "state": "HP",
+    "lat": 32.093959,
+    "lng": 78.383669
+  },
+  {
+    "name": "Dhankar",
+    "district": "Lahaul-Spiti",
+    "state": "HP",
+    "lat": 32.090578,
+    "lng": 78.214933
+  },
+  {
+    "name": "Kibber",
+    "district": "Lahaul-Spiti",
+    "state": "HP",
+    "lat": 32.332176,
+    "lng": 78.008567
+  },
+  {
+    "name": "Langza",
+    "district": "Lahaul-Spiti",
+    "state": "HP",
+    "lat": 32.275597,
+    "lng": 78.085816
+  },
+  {
+    "name": "Jispa",
+    "district": "Lahaul-Spiti",
+    "state": "HP",
+    "lat": 32.635374,
+    "lng": 77.176779
+  },
+  {
+    "name": "Mashobra",
+    "district": "Shimla",
+    "state": "HP",
+    "lat": 31.13079,
+    "lng": 77.227163
+  },
+  {
+    "name": "Theog",
+    "district": "Shimla",
+    "state": "HP",
+    "lat": 31.119892,
+    "lng": 77.358982
+  },
+  {
+    "name": "Rohru",
+    "district": "Shimla",
+    "state": "HP",
+    "lat": 31.20253,
+    "lng": 77.751596
+  },
+  {
+    "name": "Solan",
+    "district": "Solan",
+    "state": "HP",
+    "lat": 30.907757,
+    "lng": 77.102364
+  },
+  {
+    "name": "Parwanoo",
+    "district": "Solan",
+    "state": "HP",
+    "lat": 30.837887,
+    "lng": 76.960175
+  },
+  {
+    "name": "Nahan",
+    "district": "Sirmaur",
+    "state": "HP",
+    "lat": 30.56018,
+    "lng": 77.29236
+  },
+  {
+    "name": "Paonta Sahib",
+    "district": "Sirmaur",
+    "state": "HP",
+    "lat": 30.438444,
+    "lng": 77.621177
+  },
+  {
+    "name": "Kangra",
+    "district": "Kangra",
+    "state": "HP",
+    "lat": 32.103165,
+    "lng": 76.272356
+  },
+  {
+    "name": "Baijnath",
+    "district": "Kangra",
+    "state": "HP",
+    "lat": 32.049756,
+    "lng": 76.64497
+  },
+  {
+    "name": "Joginder Nagar",
+    "district": "Mandi",
+    "state": "HP",
+    "lat": 31.990149,
+    "lng": 76.792993
+  },
+  {
+    "name": "Barot",
+    "district": "Mandi",
+    "state": "HP",
+    "lat": 32.037728,
+    "lng": 76.845206
+  },
+  {
+    "name": "Rewalsar",
+    "district": "Mandi",
+    "state": "HP",
+    "lat": 31.632481,
+    "lng": 76.833298
+  },
+  {
+    "name": "Karsog",
+    "district": "Mandi",
+    "state": "HP",
+    "lat": 31.381855,
+    "lng": 77.206057
+  },
+  {
+    "name": "Una",
+    "district": "Una",
+    "state": "HP",
+    "lat": 31.467114,
+    "lng": 76.272052
+  },
+  {
+    "name": "Jawalamukhi",
+    "district": "Kangra",
+    "state": "HP",
+    "lat": 31.837316,
+    "lng": 76.305564
+  },
+  {
+    "name": "Chintpurni",
+    "district": "Kangra",
+    "state": "HP",
+    "lat": 31.80677,
+    "lng": 76.105971
+  },
+  {
+    "name": "Parvati Valley",
+    "district": "Kullu",
+    "state": "HP",
+    "lat": 32.010432,
+    "lng": 77.316604
+  },
+  {
+    "name": "Tirthan Valley",
+    "district": "Kullu",
+    "state": "HP",
+    "lat": 31.637327,
+    "lng": 77.427584
+  },
+  {
+    "name": "Solang Valley",
+    "district": "Kullu",
+    "state": "HP",
+    "lat": 32.316096,
+    "lng": 77.156557
+  },
+  {
+    "name": "Spiti Valley",
+    "district": "Lahaul-Spiti",
+    "state": "HP",
+    "lat": 32.224384,
+    "lng": 78.072263
+  },
+  {
+    "name": "Bir Billing",
+    "district": "Kangra",
+    "state": "HP",
+    "lat": 32.044523,
+    "lng": 76.725511
   }
 ]
