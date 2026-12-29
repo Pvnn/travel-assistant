@@ -51,6 +51,7 @@ export async function streamMessage({ message, sessionId, onEvent }) {
 // run.content joins the text around tool calls with no space, so use the
 // separate assistant messages when the run has them.
 function replyText(run) {
+  if (run.status === "ERROR") return run.content;
   const parts = (run.messages ?? [])
     .filter((m) => m.role === "assistant" && !m.from_history)
     .map((m) => m.content)
