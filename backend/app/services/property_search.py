@@ -8,7 +8,7 @@ from collections import defaultdict
 import math
 import sys
 
-from sqlalchemy import Select, func, literal, select
+from sqlalchemy import Select, case, func, literal, select
 from sqlalchemy.orm import Session, aliased
 
 from app.db.models import (
@@ -26,10 +26,9 @@ from app.services.room_plan import RoomOffer, pick_rooms
 EARTH_RADIUS_KM = 6371
 
 
-def distance_km(from_lat, from_lng):
-    """Straight-line km to a property, or to its destination's centre."""
-    lat = func.radians(func.coalesce(Property.lat, Destination.lat))
-    lng = func.radians(func.coalesce(Property.lng, Destination.lng))
+def distance_km(from_lat, from_lng, to_lat, to_lng):
+    """Straight-line km between two points."""
+    lat, lng = func.radians(to_lat), func.radians(to_lng)
     origin_lat, origin_lng = func.radians(from_lat), func.radians(from_lng)
     cosine = func.cos(origin_lat) * func.cos(lat) * func.cos(
         lng - origin_lng
@@ -42,7 +41,8 @@ def build_query(filters: SearchFilters) -> Select:
     """One row for every room type that can be booked for the whole stay.
 
     Columns, with these labels:
-        property_id, name, destination, distance_km, type, price_band,
+        property_id, name, destination, distance_km, distance_to, town_km, type,
+        price_band,
         facilities, phones, email, room_name, capacity, units_free, total_price,
         is_synthetic
 
@@ -59,15 +59,25 @@ def build_query(filters: SearchFilters) -> Select:
     """
     origin = aliased(Destination)  # the place asked for, if we have it
     if filters.origin is None:
-        distance = distance_km(origin.lat, origin.lng)
+        start = origin.lat, origin.lng
     else:
-        distance = distance_km(literal(filters.origin.lat), literal(filters.origin.lng))
+        start = literal(filters.origin.lat), literal(filters.origin.lng)
+    town_km = distance_km(*start, Destination.lat, Destination.lng)
+    distance = distance_km(
+        *start,
+        func.coalesce(Property.lat, Destination.lat),
+        func.coalesce(Property.lng, Destination.lng),
+    )
     query = (
         select(
             Property.id.label("property_id"),
             Property.name,
             Destination.name.label("destination"),
             distance.label("distance_km"),
+            case((Property.lat.is_(None), "town centre"), else_="hotel").label(
+                "distance_to"
+            ),
+            town_km.label("town_km"),
             Property.type,
             Property.price_band,
             Property.raw_facilities.label("facilities"),
@@ -194,7 +204,7 @@ def search_properties(session: Session, filters: SearchFilters) -> list[Property
 
     def order(result: PropertyResult):
         matches = sum(result.amenities[k] == "yes" for k in filters.nice_to_have)
-        distance = 0 if filters.radius_km is None else round(result.distance_km)
+        distance = 0 if filters.radius_km is None else round(result.town_km)
         return -matches, distance, result.total_price, result.name
 
     return sorted(results, key=order)

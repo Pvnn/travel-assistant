@@ -8,6 +8,7 @@ from sqlalchemy import select
 from app.db.models import (
     Amenity,
     Availability,
+    Destination,
     Property,
     PropertyAmenity,
     RoomType,
@@ -153,6 +154,18 @@ def test_results_carry_the_hotels_own_details(session):
     assert listed.facilities == ["Open Air Café"]
     assert (listed.phones, listed.email) == (["01902-000000"], "open@example.com")
     assert (unlisted.facilities, unlisted.phones, unlisted.email) == ([], [], None)
+
+
+def test_distance_is_to_the_hotel_but_the_order_is_by_town(session):
+    centre = session.get(Destination, 9000)
+    far = add_property(session, "Far side")
+    far.lat, far.lng = float(centre.lat) + 0.09, centre.lng  # about 10 km north
+    add_room(session, far, price=1000)
+    add_room(session, add_property(session, "Unplaced"), price=2000)
+    first, second = search(session, radius_km=15)
+    assert (first.name, first.distance_to) == ("Far side", "hotel")
+    assert first.distance_km == pytest.approx(10, abs=0.1)
+    assert (second.distance_km, second.distance_to) == (0, "town centre")
 
 
 def test_a_full_town_still_has_hotels(session):

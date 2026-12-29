@@ -36,3 +36,9 @@ def test_nearby_names_the_place_and_distance():
     assert disclaimer(ASKED, result("Manali", 33.4)) == (
         "nearby: Manali, about 33 km from kullu in a straight line"
     )
+
+
+def test_nearby_says_when_the_distance_is_only_to_the_town():
+    found = result("Manali", 33.4)
+    found.distance_to = "town centre"
+    assert disclaimer(ASKED, found).endswith("in a straight line to the town centre")

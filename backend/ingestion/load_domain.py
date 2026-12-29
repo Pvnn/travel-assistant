@@ -167,6 +167,12 @@ def load(session: Session) -> None:
     }
     amenity_ids = {a.key: a.id for a in session.scalars(select(Amenity))}
 
+    # Checked by hand. A hotel we could not place for sure is not in the file.
+    locations = {
+        spot["external_id"]: spot
+        for spot in read_json(DATA / "seed" / "hotel_locations.json")
+    }
+
     # Columns that are named the same in the JSON and in the table.
     same_name = [
         "external_id", "name", "type", "price_band", "categories", "address",
@@ -177,6 +183,8 @@ def load(session: Session) -> None:
         | {
             "destination_id": destination_ids[h["city"], h["state"]],
             "phones": clean_phones(h["phones"]),
+            "lat": locations.get(h["external_id"], {}).get("lat"),
+            "lng": locations.get(h["external_id"], {}).get("lng"),
         }
         for h in hotels
     ]

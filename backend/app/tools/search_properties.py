@@ -104,7 +104,8 @@ def lowest_price(filters: SearchFilters, result: PropertyResult) -> str:
 
 def to_place(filters: SearchFilters, result: PropertyResult, budget_check: str) -> dict:
     """One hotel, as the model sees it."""
-    place = result.model_dump(mode="json") | {
+    place = result.model_dump(mode="json", exclude={"town_km"}) | {
+        "distance_km": round(result.distance_km, 1),
         "nights": filters.nights,
         "price_per_night": math.ceil(result.total_price / filters.nights),
         "budget_check": budget_check,
@@ -174,6 +175,9 @@ def search_properties(run_context: RunContext) -> str:
       yourself.
     - `disclaimer` says how the place falls short of the request. Always tell the
       visitor about it. It is empty for an exact match.
+    - `distance_km` is a straight line from the centre of the place searched for to
+      this hotel. If `distance_to` is "town centre", we do not know where the hotel
+      is, so it is only to the centre of its town.
     - `facilities` is the hotel's own list. Use it to say what a hotel has or how
       hotels differ. Anything not on it is "not listed", never a no. If it is empty,
       we have no list for that hotel.

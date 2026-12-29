@@ -56,6 +56,8 @@ class PropertyResult(BaseModel):
     name: str
     destination: str
     distance_km: float  # straight line from the centre of the place asked for
+    distance_to: Literal["hotel", "town centre"] = "hotel"  # the other end of it
+    town_km: float = 0  # the same, always to the town centre. Used for sorting
     type: str
     price_band: str | None
     room_name: str  # "Double", or "2 × Family Room, 1 × Double"
