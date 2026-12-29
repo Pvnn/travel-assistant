@@ -15,7 +15,7 @@ Hotel details come from the public website of [HPTDC](https://hptdc.hp.gov.in), 
 
 You need [Docker](https://docs.docker.com/get-docker/), [uv](https://docs.astral.sh/uv/) and a LiteLLM key. To run the chat page without Docker, you also need [Node.js](https://nodejs.org) 22.12 or newer.
 
-**1. Create `.env`** in the project root by copying `.env.example`. Choose a `POSTGRES_PASSWORD`, and fill in `LITELLM_API_KEY` and `LITELLM_BASE_URL`.
+**1. Create `.env`** in the project root by copying `.env.example`. Choose a `POSTGRES_PASSWORD` and a `READONLY_PASSWORD`, and fill in `LITELLM_API_KEY` and `LITELLM_BASE_URL`.
 
 **2. Start the database** from the project root:
 
@@ -33,6 +33,8 @@ uv run python -m ingestion.load_domain
 uv run python -m ingestion.synthetic_availability
 uv run python -m ingestion.load_knowledge
 ```
+
+`alembic upgrade head` also creates a database user that can only read the hotel tables, using `READONLY_PASSWORD`. If you change that password later, run `uv run alembic downgrade b9f717acd7a2` and upgrade again.
 
 All of these are safe to run again. The last one calls the embedding model, which costs a little.
 
@@ -107,11 +109,12 @@ To run the code checks on every commit, run `uv run pre-commit install` once.
 ## How it works
 
 1. The agent saves what the visitor says as a trip: destination, dates, guests, needs and budget.
-2. Once destination, dates and guests are known, it searches with SQL. The model never writes SQL.
+2. Once destination, dates and guests are known, it searches with SQL written in code.
 3. A party too big for one room, or made of several groups, gets the cheapest set of rooms in one hotel that are all free together. Groups never share a room.
 4. If nothing matches, the search drops one needed amenity, then looks within 50 km. A place we do not know is looked up on OpenStreetMap first. Dates and guests are never relaxed. If nothing fits the budget, it shows hotels up to 20% over it, marked as over budget.
 5. Each result says how it falls short, such as `not confirmed: heater`. Code writes this, not the model.
 6. Questions about hotels, policies and places are answered from the scraped text.
+7. For other questions, such as which town has the most hotels, the model writes its own `SELECT`. It runs as the read-only user, with a time limit and a row limit, so it cannot change data or read chats.
 
 ```
 backend/
@@ -147,3 +150,6 @@ These are optional in `.env`. The defaults are in `backend/app/config.py`.
 | `MAX_PLACES` | 5 | The most hotels one search shows |
 | `TEXT_RESULTS` | 3 | How many pieces of text a question gets back |
 | `HISTORY_RUNS` | 5 | How many past turns the agent is shown |
+| `READONLY_USER` | `travel_readonly` | The database user for the model's queries |
+| `QUERY_TIMEOUT_MS` | 3000 | A slower query is stopped |
+| `QUERY_MAX_ROWS` | 50 | The most rows one query returns |
