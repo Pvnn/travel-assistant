@@ -10,6 +10,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.agents.gateway_model import GatewayModel
 from app.config import settings
 from app.schemas.trip import TripState
+from app.tools.query_data import get_schema, run_query
 from app.tools.search_properties import search_properties
 from app.tools.search_text import search_text
 from app.tools.update_trip_request import (
@@ -70,6 +71,8 @@ travel_agent = Agent(
         save_inferred_fact,
         search_properties,
         search_text,
+        get_schema,
+        run_query,
     ],
     tool_hooks=[hide_database_errors],
 )

@@ -15,6 +15,12 @@ class Settings(BaseSettings):
     postgres_host: str = "127.0.0.1"
     postgres_port: int = 5432
 
+    # The SQL tool logs in as this user, which can only read the hotel tables.
+    readonly_user: str = "travel_readonly"
+    readonly_password: str = ""
+    query_timeout_ms: int = 3000  # a slower query is stopped
+    query_max_rows: int = 50  # the most rows one query returns
+
     litellm_api_key: str = ""
     litellm_base_url: str = ""
     llm_model: str = "anthropic/claude-haiku-4-5-20251001"
@@ -42,6 +48,12 @@ class Settings(BaseSettings):
             host=self.postgres_host,
             port=self.postgres_port,
             database=self.postgres_db,
+        )
+
+    @property
+    def readonly_database_url(self) -> URL:
+        return self.database_url.set(
+            username=self.readonly_user, password=self.readonly_password
         )
 
 
