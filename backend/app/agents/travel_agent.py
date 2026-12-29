@@ -5,9 +5,9 @@ from pathlib import Path
 
 from agno.agent import Agent
 from agno.db.postgres import PostgresDb
-from agno.models.litellm import LiteLLMOpenAI
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.agents.gateway_model import GatewayModel
 from app.config import settings
 from app.schemas.trip import TripState
 from app.tools.search_properties import search_properties
@@ -27,9 +27,9 @@ db_url = settings.database_url
 db = PostgresDb(db_url=db_url)
 
 
-def create_model() -> LiteLLMOpenAI:
+def create_model() -> GatewayModel:
     """The chat model, reached through our LiteLLM gateway."""
-    return LiteLLMOpenAI(
+    return GatewayModel(
         id=settings.llm_model,
         base_url=settings.litellm_base_url,
         api_key=settings.litellm_api_key,
