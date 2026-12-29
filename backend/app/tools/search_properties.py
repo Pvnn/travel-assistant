@@ -1,6 +1,7 @@
 """Tool that searches for places to stay. The model reads the docstring."""
 
 import json
+import math
 
 from agno.run import RunContext
 from sqlalchemy.orm import Session
@@ -18,6 +19,8 @@ from app.services.property_search import (
     towns_with_hotels,
 )
 from app.services.relaxation import (
+    budget_needed,
+    lowest_prices,
     near_misses,
     over_budget_by,
     search_with_relaxation,
@@ -75,21 +78,35 @@ def within_budget(filters: SearchFilters) -> str:
     return f"all rooms together are {check}"
 
 
+def budget_covers(filters: SearchFilters) -> str:
+    if not filters.groups:
+        return ""
+    return " per room" if filters.budget_for == "room" else " for all the rooms"
+
+
 def over_budget(filters: SearchFilters, result: PropertyResult) -> str:
-    covers = ""
-    if filters.groups:
-        covers = " per room" if filters.budget_for == "room" else " for all the rooms"
     return (
         f"OVER the budget of {filters.budget_max:.0f} by "
-        f"{over_budget_by(filters, result)} per night{covers}"
+        f"{over_budget_by(filters, result)} per night{budget_covers(filters)}"
     )
+
+
+def lowest_price(filters: SearchFilters, result: PropertyResult) -> str:
+    """A price and its town. The hotel is left out, as it is far over the budget."""
+    text = (
+        f"{budget_needed(filters, result)} per night{budget_covers(filters)} "
+        f"in {result.destination}"
+    )
+    notes = [disclaimer(filters, result), "demo price" if result.is_synthetic else ""]
+    notes = "; ".join(note for note in notes if note)
+    return f"{text} ({notes})" if notes else text
 
 
 def to_place(filters: SearchFilters, result: PropertyResult, budget_check: str) -> dict:
     """One hotel, as the model sees it."""
     place = result.model_dump(mode="json") | {
         "nights": filters.nights,
-        "price_per_night": round(result.total_price / filters.nights),
+        "price_per_night": math.ceil(result.total_price / filters.nights),
         "budget_check": budget_check,
         "disclaimer": disclaimer(filters, result),
     }
@@ -117,12 +134,15 @@ def nothing_in_budget(session: Session, filters: SearchFilters, no_hotels: str) 
     where = f"in {filters.destination} or within {settings.nearby_km} km of it"
 
     if filters.budget_max is not None:
-        any_price = filters.model_copy(update={"budget_max": None})
-        if search_with_relaxation(session, any_price):
+        lowest = lowest_prices(session, filters)
+        if lowest:
+            prices = ", or ".join(lowest_price(filters, r) for r in lowest)
             return (
                 f"{no_hotels}Nothing {where} is close to the budget of "
                 f"{filters.budget_max:.0f} per night. The price is the only reason. "
-                f"Say that, but name no hotel or price. {advice}, or a higher budget."
+                f"The lowest price for this trip is {prices}. Tell the visitor that "
+                "price, its town and anything in the brackets, but name no hotel. It "
+                f"is also the minimum budget. {advice}, or a higher budget."
             )
         advice += ". The budget is not the reason, so do not suggest a higher one"
 

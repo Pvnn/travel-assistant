@@ -9,6 +9,8 @@ from app.config import settings
 from app.db.models import Destination
 from app.schemas.search import Place, SearchFilters
 from app.services.relaxation import (
+    budget_needed,
+    lowest_prices,
     near_misses,
     over_budget_by,
     search_with_relaxation,
@@ -159,6 +161,47 @@ def test_a_group_near_miss_counts_all_the_rooms(session, places):
     filters = budget_of_1000(guests=4, groups=[2, 2], budget_for="group")
     [result] = near_misses(session, filters)
     assert over_budget_by(filters, result) == 100
+
+
+def lowest(session, filters):
+    """(name, budget needed), after checking that each budget finds something."""
+    found = []
+    for result in lowest_prices(session, filters):
+        budget = budget_needed(filters, result)
+        again = filters.model_copy(update={"budget_max": budget})
+        assert result.name in names(search_with_relaxation(session, again))
+        found.append((result.name, budget))
+    return found
+
+
+def test_lowest_price_in_the_destination(session, places):
+    add_room(session, add_property(session, "A"), price=5000)
+    add_room(session, add_property(session, "B"), price=3000.4)
+    add_room(session, add_property(session, "Near", (), 9001), price=4000)
+    assert lowest(session, budget_of_1000()) == [("B", 3001)]
+
+
+def test_a_lower_price_nearby_is_added(session, places):
+    add_room(session, add_property(session, "Here"), price=5000)
+    add_room(session, add_property(session, "Near", (), 9001), price=3000)
+    assert lowest(session, budget_of_1000()) == [("Here", 5000), ("Near", 3000)]
+
+
+@pytest.mark.parametrize(("budget_for", "budget"), [("room", 3000), ("group", 9600)])
+def test_lowest_budget_per_room_is_not_the_lowest_total(
+    session, places, budget_for, budget
+):
+    """For 8: 2 family rooms cost 9600, 4 doubles 12000 but only 3000 each."""
+    prop = add_property(session, "Big")
+    add_room(session, prop, units=(4, 4), price=3000)
+    add_room(session, prop, units=(4, 4), price=4800, capacity=4, name="Family Room")
+    filters = budget_of_1000(guests=8, groups=[8], budget_for=budget_for)
+    assert lowest(session, filters) == [("Big", budget)]
+
+
+def test_no_lowest_price_when_everything_is_full(session, places):
+    add_room(session, add_property(session, "Full"), units=(0, 0))
+    assert lowest_prices(session, budget_of_1000()) == []
 
 
 def test_property_coordinates_beat_the_destination_centre(session, places):
