@@ -1,0 +1,19 @@
+# Installed for Windows. The image installs its own.
+.venv
+
+# Secrets are passed in when the container starts, never stored in the image.
+.env
+.env.*
+
+# Caches
+**/__pycache__
+.pytest_cache
+.ruff_cache
+
+# Not needed to run the app
+.dockerignore
+Dockerfile
+README.md
+tests
+data
+ingestion

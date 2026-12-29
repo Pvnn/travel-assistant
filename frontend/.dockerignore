@@ -1,0 +1,13 @@
+# Installed for Windows. The image installs its own.
+node_modules
+
+# Built inside the image.
+dist
+
+# Vite reads these during the build, so a local one would change the image.
+.env
+.env.*
+
+# Not needed to build the app
+.dockerignore
+Dockerfile
