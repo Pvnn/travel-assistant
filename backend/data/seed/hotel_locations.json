@@ -10,6 +10,15 @@
     ]
   },
   {
+    "external_id": 5,
+    "name": "The Hamta Huts",
+    "lat": 32.2503,
+    "lng": 77.1774,
+    "sources": [
+      "Added by hand, approximate"
+    ]
+  },
+  {
     "external_id": 18,
     "name": "The Hatu",
     "lat": 31.2527,
@@ -133,12 +142,30 @@
     ]
   },
   {
+    "external_id": 45,
+    "name": "Hotel New Ros Common",
+    "lat": 30.9035,
+    "lng": 76.966,
+    "sources": [
+      "Added by hand, approximate"
+    ]
+  },
+  {
     "external_id": 14,
     "name": "Hotel Peterhof",
     "lat": 31.103307,
     "lng": 77.148844,
     "sources": [
       "https://www.openstreetmap.org/node/1012073418"
+    ]
+  },
+  {
+    "external_id": 58,
+    "name": "Hotel Ros Common",
+    "lat": 30.9051,
+    "lng": 76.9654,
+    "sources": [
+      "Added by hand, approximate"
     ]
   },
   {
@@ -168,6 +195,15 @@
     "lng": 77.1812,
     "sources": [
       "https://www.openstreetmap.org/node/6501430340"
+    ]
+  },
+  {
+    "external_id": 4,
+    "name": "The Orchard Huts",
+    "lat": 32.2509,
+    "lng": 77.1784,
+    "sources": [
+      "Added by hand, approximate"
     ]
   },
   {

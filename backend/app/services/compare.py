@@ -21,6 +21,13 @@ def label(place: Place) -> str:
     return f"{place.name}, {place.district}"
 
 
+def start(result: PropertyResult) -> str:
+    """Said with each distance that is not from the hotel itself."""
+    if result.distance_to == "hotel":
+        return ""
+    return f" from the centre of {result.destination}, not from the hotel"
+
+
 def compare(results: list[PropertyResult], sights: list[Place]) -> list[dict]:
     """For each result: km to each sight, and what it is best at.
 
@@ -48,5 +55,9 @@ def compare(results: list[PropertyResult], sights: list[Place]) -> list[dict]:
             give("nearest to all their places together", total)
 
     return [
-        {"km_to_places": k, "stands_out": titles} for k, titles in zip(km, stands_out)
+        {
+            "km_to_places": {sight: f"{d} km{start(r)}" for sight, d in k.items()},
+            "stands_out": titles,
+        }
+        for r, k, titles in zip(results, km, stands_out)
     ]
