@@ -75,7 +75,8 @@ def place_found(name="Hut"):
         property_id=1,
         name=name,
         destination="Manali",
-        distance_km=33,
+        distance_km=33.456,
+        town_km=34,
         type="hut",
         price_band=None,
         room_name="Double",
@@ -102,6 +103,8 @@ def test_results_carry_a_disclaimer_about_the_original_request(searched):
     assert place["name"] == "Hut"
     assert (place["nights"], place["price_per_night"]) == (2, 3000)
     assert "searched_near" not in place
+    assert (place["distance_km"], place["distance_to"]) == (33.5, "hotel")
+    assert "town_km" not in place
     assert place["facilities"] == ["Kitchenette"]
     assert place["phones"] == ["01902-000000"]
     assert place["budget_check"] == "within budget of 3000 per night"

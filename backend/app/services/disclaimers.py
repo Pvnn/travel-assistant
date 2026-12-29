@@ -16,6 +16,7 @@ def disclaimer(asked: SearchFilters, result: PropertyResult) -> str:
         parts.append(
             f"nearby: {result.destination}, about {result.distance_km:.0f} km "
             f"from {asked.destination} in a straight line"
+            + (" to the town centre" if result.distance_to == "town centre" else "")
         )
     # "no" is a fact from the hotel's page. "unknown" means the page never said.
     for status, label in (("no", "missing"), ("unknown", "not confirmed")):

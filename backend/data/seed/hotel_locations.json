@@ -1,0 +1,201 @@
+[
+  {
+    "external_id": 27,
+    "name": "The Club House",
+    "lat": 32.236576,
+    "lng": 76.324326,
+    "sources": [
+      "https://www.tripadvisor.in/Hotel_Review-g1092107-d1213894-Reviews-The_Club_House_HPTDC-McLeod_Ganj_Dharamsala_Kangra_District_Himachal_Pradesh.html",
+      "https://www.mapquest.com/in/himachal-pradesh/the-club-house-hptdc-522858671"
+    ]
+  },
+  {
+    "external_id": 18,
+    "name": "The Hatu",
+    "lat": 31.2527,
+    "lng": 77.462075,
+    "sources": [
+      "https://www.openstreetmap.org/node/523066128"
+    ]
+  },
+  {
+    "external_id": 79,
+    "name": "Himachal Bhawan",
+    "lat": 30.719476,
+    "lng": 76.80964,
+    "sources": [
+      "https://www.openstreetmap.org/node/5994623431"
+    ]
+  },
+  {
+    "external_id": 15,
+    "name": "Hotel Apple Blossom",
+    "lat": 31.08687,
+    "lng": 77.303284,
+    "sources": [
+      "https://www.trivago.in/kufri-567552/hotel/the-apple-blossom-4468598",
+      "https://www.tripadvisor.in/Hotel_Review-g304552-d1018387-Reviews-The_Apple_Blossom-Shimla_Shimla_District_Himachal_Pradesh.html"
+    ]
+  },
+  {
+    "external_id": 25,
+    "name": "Hotel Bhagsu",
+    "lat": 32.235314,
+    "lng": 76.325187,
+    "sources": [
+      "https://www.openstreetmap.org/node/994331169"
+    ]
+  },
+  {
+    "external_id": 21,
+    "name": "Hotel Devdar",
+    "lat": 32.548927,
+    "lng": 76.059275,
+    "sources": [
+      "https://www.openstreetmap.org/node/1888532153"
+    ]
+  },
+  {
+    "external_id": 53,
+    "name": "Hotel Dhauladhar",
+    "lat": 32.219448,
+    "lng": 76.317918,
+    "sources": [
+      "https://yappe.in/himachal-pradesh/dharamshala/hotel-dhauladhar-hptdc/938272",
+      "https://www.justdial.com/Dharamshala/Dhauladhar-Hotel-Kotwali-Bazar-Main-market-Hpbose-Dharamshala/9999P1892-1892-101005104854-L7N5_BZDET"
+    ]
+  },
+  {
+    "external_id": 50,
+    "name": "Hotel Geetanjali",
+    "lat": 32.538854,
+    "lng": 75.968179,
+    "sources": [
+      "https://yappe.in/himachal-pradesh/dalhousie/hotel-geetanjali-dalhousie/98098",
+      "https://www.mapquest.com/in/hotel-geetanjali-523838520"
+    ]
+  },
+  {
+    "external_id": 7,
+    "name": "Hotel Golf Glade",
+    "lat": 31.184584,
+    "lng": 77.18125,
+    "sources": [
+      "https://www.tripadvisor.in/Hotel_Review-g1156035-d1155660-Reviews-Golf_Glade_Hotel-Naldehra_Shimla_District_Himachal_Pradesh.html",
+      "https://hotel-golf-glade-naldehra.hotelsgds.com/"
+    ]
+  },
+  {
+    "external_id": 23,
+    "name": "Hotel Holiday Home",
+    "lat": 31.100121,
+    "lng": 77.173576,
+    "sources": [
+      "https://www.trivago.com/en-US/oar/hotel-hptdc-holiday-home-shimla?search=100-4542190",
+      "https://www.mapquest.com/in/hptdc-hotel-holiday-home-528556851"
+    ]
+  },
+  {
+    "external_id": 55,
+    "name": "Hotel Kunal",
+    "lat": 32.214832,
+    "lng": 76.318346,
+    "sources": [
+      "https://www.openstreetmap.org/node/2503968965"
+    ]
+  },
+  {
+    "external_id": 62,
+    "name": "Hotel Kunzam",
+    "lat": 32.245393,
+    "lng": 77.189946,
+    "sources": [
+      "https://www.openstreetmap.org/node/2380691315"
+    ]
+  },
+  {
+    "external_id": 51,
+    "name": "Hotel Manimahesh",
+    "lat": 32.538699,
+    "lng": 75.963989,
+    "sources": [
+      "https://yappe.in/himachal-pradesh/dalhousie/hotel-manimahesh-dalhousie/98099",
+      "https://www.justdial.com/Dalhousie/The-Manimahesh-Near-Main-Bus-Stand/9999P1899-1899-100220152523-A8J1_BZDET"
+    ]
+  },
+  {
+    "external_id": 66,
+    "name": "Hotel Neugal",
+    "lat": 32.125796,
+    "lng": 76.53203,
+    "sources": [
+      "https://www.openstreetmap.org/node/5117312277"
+    ]
+  },
+  {
+    "external_id": 14,
+    "name": "Hotel Peterhof",
+    "lat": 31.103307,
+    "lng": 77.148844,
+    "sources": [
+      "https://www.openstreetmap.org/node/1012073418"
+    ]
+  },
+  {
+    "external_id": 74,
+    "name": "Hotel Willy's Park",
+    "lat": 31.102028,
+    "lng": 77.149718,
+    "sources": [
+      "https://yappe.in/himachal-pradesh/shimla/circuit-house-willy-park/135814",
+      "https://www.agoda.com/hotel-willy-s-park/hotel/shimla-in.html"
+    ]
+  },
+  {
+    "external_id": 3,
+    "name": "The Log Huts",
+    "lat": 32.251961,
+    "lng": 77.181297,
+    "sources": [
+      "https://www.trivago.com/en-US/oar/hotel-hptdc-log-huts-manali?search=100-4488700",
+      "https://hotel-log-huts-hamta-cottages-manali.hotelsgds.com/"
+    ]
+  },
+  {
+    "external_id": 78,
+    "name": "Naldehra Cottages",
+    "lat": 31.184744,
+    "lng": 77.1812,
+    "sources": [
+      "https://www.openstreetmap.org/node/6501430340"
+    ]
+  },
+  {
+    "external_id": 13,
+    "name": "The Palace",
+    "lat": 30.973711,
+    "lng": 77.199031,
+    "sources": [
+      "https://www.openstreetmap.org/node/4561240965"
+    ]
+  },
+  {
+    "external_id": 16,
+    "name": "The Pinewood",
+    "lat": 30.890963,
+    "lng": 77.073973,
+    "sources": [
+      "https://the-pinewood-hptdc-barog-himachal-pradesh.hotelsgds.com/contact-us/",
+      "https://www.tripadvisor.in/Hotel_Review-g1463406-d1585804-Reviews-The_Pinewood_HPTDC-Barog_Solan_District_Himachal_Pradesh.html"
+    ]
+  },
+  {
+    "external_id": 19,
+    "name": "The Tea Bud",
+    "lat": 32.117162,
+    "lng": 76.538514,
+    "sources": [
+      "https://www.openstreetmap.org/node/2841422647"
+    ]
+  }
+]
