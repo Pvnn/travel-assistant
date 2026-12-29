@@ -5,6 +5,7 @@ Run from backend/:
 """
 
 from collections import defaultdict
+import math
 import sys
 
 from sqlalchemy import Select, func, literal, select
@@ -149,7 +150,8 @@ def cheapest_stay(filters: SearchFilters, rows: list, largest: int) -> dict | No
             RoomPick(
                 name=row.room_name,
                 count=count,
-                price_per_night=round(row.total_price / filters.nights),
+                # Rounded up, so a budget of this much always covers the room.
+                price_per_night=math.ceil(row.total_price / filters.nights),
             )
             for row, count in picked
         ],

@@ -34,6 +34,16 @@ def areas(filters: SearchFilters) -> list[SearchFilters]:
     return [nearby] if filters.origin else [filters, nearby]
 
 
+def search_area(session: Session, area: SearchFilters) -> list[PropertyResult]:
+    """Exact matches in one area, or else those that lack one must-have."""
+    results = search_properties(session, area)
+    if not results:
+        # A property found here lacks exactly one amenity, so it cannot appear twice.
+        for key in dict.fromkeys(area.must_have):
+            results += search_properties(session, without_must_have(area, key))
+    return results
+
+
 def search_with_relaxation(
     session: Session, filters: SearchFilters
 ) -> list[PropertyResult]:
@@ -47,25 +57,21 @@ def search_with_relaxation(
     it only affects the order. For hotels just over the budget, see near_misses.
     """
     for area in areas(filters):
-        results = search_properties(session, area)
-        if results:
-            return results
-
-        # A property found here lacks exactly one amenity, so it cannot appear twice.
-        for key in dict.fromkeys(area.must_have):
-            results += search_properties(session, without_must_have(area, key))
+        results = search_area(session, area)
         if results:
             return results
     return []
 
 
-def over_budget_by(filters: SearchFilters, result: PropertyResult) -> int:
-    """Rupees per night over the budget, for the dearest room or for all of them."""
+def budget_needed(filters: SearchFilters, result: PropertyResult) -> int:
+    """The nightly budget that covers this result: its dearest room, or all rooms."""
     if filters.budget_for == "group":
-        per_night = result.total_price / filters.nights
-    else:
-        per_night = max(room.price_per_night for room in result.rooms)
-    return math.ceil(per_night - filters.budget_max)
+        return math.ceil(result.total_price / filters.nights)
+    return max(room.price_per_night for room in result.rooms)
+
+
+def over_budget_by(filters: SearchFilters, result: PropertyResult) -> int:
+    return math.ceil(budget_needed(filters, result) - filters.budget_max)
 
 
 def near_misses(session: Session, filters: SearchFilters) -> list[PropertyResult]:
@@ -84,6 +90,28 @@ def near_misses(session: Session, filters: SearchFilters) -> list[PropertyResult
             results.sort(key=lambda result: over_budget_by(filters, result))
             return results[: settings.max_near_misses]
     return []
+
+
+def lowest_prices(session: Session, filters: SearchFilters) -> list[PropertyResult]:
+    """What needs the smallest budget: in the destination, then nearby if lower still.
+
+    Empty if nothing is free at any price. Searching again with budget_needed as the
+    budget always finds something.
+    """
+    found = []
+    budget = None
+    for area in areas(filters):
+        lowest = None
+        # Each search picks the lowest total, which may use a few dear rooms. Going
+        # on below its budget also finds more rooms that each cost less.
+        while results := search_area(
+            session, area.model_copy(update={"budget_max": budget})
+        ):
+            lowest = min(results, key=lambda r: budget_needed(filters, r))
+            budget = budget_needed(filters, lowest) - 1
+        if lowest is not None:
+            found.append(lowest)
+    return found
 
 
 def main() -> None:

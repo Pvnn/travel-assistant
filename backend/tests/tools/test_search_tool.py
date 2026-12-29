@@ -31,17 +31,15 @@ def context(**changes):
 @pytest.fixture
 def searched(monkeypatch):
     """Replace the search. Holds the filters it got and the results to give."""
-    calls = {"filters": None, "results": [], "at_any_price": [], "near_misses": []}
+    calls = {"filters": None, "results": [], "lowest": [], "near_misses": []}
 
     def fake(session, filters):
-        if calls["filters"] is None:
-            calls["filters"] = filters
-            return calls["results"]
-        assert filters.budget_max is None  # the second search leaves out the budget
-        return calls["at_any_price"]
+        calls["filters"] = filters
+        return calls["results"]
 
     monkeypatch.setattr(tool, "search_with_relaxation", fake)
     monkeypatch.setattr(tool, "near_misses", lambda *args: calls["near_misses"])
+    monkeypatch.setattr(tool, "lowest_prices", lambda *args: calls["lowest"])
     monkeypatch.setattr(tool, "has_hotels", lambda session, name: True)
     monkeypatch.setattr(tool, "largest_room", lambda session: 4)
     monkeypatch.setattr(tool, "is_known_destination", lambda session, name: True)
@@ -181,7 +179,7 @@ def test_no_hotels_in_a_town_is_not_called_full(searched, monkeypatch):
     assert reply.startswith("We have no hotels in Kullu itself, on any dates.")
     assert "Suggest a different destination." in reply  # and not other dates
 
-    searched.update(filters=None, results=[place_found()])
+    searched["results"] = [place_found()]
     note, places = tool.search_properties(context()).split("\n")
     assert note.startswith("We have no hotels in Kullu itself")
     assert json.loads(places)[0]["name"] == "Hut"
@@ -205,16 +203,25 @@ def test_near_misses_say_how_far_over_budget_they_are(searched, trip, check):
     assert place["budget_check"] == check
 
 
-def test_a_far_dearer_hotel_is_not_named(searched):
-    searched["at_any_price"] = [place_found()]
-    reply = tool.search_properties(context(budget_max=1000))
+@pytest.mark.parametrize(
+    ("trip", "price"),
+    [
+        ({}, "3000 per night in Manali"),
+        ({"groups": [1, 1], "budget_for": "room"}, "3000 per night per room in"),
+        ({"groups": [1, 1], "budget_for": "group"}, "3000 per night for all the rooms"),
+    ],
+)
+def test_the_lowest_price_is_given_without_the_hotel(searched, trip, price):
+    searched["lowest"] = [place_found()]
+    reply = tool.search_properties(context(budget_max=1000, **trip))
     assert "close to the budget of 1000" in reply
-    assert "Hut" not in reply and "3000" not in reply
+    assert f"The lowest price for this trip is {price}" in reply
+    assert "not confirmed: quiet; demo price" in reply
+    assert "Hut" not in reply
 
 
 def test_a_higher_budget_is_suggested_only_if_it_would_help(searched):
     assert "budget is not the reason" in tool.search_properties(context())
-    searched["filters"] = None
     assert "budget" not in tool.search_properties(context(budget_max=None))
 
 
