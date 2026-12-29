@@ -6,6 +6,7 @@ from app.agents.travel_agent import travel_agent
 from app.config import settings
 from app.hide_errors import hide_errors
 from app.public_api import PublicApiOnly
+from app.tracing import start_tracing
 
 app = FastAPI(title="Travel Assistant")
 
@@ -31,3 +32,5 @@ agent_os = AgentOS(
 )
 
 app = agent_os.get_app()
+
+start_tracing()

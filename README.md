@@ -106,6 +106,18 @@ The tests do not call the model. After changing the prompt or a tool, try a few 
 
 To run the code checks on every commit, run `uv run pre-commit install` once.
 
+## Tracing
+
+Optional. With a [Netra](https://docs.getnetra.ai) key, each chat reply is sent to Netra as one trace: the message, every model call with its tokens, every tool call and the reply. Traces from one chat share its session ID.
+
+1. In Netra, create a key under Settings, Project, API Keys.
+2. Set `NETRA_API_KEY` in `.env`. EU accounts also change `NETRA_OTLP_ENDPOINT`.
+3. Restart the backend. With Docker, run `docker compose up -d` again.
+
+Without a key, nothing is sent. Traces include what visitors type. Tests never send any.
+
+FastAPI stays at 0.141.1 because newer versions need a newer OpenTelemetry than the Netra SDK allows.
+
 ## How it works
 
 1. The agent saves what the visitor says as a trip: destination, dates, guests, needs and budget.
@@ -153,5 +165,6 @@ These are optional in `.env`. The defaults are in `backend/app/config.py`.
 | `TEXT_RESULTS` | 3 | How many pieces of text a question gets back |
 | `HISTORY_RUNS` | 5 | How many past turns the agent is shown |
 | `READONLY_USER` | `travel_readonly` | The database user for the model's queries |
+| `NETRA_ENV` | `development` | The environment name shown on each trace |
 | `QUERY_TIMEOUT_MS` | 3000 | A slower query is stopped |
 | `QUERY_MAX_ROWS` | 50 | The most rows one query returns |

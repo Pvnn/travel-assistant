@@ -27,3 +27,6 @@ backend/data/raw/*
 research/
 # Frontend
 node_modules/
+
+# Netra skills, installed with: npx skills add KeyValueSoftwareSystems/netra-skills
+.claude/skills/netra-*/

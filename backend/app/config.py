@@ -38,6 +38,11 @@ class Settings(BaseSettings):
     geocoder_url: str = "https://nominatim.openstreetmap.org/search"
     geocoder_user_agent: str = "hotel-search-demo/1.0"  # they require one
 
+    # Tracing with Netra. No key means no tracing.
+    netra_api_key: str = ""
+    netra_otlp_endpoint: str = "https://api.getnetra.ai/telemetry"  # US region
+    netra_env: str = "development"
+
     cors_origins: str = "http://localhost:5173"  # comma-separated
 
     @property
