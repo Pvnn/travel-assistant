@@ -115,6 +115,7 @@ To run the code checks on every commit, run `uv run pre-commit install` once.
 5. Each result says how it falls short, such as `not confirmed: heater`. Code writes this, not the model.
 6. Questions about hotels, policies and places are answered from the scraped text.
 7. For other questions, such as which town has the most hotels, the model writes its own `SELECT`. It runs as the read-only user, with a time limit and a row limit, so it cannot change data or read chats.
+8. If they name places they want to see, each hotel shows its straight-line distance to them. Code works out which hotel is cheapest, has the most facilities or is nearest. We have no ratings, so it never gives a score.
 
 ```
 backend/
@@ -148,6 +149,7 @@ These are optional in `.env`. The defaults are in `backend/app/config.py`.
 | `MAX_NEAR_MISSES` | 3 | The most over-budget hotels shown |
 | `GEOCODER_USER_AGENT` | `hotel-search-demo/1.0` | How we identify ourselves to OpenStreetMap |
 | `MAX_PLACES` | 5 | The most hotels one search shows |
+| `MAX_SIGHTS` | 5 | The most places to see that one trip can hold |
 | `TEXT_RESULTS` | 3 | How many pieces of text a question gets back |
 | `HISTORY_RUNS` | 5 | How many past turns the agent is shown |
 | `READONLY_USER` | `travel_readonly` | The database user for the model's queries |

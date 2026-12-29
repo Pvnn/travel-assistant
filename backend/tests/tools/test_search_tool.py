@@ -8,6 +8,7 @@ import pytest
 
 from app.config import settings
 from app.schemas.search import Place, PropertyResult, RoomPick
+from app.services.geocoding import MapDown
 from app.tools import search_properties as tool
 from app.tools.update_trip_request import update_trip_request
 
@@ -166,6 +167,35 @@ def test_an_unknown_place_is_looked_up_on_the_map(searched, monkeypatch):
     assert searched["filters"].destination == "Kasol"
     assert searched["filters"].origin == kasol
     assert place["searched_near"] == "Kasol, Kullu"
+
+
+def test_hotels_are_measured_to_the_places_they_want_to_see(searched, monkeypatch):
+    here = Place(name="Kullu", district="Kullu", lat=31.96, lng=77.11)
+    sight = Place(name="Solang", district="Kullu", lat=32.3, lng=77.1)
+    monkeypatch.setattr(
+        tool, "town_centre", lambda session, name: here if name == "Kullu" else None
+    )
+    monkeypatch.setattr(
+        tool, "find_sight", lambda name, near: sight if name == "Solang" else None
+    )
+    searched["results"] = [place_found()]
+    reply = tool.search_properties(context(places_to_see=["Solang", "Taj Mahal"]))
+    note, places = reply.split("\n", 1)
+    assert "not measured: Taj Mahal" in note
+    [place] = json.loads(places)
+    assert list(place["km_to_places"]) == ["Solang, Kullu"]
+    assert "lat" not in place
+
+
+def test_a_map_that_is_down_does_not_stop_the_search(searched, monkeypatch):
+    def down(name, near):
+        raise MapDown
+
+    monkeypatch.setattr(tool, "find_sight", down)
+    monkeypatch.setattr(tool, "town_centre", lambda session, name: None)
+    searched["results"] = [place_found()]
+    reply = tool.search_properties(context(places_to_see=["Solang"]))
+    assert "map is not answering" in reply and "Hut" in reply
 
 
 def test_a_place_not_on_the_map_is_not_called_unavailable(searched, monkeypatch):

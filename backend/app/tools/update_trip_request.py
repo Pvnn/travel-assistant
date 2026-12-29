@@ -30,6 +30,7 @@ def update_trip_request(
     budget_for: Literal["room", "group"] | None = None,
     add_must_have: list[AmenityKey] | None = None,
     add_nice_to_have: list[str] | None = None,
+    add_places: list[str] | None = None,
     remove: list[str] | None = None,
     clear: list[str] | None = None,
 ) -> str:
@@ -54,7 +55,10 @@ def update_trip_request(
         add_must_have: Needs we can search by. Only the listed names are accepted.
         add_nice_to_have: Wishes, such as "quiet", and any need that is not a listed
             must-have, such as "pet_friendly". Use the listed names where one fits.
-        remove: Needs or wishes to drop.
+        add_places: Sights or towns they plan to visit, not where they want to stay.
+            Use the name a map would have, such as "HPCA Stadium" for "the
+            cricket stadium" in Dharamshala.
+        remove: Needs, wishes or places to drop.
         clear: Fields to empty, such as "budget_max".
     """
     changes = {
@@ -74,6 +78,7 @@ def update_trip_request(
             add_nice_to_have or [],
             remove or [],
             clear or [],
+            add_places,
         )
     except ValueError as error:
         return f"Not saved: {error}"

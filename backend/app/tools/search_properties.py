@@ -8,14 +8,16 @@ from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.db.session import SessionLocal
-from app.schemas.search import PropertyResult, SearchFilters
+from app.schemas.search import Place, PropertyResult, SearchFilters
 from app.schemas.trip import Trip, TripState
+from app.services.compare import compare
 from app.services.disclaimers import disclaimer
-from app.services.geocoding import find_place
+from app.services.geocoding import MapDown, find_place, find_sight
 from app.services.property_search import (
     has_hotels,
     is_known_destination,
     largest_room,
+    town_centre,
     towns_with_hotels,
 )
 from app.services.relaxation import (
@@ -104,7 +106,7 @@ def lowest_price(filters: SearchFilters, result: PropertyResult) -> str:
 
 def to_place(filters: SearchFilters, result: PropertyResult, budget_check: str) -> dict:
     """One hotel, as the model sees it."""
-    place = result.model_dump(mode="json", exclude={"town_km"}) | {
+    place = result.model_dump(mode="json", exclude={"town_km", "lat", "lng"}) | {
         "distance_km": round(result.distance_km, 1),
         "nights": filters.nights,
         "price_per_night": math.ceil(result.total_price / filters.nights),
@@ -116,11 +118,44 @@ def to_place(filters: SearchFilters, result: PropertyResult, budget_check: str) 
     return place
 
 
-def nothing_in_budget(session: Session, filters: SearchFilters, no_hotels: str) -> str:
+def find_sights(
+    session: Session, filters: SearchFilters, names: list[str]
+) -> tuple[list[Place], str]:
+    """Where the places they want to see are, and what to say about the others."""
+    near = filters.origin or town_centre(session, filters.destination)
+    found, lost = [], []
+    for name in names:
+        try:
+            # Ours first: the map often finds a road or a hostel for a town's name.
+            place = town_centre(session, name) or find_sight(name, near)
+        except MapDown:
+            return found, (
+                "The map is not answering, so some places were not measured. Tell the "
+                "visitor, and never say those places were not found.\n"
+            )
+        if place is None:
+            lost.append(name)
+        elif place not in found:
+            found.append(place)
+    if not lost:
+        return found, ""
+    return found, (
+        f"Not found on the map near {near.name}, so not measured: {', '.join(lost)}. "
+        "If you know its official name, replace it with that and search once more. "
+        "Otherwise tell the visitor.\n"
+    )
+
+
+def nothing_in_budget(
+    session: Session, filters: SearchFilters, no_hotels: str, sights: list[Place]
+) -> str:
     """The reply when the search finds nothing: near misses, or the true reason."""
     misses = near_misses(session, filters)
     if misses:
-        places = [to_place(filters, r, over_budget(filters, r)) for r in misses]
+        places = [
+            to_place(filters, r, over_budget(filters, r)) | extra
+            for r, extra in zip(misses, compare(misses, sights))
+        ]
         return (
             f"{no_hotels}Nothing fits the budget. These are a little over it and meet "
             "every other need. For each, say it is over budget and by how much. Then "
@@ -178,6 +213,13 @@ def search_properties(run_context: RunContext) -> str:
     - `distance_km` is a straight line from the centre of the place searched for to
       this hotel. If `distance_to` is "town centre", we do not know where the hotel
       is, so it is only to the centre of its town.
+    - `km_to_places` is a straight line from the hotel to each place they want to see.
+      The name is what we found on the map. If it is clearly not the place they
+      meant, ask them.
+    - `stands_out` is what this hotel is best at among those listed here. It is
+      already worked out: never decide yourself which is cheapest or nearest. If it
+      says "tied", say they are equal and name no winner.
+    - `facility_count` is how many of our 12 main facilities it has.
     - `facilities` is the hotel's own list. Use it to say what a hotel has or how
       hotels differ. Anything not on it is "not listed", never a no. If it is empty,
       we have no list for that hotel.
@@ -221,12 +263,15 @@ def search_properties(run_context: RunContext) -> str:
                 'Tell the visitor that, without "on those dates": other dates will not '
                 "change it. Never call it full or unavailable.\n"
             )
-        results = search_with_relaxation(session, filters)
+        sights, lost = find_sights(session, filters, state.trip.places_to_see)
+        notes = no_hotels + lost
+        results = search_with_relaxation(session, filters)[: settings.max_places]
         if not results:
-            return nothing_in_budget(session, filters, no_hotels)
+            return nothing_in_budget(session, filters, notes, sights)
 
     budget_check = within_budget(filters)
     places = [
-        to_place(filters, r, budget_check) for r in results[: settings.max_places]
+        to_place(filters, r, budget_check) | extra
+        for r, extra in zip(results, compare(results, sights))
     ]
-    return no_hotels + json.dumps(places)
+    return notes + json.dumps(places)
