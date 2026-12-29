@@ -3,7 +3,6 @@ from datetime import date, timedelta
 import logging
 from pathlib import Path
 
-from agno.agent import Agent
 from agno.db.postgres import PostgresDb
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -19,6 +18,7 @@ from app.tools.update_trip_request import (
     save_stated_fact,
     update_trip_request,
 )
+from app.tracing import TracedAgent
 
 logger = logging.getLogger(__name__)
 
@@ -54,7 +54,7 @@ def hide_database_errors(func: Callable, args: dict) -> str:
         return "This did not work. Tell the visitor to try again in a moment."
 
 
-travel_agent = Agent(
+travel_agent = TracedAgent(
     name="Travel Assistant",
     model=create_model(),
     db=db,
