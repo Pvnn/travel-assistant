@@ -5,6 +5,8 @@ const LABELS = {
   save_inferred_fact: ["Noting that", "Noted that"],
   search_properties: ["Searching for stays", "Searched for stays"],
   search_text: ["Looking that up", "Looked that up"],
+  get_schema: ["Checking our records", "Checked our records"],
+  run_query: ["Checking our records", "Checked our records"],
 };
 
 function Tick() {
