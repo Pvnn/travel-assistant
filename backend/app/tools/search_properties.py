@@ -214,6 +214,7 @@ def search_properties(run_context: RunContext) -> str:
       this hotel. If `distance_to` is "town centre", we do not know where the hotel
       is, so it is only to the centre of its town.
     - `km_to_places` is a straight line from the hotel to each place they want to see.
+      If it says "from the centre of" a town, always say that too.
       The name is what we found on the map. If it is clearly not the place they
       meant, ask them.
     - `stands_out` is what this hotel is best at among those listed here. It is

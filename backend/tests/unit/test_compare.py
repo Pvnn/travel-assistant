@@ -63,6 +63,9 @@ def test_nearest_to_all_places_together():
 def test_a_hotel_we_cannot_place_is_never_called_nearest():
     results = [hotel(1, 1, 32.1, "town centre"), hotel(2, 0, 31.95)]
     [first, second] = compare(results, [NORTH])
-    assert first["km_to_places"] == {"North, Kullu": 0}
+    assert first["km_to_places"] == {
+        "North, Kullu": "0.0 km from the centre of Kullu, not from the hotel"
+    }
+    assert second["km_to_places"] == {"North, Kullu": "16.7 km"}
     assert first["stands_out"] == ["cheapest", "most facilities"]
     assert second["stands_out"] == ["nearest to North, Kullu"]
