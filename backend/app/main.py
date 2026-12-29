@@ -4,11 +4,14 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.agents.travel_agent import travel_agent
 from app.config import settings
+from app.hide_errors import hide_errors
 from app.public_api import PublicApiOnly
 
 app = FastAPI(title="Travel Assistant")
 
 origins = [origin.strip() for origin in settings.cors_origins.split(",")]
+
+app.middleware("http")(hide_errors)
 
 # Added before CORS, so blocked requests still get CORS headers.
 app.add_middleware(PublicApiOnly)

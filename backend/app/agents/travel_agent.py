@@ -1,9 +1,12 @@
+from collections.abc import Callable
 from datetime import date, timedelta
+import logging
 from pathlib import Path
 
 from agno.agent import Agent
 from agno.db.postgres import PostgresDb
 from agno.models.litellm import LiteLLMOpenAI
+from sqlalchemy.exc import SQLAlchemyError
 
 from app.config import settings
 from app.schemas.trip import TripState
@@ -14,6 +17,8 @@ from app.tools.update_trip_request import (
     save_stated_fact,
     update_trip_request,
 )
+
+logger = logging.getLogger(__name__)
 
 PROMPT = Path(__file__).parent / "prompts" / "travel_agent.md"
 
@@ -38,6 +43,15 @@ def build_instructions() -> str:
     return f"{PROMPT.read_text()}\n## Calendar, starting today\n\n{calendar}\n"
 
 
+def hide_database_errors(func: Callable, args: dict) -> str:
+    """Runs around every tool. A failed query must not show the model our SQL."""
+    try:
+        return func(**args)
+    except SQLAlchemyError:
+        logger.exception("A tool could not use the database")
+        return "This did not work. Tell the visitor to try again in a moment."
+
+
 travel_agent = Agent(
     name="Travel Assistant",
     model=create_model(),
@@ -57,6 +71,7 @@ travel_agent = Agent(
         search_properties,
         search_text,
     ],
+    tool_hooks=[hide_database_errors],
 )
 
 # running this file directly will print a sample response from the agent
