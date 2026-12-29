@@ -83,6 +83,9 @@ def place_found(name="Hut"):
         total_price=6000,
         is_synthetic=True,
         amenities={"parking": "yes", "quiet": "unknown"},
+        facilities=["Kitchenette"],
+        phones=["01902-000000"],
+        email="hut@example.com",
     )
 
 
@@ -99,6 +102,8 @@ def test_results_carry_a_disclaimer_about_the_original_request(searched):
     assert place["name"] == "Hut"
     assert (place["nights"], place["price_per_night"]) == (2, 3000)
     assert "searched_near" not in place
+    assert place["facilities"] == ["Kitchenette"]
+    assert place["phones"] == ["01902-000000"]
     assert place["budget_check"] == "within budget of 3000 per night"
     assert "nearby: Manali" in place["disclaimer"]
     assert "not confirmed: quiet" in place["disclaimer"]
@@ -201,6 +206,7 @@ def test_near_misses_say_how_far_over_budget_they_are(searched, trip, check):
     assert reply.startswith("Nothing fits the budget")
     [place] = json.loads(places)
     assert place["budget_check"] == check
+    assert place["facilities"] == ["Kitchenette"]
 
 
 @pytest.mark.parametrize(
@@ -218,6 +224,7 @@ def test_the_lowest_price_is_given_without_the_hotel(searched, trip, price):
     assert f"The lowest price for this trip is {price}" in reply
     assert "not confirmed: quiet; demo price" in reply
     assert "Hut" not in reply
+    assert "Kitchenette" not in reply and "hut@example.com" not in reply
 
 
 def test_a_higher_budget_is_suggested_only_if_it_would_help(searched):
