@@ -42,8 +42,9 @@ def build_query(filters: SearchFilters) -> Select:
     """One row for every room type that can be booked for the whole stay.
 
     Columns, with these labels:
-        property_id, name, destination, distance_km, type, price_band, room_name,
-        capacity, units_free, total_price, is_synthetic
+        property_id, name, destination, distance_km, type, price_band,
+        facilities, phones, email, room_name, capacity, units_free, total_price,
+        is_synthetic
 
     A room counts only if:
       - its property is in filters.destination (ignore upper and lower case),
@@ -69,6 +70,9 @@ def build_query(filters: SearchFilters) -> Select:
             distance.label("distance_km"),
             Property.type,
             Property.price_band,
+            Property.raw_facilities.label("facilities"),
+            Property.phones,
+            Property.email,
             RoomType.name.label("room_name"),
             RoomType.capacity,
             # Rooms free on every night, so all of them can be booked together.

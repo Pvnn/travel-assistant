@@ -123,8 +123,8 @@ def nothing_in_budget(session: Session, filters: SearchFilters, no_hotels: str) 
         return (
             f"{no_hotels}Nothing fits the budget. These are a little over it and meet "
             "every other need. For each, say it is over budget and by how much. Then "
-            "ask if they want to raise the budget. Do not save a new one until they "
-            f"agree.\n{json.dumps(places)}"
+            "ask if they want to raise the budget so you can search again. Do not save "
+            f"a new one until they agree.\n{json.dumps(places)}"
         )
 
     # Other dates cannot help in a town where we have no hotels.
@@ -174,6 +174,11 @@ def search_properties(run_context: RunContext) -> str:
       yourself.
     - `disclaimer` says how the place falls short of the request. Always tell the
       visitor about it. It is empty for an exact match.
+    - `facilities` is the hotel's own list. Use it to say what a hotel has or how
+      hotels differ. Anything not on it is "not listed", never a no. If it is empty,
+      we have no list for that hotel.
+    - `phones` and `email` are the hotel's own. Give them only when the visitor asks
+      to book or contact the hotel. Do not offer them.
     - `is_synthetic` true means the price and availability are demo data.
     - `searched_near`, if there, is the place we found on the map. If it is clearly
       not the one the visitor meant, ask them.

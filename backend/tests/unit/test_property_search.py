@@ -142,6 +142,19 @@ def test_budget_for_each_room_or_for_the_group(session):
     assert result.room_name == "4 × Double"
 
 
+def test_results_carry_the_hotels_own_details(session):
+    prop = add_property(session, "Open")
+    prop.raw_facilities = ["Open Air Café"]
+    prop.phones = ["01902-000000"]
+    prop.email = "open@example.com"
+    add_room(session, prop)
+    add_room(session, add_property(session, "Unlisted"), price=2000)
+    listed, unlisted = search(session)
+    assert listed.facilities == ["Open Air Café"]
+    assert (listed.phones, listed.email) == (["01902-000000"], "open@example.com")
+    assert (unlisted.facilities, unlisted.phones, unlisted.email) == ([], [], None)
+
+
 def test_a_full_town_still_has_hotels(session):
     assert not has_hotels(session, "testville")
     add_room(session, add_property(session, "Full"), units=(0, 0))

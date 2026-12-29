@@ -63,3 +63,6 @@ class PropertyResult(BaseModel):
     total_price: Decimal  # all the rooms, for the whole stay
     is_synthetic: bool  # true means demo prices
     amenities: dict[str, Literal["yes", "no", "unknown"]]  # only those asked for
+    facilities: list[str] = []  # the hotel's own list, in its own words
+    phones: list[str] = []
+    email: str | None = None
