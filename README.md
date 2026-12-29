@@ -13,14 +13,14 @@ Hotel details come from the public website of [HPTDC](https://hptdc.hp.gov.in), 
 
 ## Setup
 
-You need [Docker](https://docs.docker.com/get-docker/), [uv](https://docs.astral.sh/uv/), [Node.js](https://nodejs.org) 20.19 or newer and a LiteLLM key.
+You need [Docker](https://docs.docker.com/get-docker/), [uv](https://docs.astral.sh/uv/) and a LiteLLM key. To run the chat page without Docker, you also need [Node.js](https://nodejs.org) 22.12 or newer.
 
 **1. Create `.env`** in the project root by copying `.env.example`. Choose a `POSTGRES_PASSWORD`, and fill in `LITELLM_API_KEY` and `LITELLM_BASE_URL`.
 
 **2. Start the database** from the project root:
 
 ```shell
-docker compose up -d --wait
+docker compose up -d --wait db
 ```
 
 **3. Create the tables and load the data:**
@@ -36,25 +36,50 @@ uv run python -m ingestion.load_knowledge
 
 All of these are safe to run again. The last one calls the embedding model, which costs a little.
 
-**4. Start the API** from `backend/`:
+**4. Start the app** in one of the two ways below, then open <http://localhost:5173>. Use `localhost`, not `127.0.0.1`, or the API will refuse the page.
+
+### With Docker
+
+From the project root:
+
+```shell
+docker compose up -d --build
+docker compose ps
+```
+
+The API takes about 20 seconds to start. It is ready when `backend` shows as healthy.
+
+- Run the first command again after changing code or `.env`.
+- `docker compose logs -f backend` shows the API's log.
+- `docker compose down` stops everything and keeps the data. Adding `-v` deletes the database.
+
+### Without Docker, for development
+
+Both reload when you save a file. They use the same ports as the containers, so run `docker compose stop backend frontend` first if those are running.
+
+The API, from `backend/`:
 
 ```shell
 uv run uvicorn app.main:app --reload
 ```
 
-Open <http://localhost:8000/health> to check that it is running.
-
-**5. Start the chat page** in a second terminal:
+The chat page, from `frontend/` in a second terminal:
 
 ```shell
-cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Open <http://localhost:5173>.
+Open <http://localhost:8000/health> to check the API on its own.
 
-The page calls the API at `http://127.0.0.1:8000`. To use another address, copy `frontend/.env.example` to `frontend/.env.local` and set `VITE_API_URL`. It is read when the page is built or the dev server starts. Add the page's own address to `CORS_ORIGINS` as well.
+### Using another address
+
+The page calls the API at `http://127.0.0.1:8000`. To change that, set `VITE_API_URL`:
+
+- **With Docker:** under `args` in `docker-compose.yml`, then run `docker compose up -d --build` again.
+- **Without Docker:** copy `frontend/.env.example` to `frontend/.env.local`, set it there and restart `npm run dev`.
+
+If the page itself moves, add its new address to `CORS_ORIGINS` in `.env`.
 
 ## Using the API
 
@@ -103,6 +128,7 @@ backend/
 frontend/         the chat page
 utilities/hptdc/  the scraper and its output
 docs/             the original database design
+docker-compose.yml  the database, API and chat page
 ```
 
 ## Settings
@@ -111,7 +137,7 @@ These are optional in `.env`. The defaults are in `backend/app/config.py`.
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `POSTGRES_PORT` | 5432 | Port for the database on your computer |
+| `POSTGRES_PORT` | 5432 | Port for the database on your computer. Containers always use 5432 |
 | `CORS_ORIGINS` | `http://localhost:5173` | Sites allowed to call the API, comma-separated |
 | `LLM_MODEL` | Claude Haiku 4.5 | The chat model |
 | `NEARBY_KM` | 50 | How far to look when a destination has no match |
