@@ -57,6 +57,8 @@ class PropertyResult(BaseModel):
     destination: str
     distance_km: float  # straight line from the centre of the place asked for
     distance_to: Literal["hotel", "town centre"] = "hotel"  # the other end of it
+    lat: float = 0  # the hotel, or its town centre if we do not know where it is
+    lng: float = 0
     town_km: float = 0  # the same, always to the town centre. Used for sorting
     type: str
     price_band: str | None
@@ -65,6 +67,7 @@ class PropertyResult(BaseModel):
     total_price: Decimal  # all the rooms, for the whole stay
     is_synthetic: bool  # true means demo prices
     amenities: dict[str, Literal["yes", "no", "unknown"]]  # only those asked for
+    facility_count: int = 0  # how many of our listed amenities it has
     facilities: list[str] = []  # the hotel's own list, in its own words
     phones: list[str] = []
     email: str | None = None

@@ -20,7 +20,7 @@ from app.db.models import (
     RoomType,
 )
 from app.db.session import SessionLocal
-from app.schemas.search import PropertyResult, RoomPick, SearchFilters
+from app.schemas.search import Place, PropertyResult, RoomPick, SearchFilters
 from app.services.room_plan import RoomOffer, pick_rooms
 
 EARTH_RADIUS_KM = 6371
@@ -41,8 +41,8 @@ def build_query(filters: SearchFilters) -> Select:
     """One row for every room type that can be booked for the whole stay.
 
     Columns, with these labels:
-        property_id, name, destination, distance_km, distance_to, town_km, type,
-        price_band,
+        property_id, name, destination, distance_km, distance_to, lat, lng,
+        town_km, facility_count, type, price_band,
         facilities, phones, email, room_name, capacity, units_free, total_price,
         is_synthetic
 
@@ -63,10 +63,15 @@ def build_query(filters: SearchFilters) -> Select:
     else:
         start = literal(filters.origin.lat), literal(filters.origin.lng)
     town_km = distance_km(*start, Destination.lat, Destination.lng)
-    distance = distance_km(
-        *start,
-        func.coalesce(Property.lat, Destination.lat),
-        func.coalesce(Property.lng, Destination.lng),
+    lat = func.coalesce(Property.lat, Destination.lat)
+    lng = func.coalesce(Property.lng, Destination.lng)
+    distance = distance_km(*start, lat, lng)
+    facility_count = (
+        select(func.count())
+        .where(
+            PropertyAmenity.property_id == Property.id, PropertyAmenity.status == "yes"
+        )
+        .scalar_subquery()
     )
     query = (
         select(
@@ -77,7 +82,10 @@ def build_query(filters: SearchFilters) -> Select:
             case((Property.lat.is_(None), "town centre"), else_="hotel").label(
                 "distance_to"
             ),
+            lat.label("lat"),
+            lng.label("lng"),
             town_km.label("town_km"),
+            facility_count.label("facility_count"),
             Property.type,
             Property.price_band,
             Property.raw_facilities.label("facilities"),
@@ -213,6 +221,14 @@ def search_properties(session: Session, filters: SearchFilters) -> list[Property
 def is_known_destination(session: Session, name: str) -> bool:
     query = select(Destination.id).where(func.lower(Destination.name) == name.lower())
     return session.scalar(query.limit(1)) is not None
+
+
+def town_centre(session: Session, name: str) -> Place | None:
+    query = select(Destination).where(func.lower(Destination.name) == name.lower())
+    town = session.scalar(query.limit(1))
+    if town is None:
+        return None
+    return Place(name=town.name, district=town.district, lat=town.lat, lng=town.lng)
 
 
 def has_hotels(session: Session, name: str) -> bool:

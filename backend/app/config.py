@@ -28,6 +28,7 @@ class Settings(BaseSettings):
 
     history_runs: int = 5  # how many past turns the agent is shown
     max_places: int = 5  # the most hotels one search shows
+    max_sights: int = 5  # the most places to see that one trip can hold
     text_results: int = 3  # how many pieces of text a question gets back
     nearby_km: int = 50  # how far to look when a destination has no match
     near_miss_percent: int = 20  # how far over budget is still worth showing

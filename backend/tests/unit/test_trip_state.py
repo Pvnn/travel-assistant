@@ -80,3 +80,18 @@ def test_only_a_new_number_of_guests_clears_the_groups():
 def test_clearing_the_budget_clears_what_it_was_for():
     before = update(saved_trip(), {"budget_max": 3000, "budget_for": "group"})
     assert update(before, clear=["budget_max"]).trip.budget_for is None
+
+
+def add_places(state, *places, remove=()):
+    return apply_trip_update(state, {}, [], [], list(remove), [], list(places))
+
+
+def test_places_to_see_are_added_once_and_can_be_removed():
+    state = add_places(saved_trip(), "Solang Valley", "Hadimba Temple")
+    state = add_places(state, "solang valley", remove=["hadimba temple"])
+    assert state.trip.places_to_see == ["solang valley"]
+
+
+def test_too_many_places_to_see_are_refused():
+    with pytest.raises(ValueError, match="places to see"):
+        add_places(saved_trip(), *"abcdef")

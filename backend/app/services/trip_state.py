@@ -2,10 +2,11 @@
 
 from datetime import date
 
+from app.config import settings
 from app.schemas.trip import InferredFact, Trip, TripState
 
 REQUIRED = ("location", "start_date", "end_date", "guests")
-LISTS = ("must_have", "nice_to_have")
+LISTS = ("must_have", "nice_to_have", "places_to_see")
 
 
 def apply_trip_update(
@@ -15,6 +16,7 @@ def apply_trip_update(
     add_nice_to_have: list[str],
     remove: list[str],
     clear: list[str],
+    add_places: list[str] | None = None,
 ) -> TripState:
     """Return a new state with only these changes. Raises ValueError if invalid."""
     trip = state.trip.model_dump()
@@ -59,6 +61,15 @@ def apply_trip_update(
     trip["nice_to_have"] = sorted(
         (set(trip["nice_to_have"]) | new_nice) - new_must - gone
     )
+
+    # Kept in their order and spelling, as they are looked up on a map by name.
+    places = {p.strip().lower(): p.strip() for p in trip["places_to_see"]}
+    places |= {p.strip().lower(): p.strip() for p in add_places or []}
+    trip["places_to_see"] = [p for key, p in places.items() if key not in gone]
+    if len(trip["places_to_see"]) > settings.max_sights:
+        raise ValueError(
+            f"a trip holds {settings.max_sights} places to see. Ask which matter most"
+        )
 
     # model_validate runs the field limits and the date check again.
     return state.model_copy(update={"trip": Trip.model_validate(trip)})

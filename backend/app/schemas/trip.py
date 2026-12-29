@@ -21,6 +21,7 @@ class Trip(BaseModel):
     budget_for: Literal["room", "group"] | None = None  # None: they did not say
     must_have: list[str] = []  # can filter search results
     nice_to_have: list[str] = []  # dropped first when nothing matches
+    places_to_see: list[str] = []  # hotels are measured to these
 
     @model_validator(mode="after")
     def check_dates(self):
