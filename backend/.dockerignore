@@ -15,5 +15,6 @@
 Dockerfile
 README.md
 tests
+evals
 data
 ingestion

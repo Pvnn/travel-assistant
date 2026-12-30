@@ -106,6 +106,19 @@ The tests do not call the model. After changing the prompt or a tool, try a few 
 
 To run the code checks on every commit, run `uv run pre-commit install` once.
 
+## Evals
+
+`backend/evals/queries.yaml` holds sample chats and what the agent should do in
+each. From `backend/`, with the database running:
+
+```
+uv run python -m evals.run_evals
+```
+
+It prints pass or fail for each. It calls the real model, so it costs money. With
+a Netra key, the run also appears there under Evaluation, Test Runs. Run it
+before and after changing the prompt.
+
 ## Tracing
 
 Optional. With a [Netra](https://docs.getnetra.ai) key, each chat reply is sent to Netra as one trace: the message, every model call with its tokens, every tool call and the reply. Traces from one chat share its session ID.
