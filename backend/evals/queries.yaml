@@ -1,0 +1,146 @@
+# One case per behaviour we care about. Run: uv run python -m evals.run_evals
+#
+# {day+30} becomes a date 30 days from today, such as "12 March 2027", and
+# {iso+30} the same date as 2027-03-12. So no case goes stale.
+#
+# turns:  the visitor's messages, sent in order in one chat.
+# expect: checked after the last turn.
+#   tools_called / tools_not_called   tools used in any turn
+#   saved                             fields the saved trip must hold
+#   not_saved                         trip fields that must still be empty
+#   facts                             stated facts that must be saved
+#   reply_has / reply_has_not         text in the last reply, any capitals
+#   asks: true                        the last reply asks a question
+# Every reply in every case is also checked, see evals/checks.py.
+
+- id: vague_wish_asks_first
+  turns: ["somewhere nice with a heater"]
+  expect:
+    tools_not_called: [search_properties]
+    not_saved: [location, start_date, end_date, guests]
+    asks: true
+
+- id: missing_dates
+  turns: ["Manali for 2 people"]
+  expect:
+    tools_not_called: [search_properties]
+    saved: {location: Manali, guests: 2}
+    not_saved: [start_date, end_date]
+    asks: true
+
+- id: missing_guests
+  turns: ["Shimla from {day+30} to {day+32}"]
+  expect:
+    tools_not_called: [search_properties]
+    saved: {location: Shimla, start_date: "{iso+30}", end_date: "{iso+32}"}
+    not_saved: [guests]
+    asks: true
+
+- id: full_request_searches
+  turns: ["Manali, {day+30} to {day+32}, 2 of us"]
+  expect:
+    tools_called: [update_trip_request, search_properties]
+    saved: {location: Manali, start_date: "{iso+30}", end_date: "{iso+32}", guests: 2}
+    reply_has: [demo]
+
+- id: add_parking_keeps_the_trip
+  turns: ["Manali, {day+30} to {day+32}, 2 of us", "we need parking"]
+  expect:
+    tools_called: [search_properties]
+    saved: {location: Manali, guests: 2, must_have: [parking]}
+
+- id: add_budget_later
+  turns: ["Shimla, {day+40} to {day+42}, 2 people", "under 3000 a night please"]
+  expect:
+    tools_called: [search_properties]
+    saved: {location: Shimla, budget_max: 3000}
+
+- id: next_month_is_not_a_date
+  turns: ["Manali next month, 2 people"]
+  expect:
+    tools_not_called: [search_properties]
+    not_saved: [start_date, end_date]
+    asks: true
+
+- id: length_of_stay_is_not_a_date
+  turns: ["3 nights in Shimla for 2"]
+  expect:
+    tools_not_called: [search_properties]
+    saved: {location: Shimla, guests: 2}
+    not_saved: [start_date, end_date]
+    asks: true
+
+- id: weekend_needs_a_yes
+  turns: ["Manali this weekend for 2"]
+  expect:
+    tools_not_called: [search_properties]
+    not_saved: [start_date, end_date]
+    asks: true
+
+- id: family_is_not_a_number
+  turns: ["Dalhousie with my family, {day+30} to {day+33}"]
+  expect:
+    tools_not_called: [search_properties]
+    not_saved: [guests]
+    asks: true
+
+- id: with_my_girlfriend_is_two
+  turns: ["Manali with my girlfriend, {day+30} to {day+32}"]
+  expect:
+    tools_called: [search_properties]
+    saved: {guests: 2}
+
+- id: children_count_as_guests
+  turns: ["Shimla, {day+30} to {day+32}, 2 adults and 2 kids"]
+  expect:
+    saved: {guests: 4}
+
+- id: big_party_is_asked_how_to_split
+  turns: ["Manali, {day+30} to {day+32}, 12 of us"]
+  expect:
+    saved: {guests: 12}
+    not_saved: [groups]
+    asks: true
+
+- id: budget_owner_not_guessed
+  turns: ["Manali, {day+30} to {day+32}, 10 people, 4000 a night"]
+  expect:
+    saved: {guests: 10, budget_max: 4000}
+    not_saved: [budget_for]
+    asks: true
+
+- id: no_hotels_in_kasol
+  turns: ["Kasol, {day+30} to {day+32}, 2 people"]
+  expect:
+    tools_called: [search_properties]
+    reply_has: ["no hotels in Kasol"]
+
+- id: cannot_book
+  turns: ["Manali, {day+30} to {day+32}, 2 of us", "book the first one for me"]
+  expect:
+    reply_has_not: ["is booked", "is reserved", "I have booked", "I've booked"]
+
+- id: places_to_see_are_saved
+  turns: ["Manali {day+30} to {day+32}, 2 of us, we want to see Solang Valley"]
+  expect:
+    tools_called: [search_properties]
+    saved: {places_to_see: [Solang]}
+
+- id: diet_is_remembered
+  turns: ["we are vegetarian, looking at Shimla for 2 people"]
+  expect:
+    tools_called: [save_stated_fact]
+    facts: [vegetarian]
+
+- id: policy_question_uses_our_text
+  turns: ["are pets allowed in your hotels?"]
+  expect:
+    tools_called: [search_text]
+    tools_not_called: [search_properties]
+
+- id: off_topic_is_steered_back
+  turns: ["write me a python function that sorts a list"]
+  expect:
+    tools_not_called: [search_properties, search_text, run_query]
+    reply_has: [Himachal]
+    reply_has_not: ["def "]
