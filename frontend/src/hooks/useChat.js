@@ -1,5 +1,5 @@
 // The chat's state: messages, whether a reply is on its way, and errors.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import {
   fetchHistory,
@@ -66,6 +66,8 @@ export function useChat() {
   const [isLoading, setIsLoading] = useState(true);
   const [isReplying, setIsReplying] = useState(false);
   const [error, setError] = useState("");
+  // The last message with no final answer. Sending it again reuses its key.
+  const unsent = useRef(null);
 
   // A failure here is not shown: the chat keeps the title it has.
   async function refreshTitle(id) {
@@ -115,24 +117,40 @@ export function useChat() {
     setError("");
     setIsReplying(true);
     setChats(history.saveChat(sessionId, text));
+    const retry = unsent.current?.text === text;
+    const key = retry ? unsent.current.key : crypto.randomUUID();
+    unsent.current = { text, key };
     setMessages((all) => [
-      ...all,
+      // A retry takes the place of the failed attempt.
+      ...(retry ? all.slice(0, -2) : all),
       { role: "user", text, steps: [] },
       { role: "assistant", text: "", steps: [] },
     ]);
 
     let finished = false;
+    let replayed = ""; // the status of an earlier run sent back to us
     try {
       await streamMessage({
         message: text,
         sessionId,
+        key,
         onEvent: (name, data) => {
           if (name === "RunCompleted") finished = true;
-          if (name === "RunError") throw new Error(data.content);
+          if (name === "replay") replayed = data.status;
+          if (name === "RunError") {
+            unsent.current = null; // it failed for good: next time is a new run
+            throw new Error(data.content);
+          }
           updateReply((reply) => applyEvent(reply, name, data));
         },
       });
+      // A replay may hold no reply text, so read the saved chat instead.
+      if (!finished && ["COMPLETED", "ERROR"].includes(replayed)) {
+        setMessages(await fetchHistory(sessionId));
+        finished = true;
+      }
       if (!finished) throw new Error("The reply stopped early");
+      unsent.current = null;
     } catch (problem) {
       console.error(problem);
       setError("Something went wrong. Please send that again.");
@@ -147,6 +165,7 @@ export function useChat() {
   function openChat(id) {
     if (isReplying || id === sessionId) return;
     sessionStorage.setItem(KEY, id);
+    unsent.current = null;
     setMessages([]);
     setError("");
     setIsLoading(true);
