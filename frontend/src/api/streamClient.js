@@ -21,15 +21,21 @@ function takeEvents(text) {
   return { events, rest };
 }
 
-/** Send one message and call onEvent(name, data) for each event as it arrives. */
-export async function streamMessage({ message, sessionId, onEvent }) {
+/**
+ * Send one message and call onEvent(name, data) for each event as it arrives.
+ * Sending the same key again gets the first run back instead of starting another.
+ */
+export async function streamMessage({ message, sessionId, key, onEvent }) {
   const form = new FormData();
   form.append("message", message);
   form.append("session_id", sessionId);
   form.append("stream", "true");
+  // AgentOS only checks the key on background runs.
+  form.append("background", "true");
 
   const response = await fetch(`${API_URL}/agents/${AGENT_ID}/runs`, {
     method: "POST",
+    headers: { "Idempotency-Key": key },
     body: form,
   });
   if (!response.ok) throw new Error(`The server answered ${response.status}`);

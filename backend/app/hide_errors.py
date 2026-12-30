@@ -16,7 +16,9 @@ ERROR_EVENT = json.dumps({"event": "RunError", "content": ERROR_TEXT}).encode()
 def clean_event(event: bytes | str) -> bytes:
     """A live event, with the data replaced if it is an error."""
     event = event.encode() if isinstance(event, str) else event
-    return re.sub(rb"(?<=event: RunError\ndata: ).*", lambda _: ERROR_EVENT, event)
+    # "error" is what AgentOS sends when it cannot replay or follow a queued run.
+    pattern = rb"(event: (?:RunError|error)\ndata: ).*"
+    return re.sub(pattern, lambda found: found[1] + ERROR_EVENT, event)
 
 
 def clean_runs(body: bytes) -> bytes:

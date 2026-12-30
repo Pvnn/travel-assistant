@@ -51,6 +51,11 @@ def test_other_events_are_not_changed():
     assert clean_event(event) == event.encode()
 
 
+def test_a_queued_stream_error_is_hidden():
+    event = f'event: error\ndata: {{"event": "error", "error": "{SECRET}"}}\n\n'
+    assert b"Budget" not in clean_event(event)
+
+
 def test_the_real_app_hides_errors():
     used = [m.kwargs.get("dispatch") for m in app.user_middleware]
     assert hide_errors in used

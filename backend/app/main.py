@@ -1,8 +1,8 @@
-from agno.os import AgentOS
+from agno.os import AgentOS, QueueConfig
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.agents.travel_agent import travel_agent
+from app.agents.travel_agent import db, travel_agent
 from app.config import settings
 from app.hide_errors import hide_errors
 from app.public_api import PublicApiOnly
@@ -29,6 +29,9 @@ agent_os = AgentOS(
     agents=[travel_agent],
     base_app=app,
     on_route_conflict="error",
+    # Saves each background run in Postgres before it starts. This is what makes
+    # AgentOS honour the Idempotency-Key header. A failed run is not tried again.
+    queue=QueueConfig(durable=True, db=db),
 )
 
 app = agent_os.get_app()
