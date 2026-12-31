@@ -9,6 +9,7 @@ embedder = OpenAIEmbedder(
     id=settings.embedding_model,
     api_key=settings.litellm_api_key,
     base_url=settings.litellm_base_url,
+    client_params={"timeout": settings.llm_timeout},
 )
 
 vector_db = PgVector(

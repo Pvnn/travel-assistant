@@ -12,6 +12,7 @@ import httpx
 
 from app.config import settings
 from app.schemas.search import Place
+from app.services.retry import retry_transient
 
 STATE = "Himachal Pradesh"
 BOX_DEGREES = 0.5  # sights are looked for within about 50 km of the trip
@@ -35,6 +36,7 @@ class MapDown(Exception):
 _last_request = 0.0
 
 
+@retry_transient
 def _search(name: str, **extra) -> list[dict]:
     """What the map has for this name, best first. Waits to keep to one a second."""
     global _last_request

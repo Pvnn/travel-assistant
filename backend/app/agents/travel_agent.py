@@ -35,6 +35,7 @@ def create_model() -> GatewayModel:
         id=settings.llm_model,
         base_url=settings.litellm_base_url,
         api_key=settings.litellm_api_key,
+        timeout=settings.llm_timeout,
     )
 
 

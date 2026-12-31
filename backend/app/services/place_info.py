@@ -7,6 +7,7 @@ from ddgs import DDGS
 from ddgs.exceptions import DDGSException
 
 from app.services.geocoding import find_place
+from app.services.retry import retry_transient
 
 QUERIES = {
     "attractions": "tourist attractions in {town}, Himachal Pradesh",
@@ -23,9 +24,15 @@ PRICE = re.compile(r"₹|\b(rs\.?|inr) ?\d", re.IGNORECASE)
 LINK = re.compile(r"(https?://|www\.)\S+|\b[\w-]+\.(com|in|org|net)\b\S*")
 FETCH = 10  # more than we keep, because some are dropped
 KEEP = 6
-TRIES = 2  # free search often fails once, then works
 
 logger = logging.getLogger(__name__)
+
+
+@retry_transient
+def _search_web(query: str) -> list[dict]:
+    return DDGS(timeout=5).text(
+        query, max_results=FETCH, safesearch="on", backend="brave"
+    )
 
 
 def search_place(town: str, topic: str) -> list[dict] | None:
@@ -34,16 +41,10 @@ def search_place(town: str, topic: str) -> list[dict] | None:
     if place is None or topic not in QUERIES:
         return None
 
-    query = QUERIES[topic].format(town=place.name)
-    for _ in range(TRIES):
-        try:
-            found = DDGS(timeout=5).text(
-                query, max_results=FETCH, safesearch="on", backend="brave"
-            )
-            break
-        except DDGSException as error:  # also covers timeouts and rate limits
-            logger.warning("Could not search the web: %r", error)
-    else:  # every try failed
+    try:
+        found = _search_web(QUERIES[topic].format(town=place.name))
+    except DDGSException as error:  # also covers timeouts and rate limits
+        logger.warning("Could not search the web: %r", error)
         return None
 
     results = [
