@@ -26,6 +26,8 @@ class Settings(BaseSettings):
     llm_model: str = "anthropic/claude-haiku-4-5-20251001"
     embedding_model: str = "openai/text-embedding-3-small"
 
+    llm_timeout: int = 60  # seconds without a word from the model
+
     history_runs: int = 5  # how many past turns the agent is shown
     max_places: int = 5  # the most hotels one search shows
     max_sights: int = 5  # the most places to see that one trip can hold

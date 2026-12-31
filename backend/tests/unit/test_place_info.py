@@ -29,6 +29,7 @@ def web(monkeypatch):
                 raise self.error
             return self.results
 
+    monkeypatch.setattr("time.sleep", lambda seconds: None)
     monkeypatch.setattr(place_info, "DDGS", Web)
     monkeypatch.setattr(place_info, "find_place", lambda town: MANALI)
     return Web
@@ -72,7 +73,7 @@ def test_a_failed_search_gives_none(web):
     web.error = RatelimitException("slow down")
 
     assert place_info.search_place("Manali", "attractions") is None
-    assert len(web.queries) == place_info.TRIES
+    assert len(web.queries) == 3
 
 
 def test_tries_again_after_one_failure(web, monkeypatch):

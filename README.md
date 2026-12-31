@@ -175,6 +175,7 @@ These are optional in `.env`. The defaults are in `backend/app/config.py`.
 | `GEOCODER_USER_AGENT` | `hotel-search-demo/1.0` | How we identify ourselves to OpenStreetMap |
 | `MAX_PLACES` | 5 | The most hotels one search shows |
 | `MAX_SIGHTS` | 5 | The most places to see that one trip can hold |
+| `LLM_TIMEOUT` | 60 | Seconds to wait without a word from the model |
 | `TEXT_RESULTS` | 3 | How many pieces of text a question gets back |
 | `HISTORY_RUNS` | 5 | How many past turns the agent is shown |
 | `READONLY_USER` | `travel_readonly` | The database user for the model's queries |
